@@ -804,3 +804,24 @@ footer .rights { font-size:12.6px; }
 
 /* Reading weight and rhythm */
 body,.section p,.contact p.contact-intro,.contact p.contact-press,.portfolio-item .work-description,.portfolio-item .performance,.downloads .usage-terms { font-weight:450; line-height:1.55; }
+
+/* Recital poster — visual identity */
+:root { --gold:#c4a47c; --gold-on-light:#806344; --ink:#080808; --paper:#f5f2ed; --wine:#171614; --concert-dark:#080808; --concert-wine:#171614; --concert-paper:#d4d4d4; --gold-gradient:linear-gradient(155deg,#96764f 0%,#c4a47c 28%,#e4cca4 48%,#dcc49c 65%,#ac8c64 100%); }
+.site-header,.hero,.contact,footer { background:#080808; color:#d4d4d4; }
+.site-header { border-bottom-color:#594a37; }
+.site-header .brand { color:#e4cca4; }
+.hero h1 { color:#e4cca4; font-family:var(--display); font-weight:500; }
+@supports ((background-clip:text) or (-webkit-background-clip:text)) { .hero h1 { background:var(--gold-gradient); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; } }
+.hero-photo:after { background:linear-gradient(0deg,#080808 0%,rgba(8,8,8,.65) 16%,transparent 55%); }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#080808,rgba(8,8,8,.72) 20%,transparent 68%); } }
+.site-header .brand-role,.hero .motto { background:none; -webkit-text-fill-color:currentColor; color:#c4a47c; }
+.hero .hero-actions .cta { background:var(--gold-gradient); color:#080808; border-color:#c4a47c; }
+.hero .hero-actions .cta:hover { background:#e4cca4; }
+.hero .hero-actions .hero-secondary { color:#d4d4d4; }
+.competitions,.portfolio { background:#171614; color:#d4d4d4; }
+.about,.biography,.masterclasses,.downloads { color:#080808; }
+.about .rule,.biography .rule,.masterclasses .rule,.downloads .rule { background:var(--gold-on-light); }
+.download-links button { border-color:var(--gold-on-light); color:#080808; }
+.back-to-top { border-image:none; border-color:var(--gold-on-light); color:var(--gold-on-light); }
+.back-to-top svg,.back-to-top svg path { stroke:currentColor; }
+.contact .contact-save { border-image:var(--gold-gradient) 1; color:var(--gold); }
