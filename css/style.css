@@ -501,8 +501,8 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .contact .social-links { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 18px 0; color: #c5a568; }
 .contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; text-decoration: none; }
 .contact .social-links a:hover { color: #e5dece; }
-.contact .contact-save { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #35312b; padding: 14px 0; color: #b79b65; text-decoration: none; font-size: 14px; }
-.contact .contact-save:hover { color: #e5dece; }
+
+
 
 /* Keep anchored sections visible below the sticky header. */
 html { scroll-padding-top: 100px; }
@@ -515,4 +515,9 @@ html { scroll-padding-top: 100px; }
 .contact .social-links a { color: #c5a568; visibility: visible; opacity: 1; }
 .contact .social-links svg { display: block; width: 24px; height: 24px; flex: none; }
 .contact .social-links a:hover, .contact .social-links a:focus-visible { color: #f4f0e8; }
-.contact .contact-save { border: 1px solid #b79b65; outline: 1px solid #62543a; outline-offset: -5px; padding: 16px 20px; }
+
+
+.contact .contact-save { display:flex; align-items:center; justify-content:space-between; gap:16px; background:#c5a568; color:#111111; border:0; outline:0; padding:14px 20px; min-height:54px; text-decoration:none; font-size:14px; font-weight:500; transition:background-color .2s ease; }
+.contact .contact-save:hover { background:#d8bd87; color:#111111; }
+.contact .contact-save:focus-visible { outline:2px solid #f4f0e8; outline-offset:3px; }
+.contact .contact-card-icon { width:38px; height:30px; flex:none; }
