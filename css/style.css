@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 * {
@@ -772,3 +773,12 @@ body { background:var(--paper); color:var(--ink); }
 .site-header .brand-role,.hero .motto { color:var(--gold); background:var(--gold-gradient); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
 .rule { background:var(--gold-gradient); }
 .contact .contact-save,.back-to-top { border-image:var(--gold-gradient) 1; }
+
+/* Refined typography and light-surface contrast */
+:root { --display:Lora,Georgia,serif; --ui:"Source Sans 3",Arial,sans-serif; --gold-on-light:#927653; }
+body,.section p,.download-links button,.hero .motto-author { font-family:var(--ui); }
+h1,h2,h3,.site-header .brand,.site-header .brand-role,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
+.hero h1 { letter-spacing:-.025em; }
+.about .rule,.biography .rule,.masterclasses .rule,.downloads .rule { background:var(--gold-on-light); }
+.download-links button { border-color:var(--gold-on-light); border-radius:0; box-shadow:none; background:transparent; color:#141414; }
+.back-to-top { border-image:none; border-color:#927653; color:#927653; }
