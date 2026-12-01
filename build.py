@@ -39,7 +39,7 @@ for lang in ('pl', 'en'):
             else:
                 content += '<p><span>+48 XXX XXX XXX</span></p>'
             content += '<div class="social-links">' + ''.join(social) + '</div>'
-            save = 'Zapisz moją wizytówkę' if pl else 'Save my contact card'
+            save = 'Zapisz moją wizytówkę' if pl else 'Save my card'
             content += f'<a class="contact-save" href="lena-maruchacz.vcf" download>{save} <svg class="contact-card-icon" width="38" height="30" viewBox="0 0 42 32" aria-hidden="true" focusable="false"><rect x="2" y="4" width="38" height="24" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/><text x="6" y="21" font-family="Georgia,serif" font-style="italic" font-size="13" fill="currentColor" letter-spacing="-1.5">LM</text><path d="M25 12h10 M25 16h10 M25 20h7" stroke="currentColor" stroke-width=".8"/></svg></a>'
         sections.append(f'<section class="section {i}" id="{i}"><div class="inner">{extra}<div><h2>{e(l)}</h2><div class="rule"></div>{content}</div></div></section>')
     filename = 'index.html' if pl else 'en.html'
