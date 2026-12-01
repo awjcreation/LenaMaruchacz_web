@@ -664,3 +664,6 @@ footer .rights { margin-top:4px; }
 
 /* Stable section navigation: avoid simultaneous animated scroll and viewport reflow. */
 html { scroll-behavior:auto; }
+
+.hero .hero-actions .hero-secondary { color:#f4f0e8; }
+.hero .hero-actions .hero-secondary:hover { color:#c5a568; }
