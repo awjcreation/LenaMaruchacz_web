@@ -871,3 +871,6 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 
 /* Increase language-to-menu spacing by 60% (6px to 9.6px) */
 .site-header .language { margin-right:3.6px; }
+
+/* Align attribution with first letter after opening quotation mark */
+.hero .motto-author { font-style:normal; font-size:calc(.65em + 1pt); text-align:left; padding-left:0; margin-left:.45em; }
