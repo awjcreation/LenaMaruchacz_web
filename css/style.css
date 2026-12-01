@@ -841,3 +841,5 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 .site-header .brand { font-weight:400; color:#f5f2ed; }
 .site-header .brand-role { font-weight:400; color:var(--gold); }
 .hero .motto { font-weight:400; }
+
+.hero h1 { font-family:Newsreader,Georgia,serif; font-weight:400; color:#f5f2ed; background:none; -webkit-text-fill-color:currentColor; }
