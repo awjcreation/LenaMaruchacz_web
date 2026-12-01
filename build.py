@@ -34,7 +34,7 @@ for lang in ('pl', 'en'):
                 featured = ' featured' if r == cfg['recordings'][0] else ''
                 content += f"""<article class="portfolio-item{featured}">"""
                 if event:
-                    content += f'<p class="performance">{e(event)}</p>'
+                    content += f'<p class="performance">{"<br>".join(e(part.strip()) for part in event.split(" · "))}</p>'
                 content += f"""<a class="recording" href="https://www.youtube.com/watch?v={r['youtubeId']}"><span class="video-frame"><img class="video-thumb" src="https://i.ytimg.com/vi/{r['youtubeId']}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></span><span class="recording-caption">{e(r['composer'])} — {e(r['title'])} ({e(r['year'])})</span></a>"""
                 content += f'<p class="work-description">{e(description)}</p></article>'
             content += '</div>'
