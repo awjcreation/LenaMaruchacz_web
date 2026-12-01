@@ -642,3 +642,6 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .contact .social-links { justify-content:center; gap:20px; margin:20px 0; }
 .contact .contact-save { width:fit-content; max-width:100%; margin:0 auto; min-height:44px; padding:8px 16px; border:1px solid #c5a568; background:transparent; color:#c5a568; }
 .contact .contact-save:hover { background:#272219; color:#e5dece; }
+
+.contact .contact-save { display:flex; justify-content:center; gap:16px; width:max-content; max-width:100%; min-height:44px; padding:12px; font-size:14px; font-weight:400; border-radius:0; border:1px solid #c5a568; background:transparent; color:#c5a568; }
+.contact .contact-save .contact-card-icon { width:20px; height:20px; }
