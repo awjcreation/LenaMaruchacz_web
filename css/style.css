@@ -676,3 +676,6 @@ main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); 
 
 /* Align section boundaries immediately below the closed header. */
 main > section[id] { scroll-margin-top:0; }
+
+.downloads .usage-terms { font-size:13px; line-height:1.6; margin-top:24px; color:inherit; opacity:.85; max-width:620px; }
+footer .rights { display:block; font-size:12px; margin-top:4px; }
