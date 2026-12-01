@@ -1,0 +1,44 @@
+from pathlib import Path
+import json, html, re
+from urllib.parse import quote
+root = Path(__file__).resolve().parent
+cfg = json.loads((root / 'data/site.json').read_text())
+e = html.escape
+for lang in ('pl', 'en'):
+    pl = lang == 'pl'
+    labels = ['O mnie', 'Konkursy', 'Kursy mistrzowskie', 'Muzyczne portfolio', 'Kontakt'] if pl else ['About', 'Competitions', 'Masterclasses', 'Music portfolio', 'Contact']
+    ids = ['about', 'competitions', 'masterclasses', 'portfolio', 'contact']
+    role = 'Saxophone Artist'
+    sections = []
+    nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#about">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><details open><summary>{('Muzyka' if pl else 'Music')}</summary><div class="subnav"><a href="#portfolio">{labels[3]}</a></div></details><a class="nav-contact" href="#contact">{labels[4]}</a>"""
+    icons = {'facebook': '<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8z" fill="currentColor"/>', 'instagram': '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>', 'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#111"/>'}
+    social = []
+    for key, icon in icons.items():
+        url = cfg.get('social', {}).get(key, '')
+        label = {'facebook': 'Facebook', 'instagram': 'Instagram', 'youtube': 'YouTube'}[key]
+        svg = f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{icon}</svg>'
+        social.append(f'<a href="{e(url, quote=True)}" aria-label="{label}">{svg}</a>' if url.startswith('https://') else f'''<span aria-label="{label} — {('link do uzupełnienia' if pl else 'link pending')}" role="img">{svg}</span>''')
+    nav += '<div class="social-links">' + ''.join(social) + '</div>'
+    for i, l in zip(ids, labels):
+        content = ''.join(('<p>' + e(p).replace('\n', '<br>') + '</p>' for p in (root / f'content/{lang}/{i}.txt').read_text().strip().split('\n\n') if p.strip()))
+        extra = ''
+        if i == 'about':
+            extra = '<img class="concert" src="assets/concert.jpg" width="1536" height="1024" loading="lazy" alt="' + ('Występ koncertowy' if pl else 'Concert performance') + '">'
+        if i == 'portfolio':
+            content += '<div class="recordings">'
+            for r in cfg['recordings']:
+                if not re.fullmatch('[A-Za-z0-9_-]{11}', r['youtubeId']):
+                    continue
+                content += f"""<a class="recording" href="https://www.youtube.com/watch?v={r['youtubeId']}"><span class="play" aria-hidden="true">▶</span><span>{e(r['composer'])} — {e(r['title'])}<small>{e(r.get('event', ''))} · YouTube</small></span></a>"""
+            content += '</div>'
+        if i == 'contact' and cfg['email']:
+            content += f"""<p><a href="mailto:{e(quote(cfg['email'], safe='@.+-'))}">{e(cfg['email'])}</a></p>"""
+        sections.append(f'<section class="section {i}" id="{i}"><div class="inner">{extra}<div><h2>{e(l)}</h2><div class="rule"></div>{content}</div></div></section>')
+    filename = 'index.html' if pl else 'en.html'
+    other = 'en.html' if pl else 'index.html'
+    skip = 'Przejdź do treści' if pl else 'Skip to content'
+    menu = 'Menu'
+    cta = 'Poznaj mnie' if pl else 'Discover more'
+    desc = f'Lena Maruchacz — {role}.'
+    page = f'''<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{desc}</title><meta name="description" content="{desc}"><meta property="og:title" content="{desc}"><meta property="og:type" content="website"><meta property="og:description" content="{desc}"><link rel="alternate" hreflang="{('en' if pl else 'pl')}" href="{other}"><link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head><body><a class="skip" href="#main">{skip}</a><header class="site-header"><a class="brand" href="{filename}"><span class="brand-text">Lena Maruchacz<span class="brand-role" lang="en">Saxophone Artist</span></span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="{menu}" hidden><span class="hamburger" aria-hidden="true"></span></button><nav id="navigation" aria-label="{menu}">{nav}</nav><div class="language"><a href="index.html" lang="pl" hreflang="pl" {('aria-current="page"' if pl else '')}>PL</a> <span aria-hidden="true">|</span> <a href="en.html" lang="en" hreflang="en" {('aria-current="page"' if not pl else '')}>EN</a></div></header><main id="main"><section class="hero"><div class="hero-photo"><img src="assets/hero.jpg" width="1536" height="1024" alt="{('Występ z orkiestrą' if pl else 'Performance with orchestra')}"></div><div class="hero-copy"><h1>Lena<br>Maruchacz</h1><p class="role">{role}</p><div class="rule"></div><a class="cta" href="#about">{cta} <span aria-hidden="true">→</span></a></div></section>{''.join(sections)}</main><footer>© Lena Maruchacz</footer></body></html>'''
+    (root / filename).write_text(page, encoding='utf-8')
