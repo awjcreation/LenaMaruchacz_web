@@ -505,7 +505,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 
 
 /* Keep anchored sections visible below the sticky header. */
-html { scroll-padding-top: 100px; }
+html { scroll-padding-top: 74px; }
 .contact .social-links a[aria-label="YouTube"] svg path { fill: #111; }
 
 .hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Lora, Georgia, serif; color: #c6ad7d; margin: 18px 0; }
@@ -673,3 +673,6 @@ main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); 
 
 .hero .hero-actions { gap:52px; }
 @media(max-width:649px){ .hero .hero-actions { gap:clamp(28px,12vw,48px); } }
+
+/* Align section boundaries immediately below the closed header. */
+main > section[id] { scroll-margin-top:0; }
