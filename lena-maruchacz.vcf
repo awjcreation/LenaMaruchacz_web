@@ -3,9 +3,13 @@ VERSION:3.0
 N:Maruchacz;Lena;;;
 FN:Lena Maruchacz
 TITLE:Saxophonist
+NOTE:Saxophonist
 URL;TYPE=WORK:https://awjcreation.github.io/LenaMaruchacz_web/
 EMAIL;TYPE=INTERNET,WORK:hello@lenamaruchacz.com
-URL;TYPE=facebook:https://www.facebook.com/share/1EEVRzirth/
-URL;TYPE=instagram:https://www.instagram.com/lena_maruchacz/
-URL;TYPE=youtube:https://www.youtube.com/@lenamaruchacz
+item1.URL:https://www.facebook.com/share/1EEVRzirth/
+item1.X-ABLabel:Facebook
+item2.URL:https://www.instagram.com/lena_maruchacz/
+item2.X-ABLabel:Instagram
+item3.URL:https://www.youtube.com/@lenamaruchacz
+item3.X-ABLabel:YouTube
 END:VCARD
