@@ -691,3 +691,6 @@ main > section.contact { min-height:var(--section-height,calc(100svh - 146px)); 
 .back-to-top svg { width:20px; height:20px; }
 
 :root { --gold:#c5a568; }
+
+.back-to-top,.back-to-top:hover,.back-to-top:focus-visible { color:var(--gold); border-color:var(--gold); }
+.back-to-top svg,.back-to-top svg path { stroke:var(--gold); fill:none; }
