@@ -582,3 +582,5 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 @media(max-width:360px){ .hero-actions { column-gap:24px; } }
 
 .hero .motto { margin-top:16px; padding-left:12px; }
+
+.hero .motto-author { display:block; font-size:.75em; font-style:normal; text-align:right; margin-top:5px; }
