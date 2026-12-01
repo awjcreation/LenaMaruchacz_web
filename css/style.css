@@ -580,3 +580,5 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero-actions .cta,.hero-actions .hero-secondary { box-sizing:border-box; min-height:44px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; line-height:1.4; }
 .hero-actions .cta { border:1px solid #c5a568; }
 @media(max-width:360px){ .hero-actions { column-gap:24px; } }
+
+.hero .motto { margin-top:16px; padding-left:12px; }
