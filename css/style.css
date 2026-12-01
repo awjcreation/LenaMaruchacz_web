@@ -648,3 +648,14 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 
 /* Each section fills at least the visible area below the sticky header. */
 main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); }
+
+/* Hero — approved editorial alignment */
+.hero-copy > h1,.hero-copy > .motto { top:0; }
+.hero .motto { margin-bottom:18px; }
+.hero .motto-author { padding-right:0; }
+.hero .hero-actions { justify-content:flex-start; gap:20px; }
+.hero .hero-actions .cta,.hero .hero-actions .hero-secondary { color:#c5a568; font-size:14px; min-height:44px; padding:8px 0; }
+.hero .hero-actions .cta { padding:8px 12px; border:1px solid #a58b55; }
+.hero .hero-actions .play-icon { color:inherit; width:16px; height:16px; }
+.hero .hero-actions a:hover { color:#f4f0e8; }
+@media(max-width:649px){ .hero-copy { padding-bottom:40px; } .hero .hero-actions { justify-content:flex-start; gap:20px; } }
