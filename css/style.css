@@ -620,6 +620,6 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 
 
 /* Hero actions and attribution — consolidated */
-.hero .hero-actions { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; width:100%; gap:16px 64px; }
+.hero .hero-actions { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; width:100%; gap:16px 44px; }
 .hero .motto-author { display:block; font-size:.75em; font-style:normal; text-align:right; margin-top:-3px; padding-right:25%; }
-@media(max-width:649px){ .hero .hero-actions { justify-content:space-between; gap:12px; } }
+@media(max-width:649px){ .hero .hero-actions { justify-content:center; gap:clamp(20px,9vw,36px); } }
