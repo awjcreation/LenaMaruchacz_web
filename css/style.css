@@ -616,3 +616,5 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 /* Wider spacing between hero buttons */
 .hero-actions { column-gap:64px; }
 @media(max-width:600px){ .hero-actions { column-gap:clamp(24px,8vw,48px); } }
+
+.hero .motto-author { margin-top:0; padding-right:22%; }
