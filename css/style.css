@@ -531,7 +531,7 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .contact p,.cta,.contact-save,.recording-caption,footer { font-family:Inter,sans-serif; }
 .contact p { font-size:16px; }
 .section h3 { font-size:clamp(26px,3vw,36px); line-height:1.25; margin:0; }
-.about h3,.portfolio h3 { margin:0 0 18px; }
+.about h3,.portfolio h3 { margin:18px 0; padding:0; }
 
 .portfolio .recordings { gap:32px; }
 .portfolio-item { min-width:0; }
