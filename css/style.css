@@ -627,3 +627,8 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 /* Lift heading and quotation without moving the actions. */
 .hero-copy > h1, .hero-copy > .motto { position:relative; top:-24px; }
 @media(max-width:649px){ .hero-copy > h1, .hero-copy > .motto { top:-20px; } }
+
+.contact p.contact-intro, .contact p.contact-press { font-family:Lora,Georgia,serif; font-size:17px; line-height:1.65; }
+.contact p.contact-intro { margin:0 0 24px; }
+.contact p.contact-press { margin:24px 0 0; }
+.contact .contact-press a { color:#c5a568; text-decoration:underline; text-underline-offset:3px; }
