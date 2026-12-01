@@ -572,4 +572,4 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .portfolio-item:last-child { border-bottom:0; padding-bottom:0; }
 .portfolio-item .performance { margin:0 0 14px; color:#c5a568; font-size:14px; }
 
-.portfolio-item .performance { line-height:1.85; }
+.portfolio-item .performance { line-height:1.35; display:flex; flex-direction:column; gap:9px; overflow-wrap:break-word; }
