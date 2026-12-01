@@ -505,23 +505,22 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .recording:hover .recording-caption { color:#e0c58c; }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#111110 0%,rgba(17,17,16,.72) 24%,transparent 72%); } }
 
-/* Contact — light editorial section */
-.contact .rule { margin: 20px 0 26px; }
-.contact p { margin: 0 0 14px; line-height: 1.65; }
-.contact p a:not(.cta) { color: #252422; text-decoration-color: #92743b; text-underline-offset: 4px; overflow-wrap: anywhere; }
-.contact .social-links { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 20px 0 26px; color: #80652f; }
-.contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: inherit; text-decoration: none; }
-.contact .social-links a:hover { color: #252422; }
-.contact .social-links svg { width: 24px; height: 24px; }
-.contact .cta { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 100%; background: #252422; color: #f4f0e8; border: 1px solid #92743b; padding: 17px 22px; box-shadow: inset 0 0 0 4px #252422, inset 0 0 0 5px #b89a5c; }
-.contact .cta::before { content: ""; flex: 0 0 24px; height: 24px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5a568' stroke-width='1.3'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Ccircle cx='8' cy='10' r='2.5'/%3E%3Cpath d='M4 17c0-5 8-5 8 0M15 9h4M15 13h4'/%3E%3C/svg%3E"); }
-@media (prefers-reduced-motion:no-preference) { .contact .cta { transition: background-color .2s, box-shadow .2s; } }
-.contact .cta span { color: #e0c58c; margin: 0; }
-.contact .cta:hover { background: #40382b; box-shadow: inset 0 0 0 4px #40382b, inset 0 0 0 5px #e0c58c; }
-.contact p:last-child { margin-bottom: 0; }
+/* Contact — dark editorial */
+.contact { background: #111; color: #e5dece; border-bottom-color: #35312b; }
+.contact .inner > div { max-width: 440px; }
+.contact h2 { font-family: Lora, Georgia, serif; font-weight: 400; }
+.contact .rule { width: 36px; height: 1px; margin: 20px 0 26px; }
+.contact p { margin: 0 0 6px; line-height: 1.65; }
+.contact p a { text-decoration: none; overflow-wrap: anywhere; }
+.contact p a:hover { color: #c5a568; }
+.contact .social-links { display: flex; align-items: center; gap: 4px; margin: 18px 0; color: #b79b65; }
+.contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; text-decoration: none; }
+.contact .social-links a:hover { color: #e5dece; }
+.contact .contact-save { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #35312b; padding: 14px 0; color: #b79b65; text-decoration: none; font-size: 14px; }
+.contact .contact-save:hover { color: #e5dece; }
 
 /* Keep anchored sections visible below the sticky header. */
 html { scroll-padding-top: 100px; }
-.contact .social-links a[aria-label="YouTube"] svg path { fill: #f4f0e8; }
+.contact .social-links a[aria-label="YouTube"] svg path { fill: #111; }
 
 .hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Lora, Georgia, serif; color: #c6ad7d; margin: 18px 0; }
