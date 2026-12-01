@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400..600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
@@ -801,3 +801,6 @@ h2 { font-size:clamp(37.8px,4.2vw,54.6px); }
 .portfolio-item .performance { font-size:15.4px; }
 .downloads .usage-terms { font-size:13.65px; line-height:1.6; }
 footer .rights { font-size:12.6px; }
+
+/* Reading weight and rhythm */
+body,.section p,.contact p.contact-intro,.contact p.contact-press,.portfolio-item .work-description,.portfolio-item .performance,.downloads .usage-terms { font-weight:450; line-height:1.55; }
