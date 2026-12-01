@@ -584,3 +584,20 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero .motto { margin-top:16px; padding-left:12px; }
 
 .hero .motto-author { display:block; font-size:.75em; font-style:normal; text-align:right; margin-top:5px; }
+
+/* Keep primary actions in the initial viewport where space permits. */
+.hero .motto-author { padding-right:24px; }
+.hero .motto { margin-top:12px; margin-bottom:20px; line-height:1.35; }
+@media(max-width:649px){
+ .hero-photo { height:clamp(120px,calc(100svh - 365px),min(100vw,390px)); }
+ .hero-copy { margin-top:-48px; padding-bottom:24px; }
+ .hero h1 { font-size:clamp(36px,10.8vw,52px); }
+ .hero-actions { flex-wrap:nowrap; column-gap:clamp(12px,5vw,32px); }
+ .hero-actions .cta { padding:10px 14px; }
+ .hero-actions .hero-secondary { white-space:nowrap; }
+}
+@media(min-width:650px) and (max-height:650px){
+ .hero { min-height:calc(100svh - 74px); }
+ .hero-copy { padding-top:20px; padding-bottom:20px; }
+ .hero h1 { font-size:clamp(36px,6vw,64px); }
+}
