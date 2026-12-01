@@ -850,4 +850,4 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 
 /* Header role and consistent quote typography */
 .site-header .brand-role { font-size:18px; }
-.hero .motto,.hero .motto-author { font-family:var(--ui); font-weight:450; font-style:normal; }
+.hero .motto,.hero .motto-author { font-family:Newsreader,Georgia,serif; font-weight:400; font-style:normal; }
