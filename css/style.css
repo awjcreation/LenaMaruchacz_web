@@ -659,3 +659,9 @@ main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); 
 .hero .hero-actions .play-icon { color:inherit; width:16px; height:16px; }
 .hero .hero-actions a:hover { color:#f4f0e8; }
 @media(max-width:649px){ .hero-copy { padding-bottom:40px; } .hero .hero-actions { justify-content:flex-start; gap:20px; } }
+
+.hero .hero-actions { gap:36px; }
+.hero .hero-actions .hero-secondary { gap:9px; }
+.hero .motto { font-style:italic; }
+.hero .motto-author { font-style:normal; }
+@media(max-width:649px){ .hero .hero-actions { gap:clamp(20px,8vw,36px); } }
