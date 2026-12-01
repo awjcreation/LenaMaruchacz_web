@@ -1,5 +1,5 @@
 {
-  "email": "",
+  "email": "hello@lenamaruchacz.com",
   "recordings": [
     {
       "composer": "David Salleras",
@@ -9,8 +9,11 @@
     }
   ],
   "social": {
-    "facebook": "",
-    "instagram": "",
-    "youtube": ""
-  }
+    "facebook": "https://www.facebook.com/share/1EEVRzirth/",
+    "instagram": "https://www.instagram.com/lena_maruchacz/",
+    "youtube": "https://www.youtube.com/@lenamaruchacz"
+  },
+  "phone": "",
+  "website": "https://awjcreation.github.io/LenaMaruchacz_web/",
+  "role": "Saxophonist"
 }

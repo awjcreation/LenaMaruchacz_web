@@ -2,13 +2,13 @@ from pathlib import Path
 import json, html, re
 from urllib.parse import quote
 root = Path(__file__).resolve().parent
-cfg = json.loads((root / 'data/site.json').read_text())
+cfg = json.loads((root / 'data/site.json').read_text(encoding='utf-8'))
 e = html.escape
 for lang in ('pl', 'en'):
     pl = lang == 'pl'
-    labels = ['O mnie', 'Konkursy', 'Kursy mistrzowskie', 'Muzyczne portfolio', 'Kontakt'] if pl else ['About', 'Competitions', 'Masterclasses', 'Music portfolio', 'Contact']
+    labels = ['O mnie', 'Konkursy', 'Kursy mistrzowskie', 'Muzyczne portfolio', 'Kontakt'] if pl else ['About', 'Competitions', 'Masterclasses', 'Musical Portfolio', 'Contact']
     ids = ['about', 'competitions', 'masterclasses', 'portfolio', 'contact']
-    role = 'Saxophone Artist'
+    role = cfg['role']
     sections = []
     nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#about">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><details open><summary>{('Muzyka' if pl else 'Music')}</summary><div class="subnav"><a href="#portfolio">{labels[3]}</a></div></details><a class="nav-contact" href="#contact">{labels[4]}</a>"""
     icons = {'facebook': '<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8z" fill="currentColor"/>', 'instagram': '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>', 'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#111"/>'}
@@ -17,10 +17,10 @@ for lang in ('pl', 'en'):
         url = cfg.get('social', {}).get(key, '')
         label = {'facebook': 'Facebook', 'instagram': 'Instagram', 'youtube': 'YouTube'}[key]
         svg = f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{icon}</svg>'
-        social.append(f'<a href="{e(url, quote=True)}" aria-label="{label}">{svg}</a>' if url.startswith('https://') else f'''<span aria-label="{label} — {('link do uzupełnienia' if pl else 'link pending')}" role="img">{svg}</span>''')
+        social.append(f'<a href="{e(url, quote=True)}" aria-label="{label}" target="_blank" rel="noopener noreferrer">{svg}</a>' if url.startswith('https://') else f'''<span aria-label="{label} — {('link do uzupełnienia' if pl else 'link pending')}" role="img">{svg}</span>''')
     nav += '<div class="social-links">' + ''.join(social) + '</div>'
     for i, l in zip(ids, labels):
-        content = ''.join(('<p>' + e(p).replace('\n', '<br>') + '</p>' for p in (root / f'content/{lang}/{i}.txt').read_text().strip().split('\n\n') if p.strip()))
+        content = ''.join(('<p>' + e(p).replace('\n', '<br>') + '</p>' for p in (root / f'content/{lang}/{i}.txt').read_text(encoding='utf-8').strip().split('\n\n') if p.strip()))
         extra = ''
         if i == 'about':
             extra = '<img class="concert" src="assets/concert.jpg" width="1536" height="1024" loading="lazy" alt="' + ('Występ koncertowy' if pl else 'Concert performance') + '">'
@@ -33,12 +33,35 @@ for lang in ('pl', 'en'):
             content += '</div>'
         if i == 'contact' and cfg['email']:
             content += f"""<p><a href="mailto:{e(quote(cfg['email'], safe='@.+-'))}">{e(cfg['email'])}</a></p>"""
+        if i == 'contact':
+            if cfg.get('phone'):
+                content += f'<p><a href="tel:{e(cfg["phone"], quote=True)}">{e(cfg["phone"])}</a></p>'
+            content += '<div class="social-links">' + ''.join(social) + '</div>'
+            save = 'Zapisz w kontaktach' if pl else 'Save to contacts'
+            content += f'<a class="contact-save" href="lena-maruchacz.vcf" download>{save} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>'
         sections.append(f'<section class="section {i}" id="{i}"><div class="inner">{extra}<div><h2>{e(l)}</h2><div class="rule"></div>{content}</div></div></section>')
     filename = 'index.html' if pl else 'en.html'
     other = 'en.html' if pl else 'index.html'
     skip = 'Przejdź do treści' if pl else 'Skip to content'
     menu = 'Menu'
-    cta = 'Poznaj mnie' if pl else 'Discover more'
+    cta = 'Poznaj mnie' if pl else 'Get to know me'
     desc = f'Lena Maruchacz — {role}.'
-    page = f'''<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{desc}</title><meta name="description" content="{desc}"><meta property="og:title" content="{desc}"><meta property="og:type" content="website"><meta property="og:description" content="{desc}"><link rel="alternate" hreflang="{('en' if pl else 'pl')}" href="{other}"><link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"><link rel="stylesheet" href="css/style.css?v=20261201-7"><script src="js/main.js" defer></script></head><body><a class="skip" href="#main">{skip}</a><header class="site-header"><a class="brand" href="{filename}"><span class="brand-text">Lena Maruchacz<span class="brand-role" lang="en">Saxophone Artist</span></span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="{menu}" hidden><span class="hamburger" aria-hidden="true"></span></button><nav id="navigation" aria-label="{menu}">{nav}</nav><div class="language"><a href="index.html" lang="pl" hreflang="pl" {('aria-current="page"' if pl else '')}>PL</a> <span aria-hidden="true">|</span> <a href="en.html" lang="en" hreflang="en" {('aria-current="page"' if not pl else '')}>EN</a></div></header><main id="main"><section class="hero"><div class="hero-photo"><img src="assets/hero.jpg" width="1536" height="1024" alt="{('Występ z orkiestrą' if pl else 'Performance with orchestra')}"></div><div class="hero-copy"><h1>Lena<br>Maruchacz</h1><p class="role">{role}</p><div class="rule"></div><a class="cta" href="#about">{cta} <span aria-hidden="true">→</span></a></div></section>{''.join(sections)}</main><footer>© Lena Maruchacz</footer></body></html>'''
+    motto = e((root / f'content/{lang}/motto.txt').read_text(encoding='utf-8').strip())
+    page = f'''<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{desc}</title><meta name="description" content="{desc}"><meta property="og:title" content="{desc}"><meta property="og:type" content="website"><meta property="og:description" content="{desc}"><link rel="alternate" hreflang="{('en' if pl else 'pl')}" href="{other}"><link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"><link rel="stylesheet" href="css/style.css?v=20261201-9"><script src="js/main.js" defer></script></head><body><a class="skip" href="#main">{skip}</a><header class="site-header"><a class="brand" href="{filename}"><span class="brand-text">Lena Maruchacz<span class="brand-role" lang="en">{e(role)}</span></span></a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="{menu}" hidden><span class="hamburger" aria-hidden="true"></span></button><nav id="navigation" aria-label="{menu}">{nav}</nav><div class="language"><a href="index.html" lang="pl" hreflang="pl" {('aria-current="page"' if pl else '')}>PL</a> <span aria-hidden="true">|</span> <a href="en.html" lang="en" hreflang="en" {('aria-current="page"' if not pl else '')}>EN</a></div></header><main id="main"><section class="hero"><div class="hero-photo"><img src="assets/hero.jpg" width="1536" height="1024" alt="{('Występ z orkiestrą' if pl else 'Performance with orchestra')}"></div><div class="hero-copy"><h1>Lena<br>Maruchacz</h1><p class="motto">{motto}</p><div class="rule"></div><a class="cta" href="#about">{cta} <span aria-hidden="true">→</span></a></div></section>{''.join(sections)}</main><footer>© Lena Maruchacz</footer></body></html>'''
     (root / filename).write_text(page, encoding='utf-8')
+
+# Generate the shared contact card from the same configuration.
+def vescape(value):
+    return value.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
+
+lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Maruchacz;Lena;;;', 'FN:Lena Maruchacz',
+         'TITLE:' + vescape(cfg['role']), 'URL;TYPE=WORK:' + cfg['website']]
+if cfg.get('email'):
+    lines.append('EMAIL;TYPE=INTERNET,WORK:' + cfg['email'])
+if cfg.get('phone'):
+    lines.append('TEL;TYPE=WORK:' + cfg['phone'])
+for key, url in cfg['social'].items():
+    if url.startswith('https://'):
+        lines.append('URL;TYPE=' + key + ':' + url)
+lines.append('END:VCARD')
+(root / 'lena-maruchacz.vcf').write_bytes(('\r\n'.join(lines) + '\r\n').encode('utf-8'))

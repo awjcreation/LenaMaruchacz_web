@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible {
   background: white;
   color: black;
   padding: 12px;
-  z-index: 5;
+  z-index: 1100;
 }
 
 .skip:focus {
@@ -84,11 +84,6 @@ h1 {
 h2 {
   font: normal 36px/1.15 Georgia,serif;
   margin: 0;
-}
-
-.role {
-  font: italic 22px Georgia,serif;
-  margin: 18px 0;
 }
 
 .rule {
@@ -191,15 +186,6 @@ footer {
     padding: 60px 6%;
     width: 58%;
   }
-  .hero-copy:before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -300px 0 -300px -100px;
-    background: rgba(11,11,11,.75);
-    transform: skewX(-18deg);
-    transform-origin: bottom right;
-  }
   h1 {
     font-size: clamp(44px,6vw,86px);
   }
@@ -250,7 +236,7 @@ footer {
   background: #111;
   color: #fff;
   font-family: Arial,sans-serif;
-  
+
 }
 
 .site-header .brand {
@@ -486,12 +472,11 @@ summary:focus-visible {
 
 /* Contemporary Classical Editorial */
 body { background:#f4f0e8; color:#252422; font-family:Inter,Arial,sans-serif; }
-h1,h2,.role { font-family:"Cormorant Garamond",Georgia,serif; }
+h1,h2 { font-family:"Cormorant Garamond",Georgia,serif; }
 h1 { font-weight:500; }
 h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .hero { background:#111110; }
 .hero-photo:after { background:linear-gradient(0deg,#111110,transparent 42%); }
-.hero-copy:before { display:none; }
 .section { border-bottom-color:#d8d1c4; }
 .competitions,.portfolio,footer { background:#252422; color:#f4f0e8; }
 .about p { font-family: Lora, Georgia, serif; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
@@ -513,7 +498,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .contact p { margin: 0 0 6px; line-height: 1.65; }
 .contact p a { text-decoration: none; overflow-wrap: anywhere; }
 .contact p a:hover { color: #c5a568; }
-.contact .social-links { display: flex; align-items: center; gap: 4px; margin: 18px 0; color: #b79b65; }
+.contact .social-links { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 18px 0; color: #c5a568; }
 .contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; text-decoration: none; }
 .contact .social-links a:hover { color: #e5dece; }
 .contact .contact-save { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #35312b; padding: 14px 0; color: #b79b65; text-decoration: none; font-size: 14px; }

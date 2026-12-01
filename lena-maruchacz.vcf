@@ -2,10 +2,10 @@ BEGIN:VCARD
 VERSION:3.0
 N:Maruchacz;Lena;;;
 FN:Lena Maruchacz
-TITLE:Saxophone Artist
+TITLE:Saxophonist
 URL;TYPE=WORK:https://awjcreation.github.io/LenaMaruchacz_web/
-URL;TYPE=YouTube:https://www.youtube.com/@lenamaruchacz
 EMAIL;TYPE=INTERNET,WORK:hello@lenamaruchacz.com
-URL;TYPE=Facebook:https://www.facebook.com/share/1EEVRzirth/
-URL;TYPE=Instagram:https://www.instagram.com/lena_maruchacz/
+URL;TYPE=facebook:https://www.facebook.com/share/1EEVRzirth/
+URL;TYPE=instagram:https://www.instagram.com/lena_maruchacz/
+URL;TYPE=youtube:https://www.youtube.com/@lenamaruchacz
 END:VCARD
