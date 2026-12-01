@@ -601,3 +601,12 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
  .hero-copy { padding-top:20px; padding-bottom:20px; }
  .hero h1 { font-size:clamp(36px,6vw,64px); }
 }
+
+/* Full first screen, including the closed 74px header. */
+.hero { min-height:calc(100svh - 74px); }
+@media(max-width:649px){
+ .hero { justify-content:flex-end; }
+ .hero-photo { flex:1 0 120px; height:auto; min-height:120px; }
+ .hero-photo img { position:absolute; inset:0; }
+ .hero-copy { flex:0 0 auto; padding-bottom:32px; }
+}
