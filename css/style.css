@@ -499,3 +499,16 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .recording .recording-caption { display:block; padding:14px 0 8px; }
 .recording:hover .recording-caption { color:#e0c58c; }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#111110 0%,rgba(17,17,16,.72) 24%,transparent 72%); } }
+
+/* Contact — light editorial section */
+.contact .rule { margin: 20px 0 26px; }
+.contact p { margin: 0 0 14px; line-height: 1.65; }
+.contact p a:not(.cta) { color: #252422; text-decoration-color: #92743b; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.contact .social-links { display: flex; align-items: center; gap: 12px; margin: 20px 0 26px; color: #80652f; }
+.contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #b89a5c; border-radius: 50%; text-decoration: none; }
+.contact .social-links a:hover { background: #e8dfcd; color: #252422; }
+.contact .social-links svg { width: 23px; height: 23px; }
+.contact .cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 100%; background: #252422; color: #f4f0e8; border-color: #92743b; padding: 12px 20px; }
+.contact .cta span { color: #e0c58c; margin: 0; }
+.contact .cta:hover { background: #40382b; }
+.contact p:last-child { margin-bottom: 0; }
