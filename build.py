@@ -29,7 +29,7 @@ for lang in ('pl', 'en'):
             for r in cfg['recordings']:
                 if not re.fullmatch('[A-Za-z0-9_-]{11}', r['youtubeId']):
                     continue
-                content += f"""<a class="recording" href="https://www.youtube.com/watch?v={r['youtubeId']}"><span class="play" aria-hidden="true">▶</span><span>{e(r['composer'])} — {e(r['title'])}<small>{e(r.get('event', ''))} · YouTube</small></span></a>"""
+                content += f"""<a class="recording" href="https://www.youtube.com/watch?v={r['youtubeId']}"><span class="video-frame"><img class="video-thumb" src="https://i.ytimg.com/vi/{r['youtubeId']}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></span><span class="recording-caption">{e(r['composer'])} — {e(r['title'])}<small>{e(r.get('event', ''))} · YouTube</small></span></a>"""
             content += '</div>'
         if i == 'contact' and cfg['email']:
             content += f"""<p><a href="mailto:{e(quote(cfg['email'], safe='@.+-'))}">{e(cfg['email'])}</a></p>"""
