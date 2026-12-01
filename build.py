@@ -10,7 +10,7 @@ for lang in ('pl', 'en'):
     ids = ['about', 'competitions', 'masterclasses', 'portfolio', 'contact']
     role = cfg['role']
     sections = []
-    nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#biography">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><details open><summary>{('Muzyka' if pl else 'Music')}</summary><div class="subnav"><a href="#portfolio">{labels[3]}</a></div></details><a class="nav-contact" href="#contact">{labels[4]}</a>"""
+    nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#biography">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><a class="nav-portfolio" href="#portfolio">Portfolio</a><a class="nav-contact" href="#contact">{labels[4]}</a>"""
     icons = {'facebook': '<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8z" fill="currentColor"/>', 'instagram': '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>', 'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#111"/>'}
     social = []
     for key, icon in icons.items():
@@ -55,7 +55,7 @@ for lang in ('pl', 'en'):
         elif i in ('competitions', 'masterclasses'):
             heading = f'<h3>{e(l)}</h3><div class="rule"></div>'
         elif i == 'portfolio':
-            heading = '<h2>' + ('Muzyka' if pl else 'Music') + f'</h2><div class="rule"></div><h3>{e(l)}</h3>'
+            heading = '<h2>Portfolio</h2><div class="rule"></div>'
         sections.append(f'<section class="section {i}" id="{i}"><div class="inner">{extra}<div>{heading}{content}</div></div></section>')
     filename = 'index.html' if pl else 'en.html'
     other = 'en.html' if pl else 'index.html'
