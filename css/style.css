@@ -701,56 +701,62 @@ main > section.contact { min-height:var(--section-height,calc(100svh - 146px)); 
 .back-to-top svg path { stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
 /* Contemporary Concert — reversible theme */
-:root { --gold:#c8b398; --concert-dark:#181618; --concert-wine:#34262c; --concert-paper:#f1ede7; --concert-ink:#282326; --display:'Bodoni Moda',Georgia,serif; --ui:Manrope,Arial,sans-serif; }
+:root { --gold:#bfae8d; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; --concert-ink:#282326; --display:'Bodoni Moda',Georgia,serif; --ui:Manrope,Arial,sans-serif; }
 body { background:var(--concert-paper); color:var(--concert-ink); font-family:var(--ui); }
-.site-header { background:var(--concert-dark); border-bottom-color:#59434a; }
+.site-header { background:var(--concert-dark); border-bottom-color:#49443b; }
 .site-header .brand,h1,h2,h3,.hero h1,.contact h2 { font-family:var(--display); font-weight:500; }
 .site-header .brand-role,.hero .motto { font-family:var(--display); }
 .site-header .brand { letter-spacing:.025em; }
 .site-header .language,.site-header #navigation,.section p,.contact p,.cta,.contact-save,.hero-secondary,.recording-caption,footer,.download-links button { font-family:var(--ui); }
-.hero { background:linear-gradient(125deg,#181618,#34262c); color:var(--concert-paper); }
-.hero-photo:after { background:linear-gradient(0deg,#302329 0%,rgba(48,35,41,.85) 12%,transparent 55%); }
-.hero .motto { color:#e4d4c3; }
+.hero { background:linear-gradient(125deg,#141414,#242424); color:var(--concert-paper); }
+.hero-photo:after { background:linear-gradient(0deg,#242424 0%,rgba(36,36,36,.85) 12%,transparent 55%); }
+.hero .motto { color:#e6dfd2; }
 .hero .motto-author { font-family:var(--ui); }
-.hero .hero-actions .cta { background:var(--gold); color:#181618; border-color:var(--gold); }
-.hero .hero-actions .cta:hover { background:#e2cfb7; color:#181618; }
+.hero .hero-actions .cta { background:var(--gold); color:#141414; border-color:var(--gold); }
+.hero .hero-actions .cta:hover { background:#d8c8a9; color:#141414; }
 .hero .hero-actions .hero-secondary { color:var(--concert-paper); }
-.section { border-bottom-color:#d6cdc5; }
-.biography,.downloads { background:#f1ede7; }
-.about,.masterclasses { background:#e9e2dc; }
+.section { border-bottom-color:#d8d4cd; }
+.biography,.downloads { background:#f5f2ed; }
+.about,.masterclasses { background:#eeebe5; }
 .competitions,.portfolio { background:var(--concert-wine); color:var(--concert-paper); }
 .contact,footer { background:var(--concert-dark); color:var(--concert-paper); }
-.rule { background:#a88b70; height:1px; }
+.rule { background:#a28e6b; height:1px; }
 .portfolio-item .recording-caption { font-family:var(--display); font-weight:500; }
 .portfolio-item .performance { font-family:var(--ui); }
-.portfolio-item { border-bottom-color:#69565c; }
-.contact .contact-save:hover,.cta:hover { background:#49343c; }
-.download-links button { border-color:#806657; }
-@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#181618 0%,rgba(35,24,29,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
+.portfolio-item { border-bottom-color:#55514b; }
+.contact .contact-save:hover,.cta:hover { background:#35322c; }
+.download-links button { border-color:#807057; }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
 
 /* Contemporary Concert — experimental branch */
-:root { --gold:#c8b398; --wine:#342026; --ink:#181618; --paper:#f1ede7; --display:'Bodoni Moda',Georgia,serif; }
+:root { --gold:#bfae8d; --wine:#242424; --ink:#141414; --paper:#f5f2ed; --display:'Bodoni Moda',Georgia,serif; }
 body { background:var(--paper); color:var(--ink); }
-.site-header { background:#1b1417; border-bottom-color:#59434a; }
+.site-header { background:#141414; border-bottom-color:#49443b; }
 .site-header .brand,.site-header .brand-role,h1,h2,h3,.contact h2,.hero h1,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
-.hero { background:linear-gradient(155deg,#181618 20%,#342026 100%); color:var(--paper); }
-.hero-photo:after { background:linear-gradient(0deg,#2c1d22 0%,rgba(44,29,34,.65) 16%,transparent 55%); }
+.hero { background:linear-gradient(155deg,#141414 20%,#242424 100%); color:var(--paper); }
+.hero-photo:after { background:linear-gradient(0deg,#242424 0%,rgba(36,36,36,.65) 16%,transparent 55%); }
 .hero h1 { font-weight:400; letter-spacing:-.045em; }
-.hero .motto { color:#e4d7c6; }
+.hero .motto { color:#e6dfd2; }
 .hero .motto-author { font-family:Manrope,Arial,sans-serif; font-size:.65em; }
-.hero .hero-actions .cta { background:var(--gold); color:#181618; border-color:var(--gold); }
-.hero .hero-actions .cta:hover { background:#e1cdb3; color:#181618; }
+.hero .hero-actions .cta { background:var(--gold); color:#141414; border-color:var(--gold); }
+.hero .hero-actions .cta:hover { background:#d8c8a9; color:#141414; }
 .hero .hero-actions .hero-secondary { color:var(--paper); }
-.section { border-bottom-color:#d6cdc5; }
+.section { border-bottom-color:#d8d4cd; }
 .section p { font-size:clamp(16px,1.3vw,18px); line-height:1.75; }
-.biography,.masterclasses { background:#e9e3dd; }
-.competitions { background:#34262c; color:var(--paper); }
-.portfolio { background:#211c20; color:var(--paper); }
-.contact,footer { background:#1b1417; color:var(--paper); }
-.rule { background:#a78e72; height:1px; width:42px; }
+.biography,.masterclasses { background:#eeebe5; }
+.competitions { background:#242424; color:var(--paper); }
+.portfolio { background:#242424; color:var(--paper); }
+.contact,footer { background:#141414; color:var(--paper); }
+.rule { background:#a28e6b; height:1px; width:42px; }
 .contact .contact-press a,.portfolio-item .performance { color:var(--gold); }
-.contact .contact-save:hover { background:#34262c; }
-.download-links button { border-color:#80634e; }
+.contact .contact-save:hover { background:#242424; }
+.download-links button { border-color:#807057; }
 .back-to-top { color:var(--gold); }
-@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#21191d 0%,rgba(33,25,29,.72) 20%,transparent 68%); } }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.72) 20%,transparent 68%); } }
 @media(max-width:649px){ .hero h1 { font-size:clamp(38px,11vw,54px); } .hero .motto { font-size:clamp(17px,4.5vw,21px); } .hero .hero-actions { gap:clamp(14px,5vw,32px); } .hero .hero-actions .cta { padding:10px 14px; } .site-header .brand { letter-spacing:.015em; } }
+
+/* Modern Classical palette */
+:root { --gold:#bfae8d; --ink:#141414; --paper:#f5f2ed; --wine:#242424; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; }
+.hero { background:linear-gradient(155deg,#141414,#242424); }
+.hero-photo:after { background:linear-gradient(0deg,#242424,rgba(36,36,36,.65) 16%,transparent 55%); }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414,rgba(20,20,20,.72) 20%,transparent 68%); } }
