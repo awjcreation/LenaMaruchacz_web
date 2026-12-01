@@ -868,3 +868,6 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 .hamburger::after { width:18px; }
 .menu-toggle[aria-expanded="true"] .hamburger::before,.menu-toggle[aria-expanded="true"] .hamburger::after { left:6px; }
 .hero .motto-author { margin-top:5px; font-style:italic; }
+
+/* Increase language-to-menu spacing by 60% (6px to 9.6px) */
+.site-header .language { margin-right:3.6px; }
