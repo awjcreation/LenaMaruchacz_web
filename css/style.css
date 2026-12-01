@@ -833,3 +833,11 @@ body,.section p,.contact p.contact-intro,.contact p.contact-press,.portfolio-ite
 h1,h2,h3,.hero .motto,.site-header .brand-role,.portfolio-item .recording-caption { font-family:var(--display); font-weight:500; }
 .hero h1,.site-header .brand { font-family:"Bodoni Moda",Georgia,serif; font-weight:600; }
 .site-header .brand-role { font-style:italic; }
+
+/* Restore Newsreader headings and white artist name */
+:root { --display:Newsreader,Georgia,serif; }
+h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-item .recording-caption { font-family:var(--display); }
+.hero h1 { font-weight:400; color:#f5f2ed; background:none; -webkit-text-fill-color:currentColor; }
+.site-header .brand { font-weight:400; color:#f5f2ed; }
+.site-header .brand-role { font-weight:400; color:var(--gold); }
+.hero .motto { font-weight:400; }
