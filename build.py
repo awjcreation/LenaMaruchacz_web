@@ -51,9 +51,9 @@ for lang in ('pl', 'en'):
         if i == 'about':
             heading += content + '<h3 id="biography">' + ('Biografia' if pl else 'Biography') + '</h3>'
             bio_path = root / f'content/{lang}/biography.txt'
-            content = ''.join('<p>' + e(p) + '</p>' for p in bio_path.read_text(encoding='utf-8').strip().split('\n\n') if p.strip()) if bio_path.exists() else ''
+            content = ''.join('<p>' + e(p) + '</p>' for p in bio_path.read_text(encoding='utf-8').strip().split('\n\n') if p.strip()) if bio_path.exists() else '<p>' + e("Lena Maruchacz jest młodą saksofonistką specjalizującą się w muzyce klasycznej. Jej repertuar obejmuje utwory solowe, kameralne oraz koncertowe, ze szczególnym uwzględnieniem literatury saksofonowej XX i XXI wieku. Rozwija swój warsztat artystyczny poprzez udział w koncertach, konkursach i kursach mistrzowskich." if pl else "Lena Maruchacz is a young classical saxophonist. Her repertoire spans solo, chamber and concertante works, with a particular focus on twentieth- and twenty-first-century saxophone literature. She develops her artistic skills through concerts, competitions and masterclasses.") + '</p>'
         elif i in ('competitions', 'masterclasses'):
-            heading = f'<h3>{e(l)}</h3><div class="rule"></div>'
+            heading = f'<h3>{e(l)}</h3>'
         elif i == 'portfolio':
             heading = '<h2>Portfolio</h2><div class="rule"></div>'
         sections.append(f'<section class="section {i}" id="{i}"><div class="inner">{extra}<div>{heading}{content}</div></div></section>')
