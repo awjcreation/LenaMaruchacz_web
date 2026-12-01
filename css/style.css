@@ -645,3 +645,6 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 
 .contact .contact-save { display:flex; justify-content:center; gap:16px; width:max-content; max-width:100%; min-height:44px; padding:12px; font-size:14px; font-weight:400; border-radius:0; border:1px solid #c5a568; background:transparent; color:#c5a568; }
 .contact .contact-save .contact-card-icon { width:20px; height:20px; }
+
+/* Each section fills at least the visible area below the sticky header. */
+main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); }
