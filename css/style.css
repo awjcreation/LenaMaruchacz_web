@@ -646,7 +646,7 @@ main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); 
 /* Align section boundaries immediately below the closed header. */
 main > section[id] { scroll-margin-top:0; }
 
-.downloads .usage-terms { font-size:13px; line-height:1.6; margin-top:24px; color:inherit; opacity:.85; max-width:620px; }
+.downloads .usage-terms { font-size:13px; line-height:1.6; margin:auto 0 0; padding-top:14px; border-top:1px solid currentColor; color:inherit; opacity:.75; max-width:620px; }
 footer .rights { display:block; font-size:12px; margin-top:4px; }
 
 /* Contact and footer share the final viewport; content may grow on short screens. */
@@ -673,3 +673,9 @@ html { scroll-behavior:auto; }
 /* Peer subsections of About: consistent heading spacing. */
 .biography h3,.competitions h3,.masterclasses h3 { margin:0 0 18px; }
 .biography p,.competitions p,.masterclasses p { margin:0; }
+
+/* Keep download usage note at the bottom of the section. */
+main > section.downloads { display:flex; flex-direction:column; }
+.downloads .inner { flex:1; display:flex; flex-direction:column; width:100%; margin:0 auto; }
+.downloads .inner > div { flex:1; display:flex; flex-direction:column; }
+.downloads .download-links { margin-bottom:32px; }
