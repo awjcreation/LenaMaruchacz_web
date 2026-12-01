@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Lora:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;1,400&display=swap');
 * {
   box-sizing: border-box;
 }
@@ -523,3 +523,5 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 /* Keep anchored sections visible below the sticky header. */
 html { scroll-padding-top: 100px; }
 .contact .social-links a[aria-label="YouTube"] svg path { fill: #f4f0e8; }
+
+.hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Lora, Georgia, serif; color: #c6ad7d; margin: 18px 0; }
