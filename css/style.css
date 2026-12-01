@@ -788,3 +788,16 @@ h1,h2,h3,.site-header .brand,.site-header .brand-role,.hero .motto,.portfolio-it
 :root { --display:Newsreader,Georgia,serif; --ui:Figtree,Arial,sans-serif; }
 body,.section p,.download-links button,.hero .motto-author { font-family:var(--ui); }
 h1,h2,h3,.site-header .brand,.site-header .brand-role,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
+
+/* Typography scale refinement */
+h2 { font-size:clamp(37.8px,4.2vw,54.6px); }
+.section h3 { font-size:clamp(28.08px,3.24vw,38.88px); }
+.section p,.contact p.contact-intro,.contact p.contact-press { font-family:var(--ui); font-size:clamp(17.6px,1.43vw,19.8px); line-height:1.8; }
+.hero .motto { font-size:clamp(18.7px,4.95vw,23.1px); }
+.hero .hero-actions .cta,.hero .hero-actions .hero-secondary,.contact .contact-save { font-size:15.75px; }
+.download-links button { font-size:1.05rem; }
+.portfolio-item .recording-caption { font-size:clamp(20.9px,2.2vw,26.4px); }
+.portfolio-item .work-description { font-size:17.6px; }
+.portfolio-item .performance { font-size:15.4px; }
+.downloads .usage-terms { font-size:13.65px; line-height:1.6; }
+footer .rights { font-size:12.6px; }
