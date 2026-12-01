@@ -57,13 +57,14 @@ def vescape(value):
     return value.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\n', '\\n')
 
 lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Maruchacz;Lena;;;', 'FN:Lena Maruchacz',
-         'TITLE:' + vescape(cfg['role']), 'URL;TYPE=WORK:' + cfg['website']]
+         'TITLE:' + vescape(cfg['role']), 'NOTE:' + vescape(cfg['role']), 'URL;TYPE=WORK:' + cfg['website']]
 if cfg.get('email'):
     lines.append('EMAIL;TYPE=INTERNET,WORK:' + cfg['email'])
 if cfg.get('phone'):
-    lines.append('TEL;TYPE=WORK:' + cfg['phone'])
-for key, url in cfg['social'].items():
+    lines.append('TEL;TYPE=CELL,VOICE:' + cfg['phone'])
+for idx, (key, url) in enumerate(cfg['social'].items(), 1):
     if url.startswith('https://'):
-        lines.append('URL;TYPE=' + key + ':' + url)
+        lines.append(f'item{idx}.URL:' + url)
+        lines.append(f'item{idx}.X-ABLabel:' + {'facebook': 'Facebook', 'instagram': 'Instagram', 'youtube': 'YouTube'}.get(key, key))
 lines.append('END:VCARD')
 (root / 'lena-maruchacz.vcf').write_bytes(('\r\n'.join(lines) + '\r\n').encode('utf-8'))
