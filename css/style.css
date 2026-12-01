@@ -694,3 +694,7 @@ main > section.contact { min-height:var(--section-height,calc(100svh - 146px)); 
 
 .back-to-top,.back-to-top:hover,.back-to-top:focus-visible { color:var(--gold); border-color:var(--gold); }
 .back-to-top svg,.back-to-top svg path { stroke:var(--gold); fill:none; }
+
+.back-to-top { border-width:1.5px; place-items:center; }
+.back-to-top svg { display:block; margin:0; width:20px; height:20px; }
+.back-to-top svg path { stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
