@@ -13,6 +13,36 @@
     button.setAttribute('aria-expanded', String(open));
   }
 
+  // Keep a selected section aligned while the mobile browser toolbar settles.
+  var pinned = null, pinUntil = 0, resizeFrame = 0;
+  function pin(target) {
+    pinned = target;
+    pinUntil = performance.now() + 1200;
+  }
+  function realign() {
+    if (!pinned || performance.now() > pinUntil) return;
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(function () {
+      if (pinned && performance.now() <= pinUntil)
+        pinned.scrollIntoView({block:'start',behavior:'auto'});
+    });
+  }
+  window.addEventListener('resize', realign);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', realign);
+  ['touchstart','wheel','pointerdown','keydown'].forEach(function (name) {
+    window.addEventListener(name, function () { pinned = null; }, {passive:true});
+  });
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target) pin(target);
+  });
+  if (location.hash) {
+    var initial = document.getElementById(location.hash.slice(1));
+    if (initial) pin(initial);
+  }
+
   button.hidden = false;
   setOpen(false);
   button.addEventListener('click', function () { setOpen(navigation.hidden); });
