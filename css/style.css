@@ -860,3 +860,11 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 .hero .motto-author { text-align:left; margin-top:10px; padding:0; }
 .hero .motto { margin-bottom:24px; }
 .hero .hero-actions { margin-top:0; }
+
+/* Longer menu strokes and refined attribution */
+.site-header .menu-toggle { width:31px; padding-left:6px; }
+.hamburger { width:25px; }
+.hamburger::before { width:25px; }
+.hamburger::after { width:18px; }
+.menu-toggle[aria-expanded="true"] .hamburger::before,.menu-toggle[aria-expanded="true"] .hamburger::after { left:6px; }
+.hero .motto-author { margin-top:5px; font-style:italic; }
