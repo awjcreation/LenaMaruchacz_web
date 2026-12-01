@@ -668,6 +668,8 @@ html { scroll-behavior:auto; }
 .hero .hero-actions .hero-secondary { color:#f4f0e8; }
 .hero .hero-actions .hero-secondary:hover { color:#c5a568; }
 
-/* Preserve breathing room above anchored subsection headings. */
-main h3[id] { scroll-margin-top:48px; }
-@media(min-width:1100px){ main h3[id] { scroll-margin-top:70px; } }
+
+
+/* Peer subsections of About: consistent heading spacing. */
+.biography h3,.competitions h3,.masterclasses h3 { margin:0 0 18px; }
+.biography p,.competitions p,.masterclasses p { margin:0; }
