@@ -701,7 +701,7 @@ main > section.contact { min-height:var(--section-height,calc(100svh - 146px)); 
 .back-to-top svg path { stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
 /* Contemporary Concert — reversible theme */
-:root { --gold:#cda77d; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; --concert-ink:#282326; --display:'Bodoni Moda',Georgia,serif; --ui:Manrope,Arial,sans-serif; }
+:root { --gold:#d8c19f; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; --concert-ink:#282326; --display:'Bodoni Moda',Georgia,serif; --ui:Manrope,Arial,sans-serif; }
 body { background:var(--concert-paper); color:var(--concert-ink); font-family:var(--ui); }
 .site-header { background:var(--concert-dark); border-bottom-color:#49443b; }
 .site-header .brand,h1,h2,h3,.hero h1,.contact h2 { font-family:var(--display); font-weight:500; }
@@ -729,7 +729,7 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
 
 /* Contemporary Concert — experimental branch */
-:root { --gold:#cda77d; --wine:#242424; --ink:#141414; --paper:#f5f2ed; --display:'Bodoni Moda',Georgia,serif; }
+:root { --gold:#d8c19f; --wine:#242424; --ink:#141414; --paper:#f5f2ed; --display:'Bodoni Moda',Georgia,serif; }
 body { background:var(--paper); color:var(--ink); }
 .site-header { background:#141414; border-bottom-color:#49443b; }
 .site-header .brand,.site-header .brand-role,h1,h2,h3,.contact h2,.hero h1,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
@@ -756,11 +756,19 @@ body { background:var(--paper); color:var(--ink); }
 @media(max-width:649px){ .hero h1 { font-size:clamp(38px,11vw,54px); } .hero .motto { font-size:clamp(17px,4.5vw,21px); } .hero .hero-actions { gap:clamp(14px,5vw,32px); } .hero .hero-actions .cta { padding:10px 14px; } .site-header .brand { letter-spacing:.015em; } }
 
 /* Modern Classical palette */
-:root { --gold:#cda77d; --ink:#141414; --paper:#f5f2ed; --wine:#242424; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; }
+:root { --gold:#d8c19f; --ink:#141414; --paper:#f5f2ed; --wine:#242424; --concert-dark:#141414; --concert-wine:#242424; --concert-paper:#f5f2ed; }
 .hero { background:linear-gradient(155deg,#141414,#242424); }
 .hero-photo:after { background:linear-gradient(0deg,#242424,rgba(36,36,36,.65) 16%,transparent 55%); }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414,rgba(20,20,20,.72) 20%,transparent 68%); } }
 
-:root { --gold:#cda77d; }
+:root { --gold:#d8c19f; }
 .hero .motto { color:var(--gold); }
 .rule { background:#a78360; }
+
+/* Satin Champagne Gold */
+:root { --gold:#d8c19f; --gold-gradient:linear-gradient(45deg,#bba383 0%,#efe0c6 48%,#d0b797 100%); }
+.hero .hero-actions .cta { background:var(--gold-gradient); color:#141414; }
+.hero .hero-actions .cta:hover { background:#efe0c6; }
+.site-header .brand-role,.hero .motto { color:var(--gold); background:var(--gold-gradient); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.rule { background:var(--gold-gradient); }
+.contact .contact-save,.back-to-top { border-image:var(--gold-gradient) 1; }
