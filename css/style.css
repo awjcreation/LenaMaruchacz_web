@@ -847,3 +847,7 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 /* Lift hero title and quote without moving the actions */
 .hero h1,.hero .motto { position:relative; top:-16px; }
 .hero .motto { font-style:normal; }
+
+/* Header role and consistent quote typography */
+.site-header .brand-role { font-size:18px; }
+.hero .motto,.hero .motto-author { font-family:var(--ui); font-weight:450; font-style:normal; }
