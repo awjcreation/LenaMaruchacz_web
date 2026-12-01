@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 * {
   box-sizing: border-box;
@@ -698,3 +699,31 @@ main > section.contact { min-height:var(--section-height,calc(100svh - 146px)); 
 .back-to-top { border-width:1.5px; place-items:center; }
 .back-to-top svg { display:block; margin:0; width:20px; height:20px; }
 .back-to-top svg path { stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Contemporary Concert — reversible theme */
+:root { --gold:#c8b398; --concert-dark:#181618; --concert-wine:#34262c; --concert-paper:#f1ede7; --concert-ink:#282326; --display:'Bodoni Moda',Georgia,serif; --ui:Manrope,Arial,sans-serif; }
+body { background:var(--concert-paper); color:var(--concert-ink); font-family:var(--ui); }
+.site-header { background:var(--concert-dark); border-bottom-color:#59434a; }
+.site-header .brand,h1,h2,h3,.hero h1,.contact h2 { font-family:var(--display); font-weight:500; }
+.site-header .brand-role,.hero .motto { font-family:var(--display); }
+.site-header .brand { letter-spacing:.025em; }
+.site-header .language,.site-header #navigation,.section p,.contact p,.cta,.contact-save,.hero-secondary,.recording-caption,footer,.download-links button { font-family:var(--ui); }
+.hero { background:linear-gradient(125deg,#181618,#34262c); color:var(--concert-paper); }
+.hero-photo:after { background:linear-gradient(0deg,#302329 0%,rgba(48,35,41,.85) 12%,transparent 55%); }
+.hero .motto { color:#e4d4c3; }
+.hero .motto-author { font-family:var(--ui); }
+.hero .hero-actions .cta { background:var(--gold); color:#181618; border-color:var(--gold); }
+.hero .hero-actions .cta:hover { background:#e2cfb7; color:#181618; }
+.hero .hero-actions .hero-secondary { color:var(--concert-paper); }
+.section { border-bottom-color:#d6cdc5; }
+.biography,.downloads { background:#f1ede7; }
+.about,.masterclasses { background:#e9e2dc; }
+.competitions,.portfolio { background:var(--concert-wine); color:var(--concert-paper); }
+.contact,footer { background:var(--concert-dark); color:var(--concert-paper); }
+.rule { background:#a88b70; height:1px; }
+.portfolio-item .recording-caption { font-family:var(--display); font-weight:500; }
+.portfolio-item .performance { font-family:var(--ui); }
+.portfolio-item { border-bottom-color:#69565c; }
+.contact .contact-save:hover,.cta:hover { background:#49343c; }
+.download-links button { border-color:#806657; }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#181618 0%,rgba(35,24,29,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
