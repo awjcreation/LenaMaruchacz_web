@@ -232,7 +232,7 @@ footer {
   grid-template-columns: minmax(0,1fr) auto 31px;
   grid-template-rows: 79px auto;
   align-items: center;
-  padding: 0 4.55% 9px;
+  padding: 0 4.55%;
   background: #111;
   color: #fff;
   font-family: Inter,sans-serif;
@@ -541,7 +541,7 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .portfolio-item .work-description { font-size:16px; margin:0; }
 
 /* Refined opening screen */
-.site-header { grid-template-rows:68px auto; padding-bottom:5px; border-bottom:1px solid #62543a; }
+.site-header { grid-template-rows:73px auto; padding-block:0; border-bottom:1px solid #62543a; }
 .hero-photo { height:min(120vw,540px); }
 .hero-photo:after { background:linear-gradient(0deg,#111110 0%,rgba(17,17,16,.85) 12%,transparent 55%); }
 .hero-copy { margin-top:-70px; padding-bottom:52px; }
