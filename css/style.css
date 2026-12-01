@@ -508,7 +508,9 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .contact .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #b89a5c; border-radius: 50%; text-decoration: none; }
 .contact .social-links a:hover { background: #e8dfcd; color: #252422; }
 .contact .social-links svg { width: 23px; height: 23px; }
-.contact .cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 100%; background: #252422; color: #f4f0e8; border-color: #92743b; padding: 12px 20px; }
+.contact .cta { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 100%; background: #252422; color: #f4f0e8; border: 1px solid #92743b; padding: 17px 22px; box-shadow: inset 0 0 0 4px #252422, inset 0 0 0 5px #b89a5c; }
+.contact .cta::before { content: ""; flex: 0 0 24px; height: 24px; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5a568' stroke-width='1.3'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Ccircle cx='8' cy='10' r='2.5'/%3E%3Cpath d='M4 17c0-5 8-5 8 0M15 9h4M15 13h4'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion:no-preference) { .contact .cta { transition: background-color .2s, box-shadow .2s; } }
 .contact .cta span { color: #e0c58c; margin: 0; }
-.contact .cta:hover { background: #40382b; }
+.contact .cta:hover { background: #40382b; box-shadow: inset 0 0 0 4px #40382b, inset 0 0 0 5px #e0c58c; }
 .contact p:last-child { margin-bottom: 0; }
