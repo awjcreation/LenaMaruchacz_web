@@ -610,3 +610,5 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
  .hero-photo img { position:absolute; inset:0; }
  .hero-copy { flex:0 0 auto; padding-bottom:32px; }
 }
+
+.hero .motto { padding-left:0; }
