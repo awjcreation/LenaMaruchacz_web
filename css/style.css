@@ -509,3 +509,10 @@ html { scroll-padding-top: 100px; }
 .contact .social-links a[aria-label="YouTube"] svg path { fill: #111; }
 
 .hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Lora, Georgia, serif; color: #c6ad7d; margin: 18px 0; }
+
+/* Explicit contact link and icon visibility. */
+.contact .social-links { visibility: visible; opacity: 1; justify-content: flex-start; }
+.contact .social-links a { color: #c5a568; visibility: visible; opacity: 1; }
+.contact .social-links svg { display: block; width: 24px; height: 24px; flex: none; }
+.contact .social-links a:hover, .contact .social-links a:focus-visible { color: #f4f0e8; }
+.contact .contact-save { border: 1px solid #b79b65; outline: 1px solid #62543a; outline-offset: -5px; padding: 16px 20px; }
