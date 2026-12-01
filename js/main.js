@@ -17,7 +17,17 @@
   setOpen(false);
   button.addEventListener('click', function () { setOpen(navigation.hidden); });
   navigation.addEventListener('click', function (event) {
-    if (event.target.closest('a')) setOpen(false);
+    var link = event.target.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    setOpen(false);
+    if (href && href.charAt(0) === '#') {
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      history.pushState(null, '', href);
+      requestAnimationFrame(function () { target.scrollIntoView({block:'start',behavior:'auto'}); });
+    }
   });
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && !navigation.hidden) {
