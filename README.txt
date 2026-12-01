@@ -4,4 +4,4 @@ Edytuj content/pl i content/en (UTF-8) oraz data/site.json. Uruchom python build
 
 CSS: css/style.css; po zmianie stylów zaktualizuj parametr v w build.py i wygeneruj strony. JS: js/main.js. Zdjęcia pozostają w assets. W3.CSS i Google Fonts są zasobami zewnętrznymi.
 
-Dane kontaktowe i social media są wspólne dla obu języków. Pusty telefon nie jest wyświetlany. Adres e-mail wymaga potwierdzenia. Konkursy i kursy wymagają rzeczywistych danych. Zweryfikuj linki, prawa do zdjęć i działanie w przeglądarkach przed publikacją.
+Dane kontaktowe i social media są wspólne dla obu języków. Pusty telefon jest wyświetlany jako +48 XXX XXX XXX, bez aktywnego linku. Adres e-mail wymaga potwierdzenia. Konkursy i kursy wymagają rzeczywistych danych. Zweryfikuj linki, prawa do zdjęć i działanie w przeglądarkach przed publikacją.
