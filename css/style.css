@@ -547,7 +547,7 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero-copy { margin-top:-70px; padding-bottom:52px; }
 .hero h1 { font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(42px,12vw,62px); line-height:1.08; letter-spacing:-.035em; }
 .hero .motto { margin:24px 0 32px; color:#c6ad7d; }
-.hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
+
 .hero-actions .cta { display:inline-flex; align-items:center; gap:10px; padding:12px 20px; font-size:15px; }
 .hero-actions .cta span { margin:0; }
 .hero-secondary { font:400 15px/1.5 Inter,sans-serif; text-decoration:none; padding:12px 0; color:#f4f0e8; }
@@ -560,8 +560,8 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 #navigation a, #navigation summary { font-family:inherit; font-weight:400; }
 .hero-actions .play-icon { width:18px; height:18px; flex:none; color:#ffffff; }
 
-.hero-actions { justify-content:center; width:100%; gap:16px 40px; }
-@media(max-width:360px){ .hero-actions { column-gap:24px; } }
+
+
 
 .download-links { display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
 .download-links button { font:400 16px/1.5 Inter,sans-serif; background:transparent; color:inherit; border:1px solid #a7976f; padding:12px 18px; cursor:pointer; }
@@ -576,23 +576,23 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 
 /* Hero action alignment */
 .hero .motto { margin-bottom:32px; }
-.hero-actions { display:flex; justify-content:center; align-items:center; width:100%; gap:16px 40px; }
+
 .hero-actions .cta,.hero-actions .hero-secondary { box-sizing:border-box; min-height:44px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; line-height:1.4; }
 .hero-actions .cta { border:1px solid #c5a568; }
-@media(max-width:360px){ .hero-actions { column-gap:24px; } }
+
 
 .hero .motto { margin-top:16px; padding-left:12px; }
 
-.hero .motto-author { display:block; font-size:.75em; font-style:normal; text-align:right; margin-top:5px; }
+
 
 /* Keep primary actions in the initial viewport where space permits. */
-.hero .motto-author { padding-right:24px; }
+
 .hero .motto { margin-top:12px; margin-bottom:20px; line-height:1.35; }
 @media(max-width:649px){
  .hero-photo { height:clamp(120px,calc(100svh - 365px),min(100vw,390px)); }
  .hero-copy { margin-top:-48px; padding-bottom:24px; }
  .hero h1 { font-size:clamp(36px,10.8vw,52px); }
- .hero-actions { flex-wrap:nowrap; column-gap:clamp(12px,5vw,32px); }
+
  .hero-actions .cta { padding:10px 14px; }
  .hero-actions .hero-secondary { white-space:nowrap; }
 }
@@ -614,7 +614,12 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero .motto { padding-left:0; }
 
 /* Wider spacing between hero buttons */
-.hero-actions { column-gap:64px; }
-@media(max-width:600px){ .hero-actions { column-gap:clamp(24px,8vw,48px); } }
 
-.hero .motto-author { margin-top:0; padding-right:22%; }
+
+
+
+
+/* Hero actions and attribution — consolidated */
+.hero .hero-actions { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; width:100%; gap:16px 64px; }
+.hero .motto-author { display:block; font-size:.75em; font-style:normal; text-align:right; margin-top:-3px; padding-right:25%; }
+@media(max-width:649px){ .hero .hero-actions { justify-content:space-between; gap:12px; } }
