@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap');
 * {
   box-sizing: border-box;
 }
@@ -477,3 +478,24 @@ summary:focus-visible {
     font-size: 17px;
   }
 }
+
+/* Contemporary Classical Editorial */
+body { background:#f4f0e8; color:#252422; font-family:Inter,Arial,sans-serif; }
+h1,h2,.role { font-family:"Cormorant Garamond",Georgia,serif; }
+h1 { font-weight:500; }
+h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
+.hero { background:#111110; }
+.hero-photo:after { background:linear-gradient(0deg,#111110,transparent 42%); }
+.hero-copy:before { display:none; }
+.section { border-bottom-color:#d8d1c4; }
+.competitions,.portfolio,footer { background:#252422; color:#f4f0e8; }
+.about p { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(24px,3vw,34px); line-height:1.45; font-weight:500; margin:0; }
+.about .inner { align-items:center; }
+.about .rule { height:1px; }
+.recording { display:block; border:0; padding:0; min-width:0; }
+.recording .video-thumb { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#111110; }
+.recording .video-frame { position:relative; display:block; }
+.recording .play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#111110cc; color:#f4f0e8; border:1px solid #b89a5c; border-radius:50%; width:52px; height:52px; display:grid; place-items:center; }
+.recording .recording-caption { display:block; padding:14px 0 8px; }
+.recording:hover .recording-caption { color:#e0c58c; }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#111110 0%,rgba(17,17,16,.72) 24%,transparent 72%); } }
