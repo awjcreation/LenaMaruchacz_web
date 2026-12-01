@@ -10,7 +10,7 @@ for lang in ('pl', 'en'):
     ids = ['about', 'competitions', 'masterclasses', 'portfolio', 'contact']
     role = cfg['role']
     sections = []
-    nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#about">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><details open><summary>{('Muzyka' if pl else 'Music')}</summary><div class="subnav"><a href="#portfolio">{labels[3]}</a></div></details><a class="nav-contact" href="#contact">{labels[4]}</a>"""
+    nav = f""" <a class="nav-start" href="#main">{('Start' if pl else 'Home')}</a><details open><summary>{labels[0]}</summary><div class="subnav"><a href="#biography">{('Biografia' if pl else 'Biography')}</a><a href="#competitions">{labels[1]}</a><a href="#masterclasses">{labels[2]}</a></div></details><details open><summary>{('Muzyka' if pl else 'Music')}</summary><div class="subnav"><a href="#portfolio">{labels[3]}</a></div></details><a class="nav-contact" href="#contact">{labels[4]}</a>"""
     icons = {'facebook': '<path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3h-3c-3 0-5 2-5 5v2H7v3h3v8z" fill="currentColor"/>', 'instagram': '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>', 'youtube': '<rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 6 3-6 3z" fill="#111"/>'}
     social = []
     for key, icon in icons.items():
@@ -49,7 +49,9 @@ for lang in ('pl', 'en'):
             content += f'<a class="contact-save" href="lena-maruchacz.vcf?v=20261201-12" download="lena-maruchacz.vcf">{save} <svg class="contact-card-icon" width="38" height="30" viewBox="0 0 42 32" aria-hidden="true" focusable="false"><rect x="2" y="4" width="38" height="24" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/><text x="6" y="21" font-family="Georgia,serif" font-style="italic" font-size="13" fill="currentColor" letter-spacing="-1.5">LM</text><path d="M25 12h10 M25 16h10 M25 20h7" stroke="currentColor" stroke-width=".8"/></svg></a>'
         heading = f'<h2>{e(l)}</h2><div class="rule"></div>'
         if i == 'about':
-            heading += '<h3>' + ('Biografia' if pl else 'Biography') + '</h3>'
+            heading += content + '<h3 id="biography">' + ('Biografia' if pl else 'Biography') + '</h3>'
+            bio_path = root / f'content/{lang}/biography.txt'
+            content = ''.join('<p>' + e(p) + '</p>' for p in bio_path.read_text(encoding='utf-8').strip().split('\n\n') if p.strip()) if bio_path.exists() else ''
         elif i in ('competitions', 'masterclasses'):
             heading = f'<h3>{e(l)}</h3><div class="rule"></div>'
         elif i == 'portfolio':
