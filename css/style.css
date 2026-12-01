@@ -532,3 +532,10 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .contact p { font-size:16px; }
 .section h3 { font-size:clamp(26px,3vw,36px); line-height:1.25; margin:0; }
 .about h3,.portfolio h3 { margin:0 0 18px; }
+
+.portfolio .recordings { gap:32px; }
+.portfolio-item { min-width:0; }
+.portfolio-item.featured { grid-column:1/-1; }
+.portfolio-item .recording-caption { font-family:Lora,Georgia,serif; font-size:clamp(19px,2vw,24px); }
+.portfolio-item .performance { color:#e0c58c; font-family:Inter,sans-serif; font-size:14px; margin:4px 0 10px; }
+.portfolio-item .work-description { font-size:16px; margin:0; }
