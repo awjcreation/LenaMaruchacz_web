@@ -851,3 +851,12 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 /* Header role and consistent quote typography */
 .site-header .brand-role { font-size:18px; }
 .hero .motto,.hero .motto-author { font-family:Newsreader,Georgia,serif; font-weight:400; font-style:normal; }
+
+/* Header optical alignment and hero quote spacing */
+.site-header { align-items:center; }
+.site-header .brand,.site-header .language,.site-header .menu-toggle { align-self:center; margin-block:0; }
+.site-header .brand { align-items:center; }
+.site-header .language { display:flex; align-items:center; gap:4px; line-height:1.2; }
+.hero .motto-author { text-align:left; margin-top:10px; padding:0; }
+.hero .motto { margin-bottom:24px; }
+.hero .hero-actions { margin-top:0; }
