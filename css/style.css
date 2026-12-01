@@ -494,7 +494,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .hero-copy:before { display:none; }
 .section { border-bottom-color:#d8d1c4; }
 .competitions,.portfolio,footer { background:#252422; color:#f4f0e8; }
-.about p { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(24px,3vw,34px); line-height:1.45; font-weight:500; margin:0; }
+.about p { font-family: Inter, Arial, sans-serif; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
 .about .inner { align-items:center; }
 .about .rule { height:1px; }
 .recording { display:block; border:0; padding:0; min-width:0; }
