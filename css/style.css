@@ -559,3 +559,6 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .site-header #navigation { font-family:Lora,Georgia,serif; font-weight:400; }
 #navigation a, #navigation summary { font-family:inherit; font-weight:400; }
 .hero-actions .play-icon { width:18px; height:18px; flex:none; color:#ffffff; }
+
+.hero-actions { justify-content:center; width:100%; gap:16px 40px; }
+@media(max-width:360px){ .hero-actions { column-gap:24px; } }
