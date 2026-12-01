@@ -843,3 +843,7 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 .hero .motto { font-weight:400; }
 
 .hero h1 { font-family:Newsreader,Georgia,serif; font-weight:400; color:#f5f2ed; background:none; -webkit-text-fill-color:currentColor; }
+
+/* Lift hero title and quote without moving the actions */
+.hero h1,.hero .motto { position:relative; top:-16px; }
+.hero .motto { font-style:normal; }
