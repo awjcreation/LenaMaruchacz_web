@@ -558,4 +558,4 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 /* Match navigation to editorial typography */
 .site-header #navigation { font-family:Lora,Georgia,serif; font-weight:400; }
 #navigation a, #navigation summary { font-family:inherit; font-weight:400; }
-.hero-actions .play-icon { width:16px; height:16px; flex:none; color:#c5a568; }
+.hero-actions .play-icon { width:22px; height:22px; flex:none; color:#c5a568; }
