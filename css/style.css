@@ -877,3 +877,7 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 
 /* Uniform navigation typography */
 .site-header #navigation a,.site-header #navigation summary,.site-header #navigation .subnav a { font-size:17px; font-weight:400; }
+
+/* Lowercase submenu and fine attribution alignment */
+.site-header #navigation .subnav a { text-transform:lowercase; }
+.hero .motto-author { margin-left:calc(.45em + 1pt); margin-top:calc(5px - 1pt); }
