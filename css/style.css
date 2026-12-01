@@ -7,7 +7,7 @@
 body {
   margin: 0;
   background: #fff;
-  font: 16px/1.65 Lora,Georgia,serif;
+  font: 16px/1.65 Manrope,Arial,sans-serif;
 }
 
 a {
@@ -73,14 +73,14 @@ a:focus-visible,button:focus-visible {
 }
 
 h1 {
-  font: normal 44px/1.04 Lora,Georgia,serif;
+  font: normal 44px/1.04 Manrope,Arial,sans-serif;
   font-size: clamp(38px,11vw,56px);
   margin: 0;
   letter-spacing: -.025em;
 }
 
 h2 {
-  font: normal 36px/1.15 Lora,Georgia,serif;
+  font: normal 36px/1.15 Manrope,Arial,sans-serif;
   margin: 0;
 }
 
@@ -229,7 +229,7 @@ footer {
   padding: 0 4.55%;
   background: #111;
   color: #fff;
-  font-family: Lora,Georgia,serif;
+  font-family: Manrope,Arial,sans-serif;
 
 }
 
@@ -241,7 +241,7 @@ footer {
   grid-column: 1;
   grid-row: 1;
   padding: 0;
-  font: 400 19px/1.2 Lora,Georgia,serif;
+  font: 400 19px/1.2 Manrope,Arial,sans-serif;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -253,7 +253,7 @@ footer {
 
 .site-header .brand-role {
   display: block;
-  font: italic 400 15px/1.2 Lora,Georgia,serif;
+  font: italic 400 15px/1.2 Manrope,Arial,sans-serif;
   text-transform: none;
   color: var(--gold);
   margin-top: 0px;
@@ -263,7 +263,7 @@ footer {
   grid-column: 2;
   grid-row: 1;
   padding: 0;
-  font: 400 15px/1.2 Lora,Georgia,serif;
+  font: 400 15px/1.2 Manrope,Arial,sans-serif;
   color: #fff;
   white-space: nowrap;
 }
@@ -345,7 +345,7 @@ footer {
   align-items: stretch;
   width: 100%;
   border-top: .5px solid #62543a;
-  font: 19px/1.2 Lora,Georgia,serif;
+  font: 19px/1.2 Manrope,Arial,sans-serif;
   padding-top: 3px;
 }
 
@@ -465,15 +465,15 @@ summary:focus-visible {
 }
 
 /* Contemporary Classical Editorial */
-body { background:#f4f0e8; color:#252422; font-family:Lora,Georgia,serif; }
-h1,h2 { font-family:Lora,Georgia,serif; }
+body { background:#f4f0e8; color:#252422; font-family:Manrope,Arial,sans-serif; }
+h1,h2 { font-family:Manrope,Arial,sans-serif; }
 h1 { font-weight:500; }
 h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .hero { background:#111110; }
 .hero-photo:after { background:linear-gradient(0deg,#111110,transparent 42%); }
 .section { border-bottom-color:#d8d1c4; }
 .competitions,.portfolio,footer { background:#252422; color:#f4f0e8; }
-.about p { font-family: Lora, Georgia, serif; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
+.about p { font-family: Manrope,Arial,sans-serif; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
 .about .inner { align-items:center; }
 .about .rule { height:1px; }
 .recording { display:block; border:0; padding:0; min-width:0; }
@@ -487,7 +487,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 /* Contact — dark editorial */
 .contact { background: #111; color: #e5dece; border-bottom-color: #35312b; }
 .contact .inner > div { max-width: 440px; }
-.contact h2 { font-family: Lora, Georgia, serif; font-weight: 400; }
+.contact h2 { font-family: Manrope,Arial,sans-serif; font-weight: 400; }
 .contact .rule { width: 36px; height: 1px; margin: 20px 0 26px; }
 .contact p { margin: 0 0 6px; line-height: 1.65; }
 .contact p a { text-decoration: none; overflow-wrap: anywhere; }
@@ -500,7 +500,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 html { scroll-padding-top: 74px; }
 .contact .social-links a[aria-label="YouTube"] svg path:last-child { fill:#111; }
 
-.hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Lora, Georgia, serif; margin: 18px 0; }
+.hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 Manrope,Arial,sans-serif; margin: 18px 0; }
 
 /* Explicit contact link and icon visibility. */
 .contact .social-links { visibility: visible; opacity: 1; }
@@ -514,20 +514,20 @@ html { scroll-padding-top: 74px; }
 .contact .contact-card-icon { width:38px; height:30px; flex:none; }
 
 /* Unified editorial typography and menu hierarchy */
-body { font-family: Lora,Georgia,serif; }
-h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
-.site-header .brand { font-family:Lora,Georgia,serif; }
-.site-header .brand-role { font-family:Lora,Georgia,serif; }
-.section p { font-family:Lora,Georgia,serif; font-size:clamp(18px,1.5vw,20px); line-height:1.65; }
-.contact p,.cta,.contact-save,.recording-caption,footer { font-family:Lora,Georgia,serif; }
+body { font-family: Manrope,Arial,sans-serif; }
+h1,h2,h3,.contact h2 { font-family:Manrope,Arial,sans-serif; font-weight:400; }
+.site-header .brand { font-family:Manrope,Arial,sans-serif; }
+.site-header .brand-role { font-family:Manrope,Arial,sans-serif; }
+.section p { font-family:Manrope,Arial,sans-serif; font-size:clamp(18px,1.5vw,20px); line-height:1.65; }
+.contact p,.cta,.contact-save,.recording-caption,footer { font-family:Manrope,Arial,sans-serif; }
 .contact p { font-size:16px; }
 .section h3 { font-size:clamp(26px,3vw,36px); line-height:1.25; margin:0; }
 .about h3,.portfolio h3 { margin:18px 0; padding:0; }
 
 .portfolio-item { min-width:0; }
 .portfolio-item.featured { grid-column:1/-1; }
-.portfolio-item .recording-caption { font-family:Lora,Georgia,serif; font-size:clamp(19px,2vw,24px); }
-.portfolio-item .performance { font-family:Lora,Georgia,serif; margin:4px 0 10px; }
+.portfolio-item .recording-caption { font-family:Manrope,Arial,sans-serif; font-size:clamp(19px,2vw,24px); }
+.portfolio-item .performance { font-family:Manrope,Arial,sans-serif; margin:4px 0 10px; }
 .portfolio-item .work-description { font-size:16px; margin:0; }
 
 /* Refined opening screen */
@@ -535,23 +535,23 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero-photo { height:min(120vw,540px); }
 .hero-photo:after { background:linear-gradient(0deg,#111110 0%,rgba(17,17,16,.85) 12%,transparent 55%); }
 .hero-copy { margin-top:-70px; padding-bottom:52px; }
-.hero h1 { font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(42px,12vw,62px); line-height:1.08; letter-spacing:-.035em; }
+.hero h1 { font-family:Manrope,Arial,sans-serif; font-weight:400; font-size:clamp(42px,12vw,62px); line-height:1.08; letter-spacing:-.035em; }
 .hero .motto { margin:24px 0 32px; color:var(--gold); }
 
 .hero-actions .cta { display:inline-flex; align-items:center; gap:10px; padding:12px 20px; font-size:15px; }
 .hero-actions .cta span { margin:0; }
-.hero-secondary { font:400 15px/1.5 Lora,Georgia,serif; text-decoration:none; padding:12px 0; color:#f4f0e8; }
+.hero-secondary { font:400 15px/1.5 Manrope,Arial,sans-serif; text-decoration:none; padding:12px 0; color:#f4f0e8; }
 .hero-secondary:hover { color:var(--gold); }
 @media(min-width:650px){ .hero-photo { width:75%; height:100%; } .hero-photo:after { background:linear-gradient(90deg,#111110 0%,rgba(17,17,16,.78) 18%,transparent 68%); } .hero-copy { margin:0; } .hero h1 { font-size:clamp(48px,6.5vw,94px); } }
 @media(prefers-reduced-motion:no-preference){ .hero-copy { animation:hero-enter .65s ease-out both; } @keyframes hero-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } } }
 
 /* Match navigation to editorial typography */
-.site-header #navigation { font-family:Lora,Georgia,serif; font-weight:400; }
+.site-header #navigation { font-family:Manrope,Arial,sans-serif; font-weight:400; }
 #navigation a, #navigation summary { font-family:inherit; font-weight:400; }
 .hero-actions .play-icon { width:18px; height:18px; flex:none; color:#ffffff; }
 
 .download-links { display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
-.download-links button { font:400 16px/1.5 Lora,Georgia,serif; background:transparent; color:inherit; border:1px solid var(--gold); padding:12px 18px; cursor:pointer; }
+.download-links button { font:400 16px/1.5 Manrope,Arial,sans-serif; background:transparent; color:inherit; border:1px solid var(--gold); padding:12px 18px; cursor:pointer; }
 
 .portfolio .recordings { grid-template-columns:1fr; gap:0; }
 .portfolio-item { padding:28px 0; border-bottom:1px solid #777572; }
@@ -602,7 +602,7 @@ h1,h2,h3,.contact h2 { font-family:Lora,Georgia,serif; font-weight:400; }
 .hero .motto-author { display:block; font-size:.75em; text-align:right; margin-top:-3px; padding-right:25%; }
 @media(max-width:649px){ .hero .hero-actions { justify-content:center; gap:clamp(20px,9vw,36px); } }
 
-.contact p.contact-intro, .contact p.contact-press { font-family:Lora,Georgia,serif; line-height:1.65; }
+.contact p.contact-intro, .contact p.contact-press { font-family:Manrope,Arial,sans-serif; line-height:1.65; }
 .contact p.contact-intro { margin:0 0 24px; }
 .contact p.contact-press { margin:24px 0 0; }
 .contact .contact-press a { color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
@@ -727,3 +727,30 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 .contact .contact-save:hover,.cta:hover { background:#49343c; }
 .download-links button { border-color:#806657; }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#181618 0%,rgba(35,24,29,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
+
+/* Contemporary Concert — experimental branch */
+:root { --gold:#c8b398; --wine:#342026; --ink:#181618; --paper:#f1ede7; --display:'Bodoni Moda',Georgia,serif; }
+body { background:var(--paper); color:var(--ink); }
+.site-header { background:#1b1417; border-bottom-color:#59434a; }
+.site-header .brand,.site-header .brand-role,h1,h2,h3,.contact h2,.hero h1,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
+.hero { background:linear-gradient(155deg,#181618 20%,#342026 100%); color:var(--paper); }
+.hero-photo:after { background:linear-gradient(0deg,#2c1d22 0%,rgba(44,29,34,.65) 16%,transparent 55%); }
+.hero h1 { font-weight:400; letter-spacing:-.045em; }
+.hero .motto { color:#e4d7c6; }
+.hero .motto-author { font-family:Manrope,Arial,sans-serif; font-size:.65em; }
+.hero .hero-actions .cta { background:var(--gold); color:#181618; border-color:var(--gold); }
+.hero .hero-actions .cta:hover { background:#e1cdb3; color:#181618; }
+.hero .hero-actions .hero-secondary { color:var(--paper); }
+.section { border-bottom-color:#d6cdc5; }
+.section p { font-size:clamp(16px,1.3vw,18px); line-height:1.75; }
+.biography,.masterclasses { background:#e9e3dd; }
+.competitions { background:#34262c; color:var(--paper); }
+.portfolio { background:#211c20; color:var(--paper); }
+.contact,footer { background:#1b1417; color:var(--paper); }
+.rule { background:#a78e72; height:1px; width:42px; }
+.contact .contact-press a,.portfolio-item .performance { color:var(--gold); }
+.contact .contact-save:hover { background:#34262c; }
+.download-links button { border-color:#80634e; }
+.back-to-top { color:var(--gold); }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#21191d 0%,rgba(33,25,29,.72) 20%,transparent 68%); } }
+@media(max-width:649px){ .hero h1 { font-size:clamp(38px,11vw,54px); } .hero .motto { font-size:clamp(17px,4.5vw,21px); } .hero .hero-actions { gap:clamp(14px,5vw,32px); } .hero .hero-actions .cta { padding:10px 14px; } .site-header .brand { letter-spacing:.015em; } }
