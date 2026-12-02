@@ -1095,3 +1095,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 .hero .motto-author { color:#b5aa9a; } .hero .hero-actions .cta .play-icon { width:1.44em; height:1.44em; } .hero .hero-actions .hero-arrow { width:14px; height:10px; } @media(max-width:649px){ .hero .hero-role::after { flex:0 1 43vw; background:linear-gradient(90deg,#c4a47c,rgba(196,164,124,.35) 60%,transparent); } .hero .hero-photo::before { height:38%; background:linear-gradient(to bottom,#080808 0%,rgba(8,8,8,.78) 12%,rgba(8,8,8,.32) 42%,transparent 85%); } }
 
 @media(max-width:649px){ .hero .hero-copy { position:relative; top:20px; } }
+
+@media(max-width:649px){ .hero .hero-actions .cta { padding-block:4px; min-height:36px; } }
