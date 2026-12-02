@@ -1089,3 +1089,5 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto; max-height:100dvh; }
 
 #navigation .social-links svg { display:block; width:24px; height:24px; flex:none; }
+
+.hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-10px; }
