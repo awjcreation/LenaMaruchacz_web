@@ -902,3 +902,15 @@ html.intro-enabled.intro-at-top .site-header { opacity:0; transform:translateY(-
 html.intro-enabled.intro-at-top .site-header .brand { visibility:hidden; }
 html.intro-enabled .hero { margin-top:-74px; min-height:100svh; }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header{transition:none;}}
+
+/* Keep the language selector stationary while the header slides behind it. */
+html.intro-enabled .site-header { isolation:isolate; background:transparent; border-bottom-color:transparent; overflow:visible; opacity:1; transform:none; }
+html.intro-enabled .site-header::before { content:""; position:absolute; inset:0; z-index:-1; background:#111; border-bottom:1px solid #62543a; transition:transform .32s ease,opacity .32s ease; }
+html.intro-enabled.intro-at-top .site-header { opacity:1; transform:none; }
+html.intro-enabled.intro-at-top .site-header::before { transform:translateY(-100%); opacity:0; }
+html.intro-enabled.intro-at-top .site-header .language { opacity:1; transform:none; pointer-events:auto; }
+html.intro-enabled .site-header .language { pointer-events:auto; transition:none; }
+html.intro-enabled.intro-at-top .site-header .brand { visibility:visible; opacity:0; transform:translateY(-74px); pointer-events:none; }
+html.intro-enabled.intro-at-top .site-header .menu-toggle { transform:translateY(-74px); }
+html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overflow-y:auto; }
+@media(prefers-reduced-motion:reduce){html.intro-enabled .site-header::before{transition:none;}}
