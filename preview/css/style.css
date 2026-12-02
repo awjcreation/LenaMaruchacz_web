@@ -1114,3 +1114,12 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 .hero-language .hero-menu-toggle { display:flex; align-items:center; justify-content:flex-end; width:31px; min-height:44px; padding:0; border:0; background:transparent; color:white; margin-left:5px; cursor:pointer; } .hero-language { top:8px; } html.intro-enabled:not(.intro-at-top) .hero-language { visibility:hidden; pointer-events:none; }
 
 .hero .hero-copy .motto-author { margin-left:0; padding-left:.36em; text-indent:0; } @media(max-width:649px){ .hero .hero-copy .motto-author { padding-left:2.1vw; } }
+
+/* One top-down animation for the complete navigation panel; keep header footprint constant. */
+html.intro-enabled .site-header { overflow:visible; transition:none; }
+html.intro-enabled .site-header::before { transition:none; }
+html.intro-enabled .site-header .brand,html.intro-enabled .site-header .language,html.intro-enabled .site-header .menu-toggle { transition:none; }
+html.intro-enabled .site-header #navigation:not([hidden]) { position:absolute; top:73px; left:0; right:0; width:100%; padding-inline:6.5%; background:#111; max-height:calc(100dvh - 74px); overflow-y:auto; }
+html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow:visible; animation:menu-slide-down .32s ease-out both; }
+@keyframes menu-slide-down { from { transform:translateY(calc(-100% - var(--nav-panel-height,100dvh))); } to { transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce){html.intro-enabled .site-header:has(#navigation:not([hidden])){animation:none;}}
