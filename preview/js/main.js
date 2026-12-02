@@ -15,7 +15,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',function(){if(navigating){size(active);}else schedule();});
 ['touchstart','wheel'].forEach(function(n){window.addEventListener(n,function(){if(navigating)finish();},{passive:true});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&!nav.hidden){setOpen(false);button.focus();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&!nav.hidden){setOpen(false);var hb=document.querySelector('.hero-menu-toggle');if(hb&&document.documentElement.classList.contains('intro-at-top'))hb.focus({preventScroll:true});else button.focus({preventScroll:true});}});
 schedule();
 })();
 (function(){var b=document.querySelector('.back-to-top');if(!b)return;function update(){b.hidden=window.scrollY<window.innerHeight*.65;}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});update();})();
@@ -28,11 +28,11 @@ schedule();
  function update(){
  var title=document.querySelector('.hero h1');
  var top=title ? title.getBoundingClientRect().top>0 : window.scrollY<=8;
- if(!nav.hidden)top=false;
+ if(!nav.hidden){top=false;header.style.setProperty('--nav-panel-height',nav.offsetHeight+'px');}
  root.classList.toggle('intro-at-top',top);
  brand.inert=top;button.inert=top;if(language)language.inert=top;
  }
- var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus();}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
+ var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus({preventScroll:true});}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
  // Keyboard users can reveal navigation directly without needing to scroll.
  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');brand.inert=false;button.inert=false;if(language)language.inert=false;}});
 })();
