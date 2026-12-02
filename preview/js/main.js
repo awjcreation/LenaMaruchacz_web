@@ -30,7 +30,7 @@ schedule();
  var top=title ? title.getBoundingClientRect().top>0 : window.scrollY<=8;
  if(top&&!nav.hidden){button.click();}
  root.classList.toggle('intro-at-top',top);
- brand.inert=top;button.inert=top;if(language)language.inert=false;
+ brand.inert=top;button.inert=top;if(language)language.inert=top;
  }
  window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
  // Keyboard users can reveal navigation directly without needing to scroll.
