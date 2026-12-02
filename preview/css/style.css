@@ -1025,3 +1025,10 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
  .hero-photo::before { height:38vw; background:linear-gradient(to bottom,rgba(0,0,0,.76),rgba(0,0,0,.30) 60%,transparent); }
  .hero-photo::after { background:linear-gradient(to top,#080808 0%,rgba(8,8,8,.95) 8%,rgba(8,8,8,.65) 18%,transparent 34%); }
 }
+
+/* Align the language selector to the right margin during the intro. */
+html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justify-self:end; }
+@media(max-width:649px){
+ .hero .hero-photo img { object-position:42% top; }
+ .hero .hero-photo { overflow:hidden; }
+}
