@@ -1090,7 +1090,7 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 
 #navigation .social-links svg { display:block; width:24px; height:24px; flex:none; }
 
-.hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-20px; }
+.hero .hero-copy .motto { position:relative; top:-45px; } .hero .hero-actions .cta { position:relative; top:-20px; }
 
 .hero .hero-actions .cta { padding:0 8px; width:auto; min-width:max-content; }
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
@@ -1102,3 +1102,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 .hero .hero-actions .cta { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100px; min-width:100px; max-width:100px; height:36px; min-height:36px; max-height:36px; padding:0; flex:0 0 100px; }
 .hero .hero-actions .cta::before { content:none; }
 .hero .hero-actions .cta .cta-content { display:flex; align-items:center; justify-content:center; gap:4px; padding:0; margin:0; white-space:nowrap; }
+
+.hero .hero-copy .motto { font-size:clamp(23.0945px,6.11325vw,28.5285px); } .hero .hero-copy .motto-author { font-size:calc(.5263077em + 1pt); } @media(max-width:649px){ .hero .hero-copy .motto { font-size:6.149vw; } .hero .hero-copy .motto-author { font-size:3.08vw; } }
