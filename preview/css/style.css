@@ -1083,7 +1083,7 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 #navigation summary { cursor:pointer; list-style:none; padding-right:36px; }
 #navigation .subnav { padding-left:18px; }
 #navigation .subnav a { min-height:40px; text-transform:lowercase; color:#dedede; }
-#navigation .social-links { display:flex; align-items:center; justify-content:center; gap:4px; position:relative; padding:6px 0 0; margin-top:10px; color:var(--gold); }
+#navigation .social-links { display:flex; align-items:center; justify-content:center; gap:4px; position:relative; padding:6px 0 0; margin-top:6px; color:var(--gold); }
 #navigation .social-links::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:52px; height:.5px; background:#62543a; }
 #navigation .social-links a,#navigation .social-links span { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; color:inherit; }
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto; max-height:100dvh; }
@@ -1091,3 +1091,6 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 #navigation .social-links svg { display:block; width:24px; height:24px; flex:none; }
 
 .hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-10px; }
+
+.hero .hero-actions .cta { padding:0 6px; width:auto; min-width:max-content; }
+@media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
