@@ -38,4 +38,5 @@ schedule();
 })();
 
 
-(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){e.target.classList.toggle('fade-visible',e.isIntersecting);});},{rootMargin:'0px 0px -30% 0px',threshold:0});document.querySelectorAll('main > section.section').forEach(function(s){if(!s.querySelector('.inner'))return;s.classList.add('fade-ready');if(s.getBoundingClientRect().top<innerHeight*.7&&s.getBoundingClientRect().bottom>0)s.classList.add('fade-visible');observer.observe(s);});})();
+
+(function(){var sections=Array.from(document.querySelectorAll('main > section.section'));var active=null;var frame=0;function update(){var y=innerHeight*.45;var next=sections.find(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y;});if(next===active)return;if(active)active.classList.remove('fade-visible');active=next;if(active)active.classList.add('fade-visible');}function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(update);}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();})();
