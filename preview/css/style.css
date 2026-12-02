@@ -920,4 +920,7 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 
 
 .hero-photo { overflow:hidden; }
-.hero-photo img { position:absolute; inset:0; width:100%; height:calc(100% + 24px); object-position:70% 0%; transform:translateY(-24px); }
+.hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-position:70% 0%; transform:translateY(-44px); }
+
+.hero-photo { padding-bottom:0; }
+.hero-photo::after { background-color:transparent; }
