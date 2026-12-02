@@ -1094,3 +1094,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 
 .hero .hero-actions .cta { padding:0 8px; width:auto; min-width:max-content; }
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
+
+.hero .hero-actions .cta { display:inline-flex; justify-content:center; align-items:center; gap:4px; padding-inline:8px; text-align:center; } .hero .hero-actions .cta .play-icon { display:block; flex:0 0 auto; margin:0; padding:0; } .hero .hero-actions .cta .cta-label { display:block; margin:0; padding:0; line-height:inherit; }
