@@ -1050,3 +1050,5 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
 .site-header .brand-text { display:flex; flex-direction:column; align-items:stretch; white-space:nowrap; }
 .site-header .brand-role { display:flex; align-items:center; gap:5px; font:600 .383em/1.2 Manrope,Arial,sans-serif; font-style:normal; letter-spacing:.30em; text-transform:uppercase; color:#c4a47c; margin-top:3px; }
 .site-header .brand-role::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#c4a47c,transparent); }
+
+@media(max-width:649px){ .hero .hero-photo img { object-position:73% top; transform:translateY(-12px); } .hero .hero-photo::after { background:linear-gradient(to top,#080808 12px,rgba(8,8,8,.95) 8%,rgba(8,8,8,.65) 18%,transparent 34%); } }
