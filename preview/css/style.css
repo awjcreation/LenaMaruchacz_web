@@ -1076,14 +1076,16 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 .site-header .language > span { display:block; width:1px; height:1.35em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
 
 /* Navigation: consolidated spacing and typography */
-.site-header #navigation { grid-column:1/-1; grid-row:2; display:flex; flex-direction:column; align-items:stretch; width:100%; border-top:.5px solid #62543a; font:400 17px/1.25 var(--ui); padding:6px 0 10px; gap:0; }
+.site-header #navigation { grid-column:1/-1; grid-row:2; display:flex; flex-direction:column; align-items:stretch; width:100%; border-top:.5px solid #62543a; font:400 17px/1.25 var(--ui); padding:6px 0 6px; gap:0; }
 .site-header #navigation[hidden] { display:none; }
 #navigation a,#navigation summary { position:relative; display:flex; align-items:center; min-height:40px; padding:0; font:inherit; text-decoration:none; }
 #navigation details { padding:0; margin:0; }
 #navigation summary { cursor:pointer; list-style:none; padding-right:36px; }
 #navigation .subnav { padding-left:18px; }
 #navigation .subnav a { min-height:40px; text-transform:lowercase; color:#dedede; }
-#navigation .social-links { display:flex; align-items:center; justify-content:center; gap:4px; position:relative; padding:8px 0 0; margin-top:10px; color:var(--gold); }
+#navigation .social-links { display:flex; align-items:center; justify-content:center; gap:4px; position:relative; padding:6px 0 0; margin-top:10px; color:var(--gold); }
 #navigation .social-links::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:52px; height:.5px; background:#62543a; }
 #navigation .social-links a,#navigation .social-links span { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; color:inherit; }
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto; max-height:100dvh; }
+
+#navigation .social-links svg { display:block; width:24px; height:24px; flex:none; }
