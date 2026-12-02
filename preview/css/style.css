@@ -1089,3 +1089,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 .hero .hero-actions .cta { border:1px solid #c4a47c; } .hero .hero-actions .hero-secondary { border:none; } @media(max-width:649px){ .hero .motto-author { margin-top:1.25vw; } }
 
 @media(max-width:649px){ .hero .motto { font-size:4.73vw; } .hero .motto-author { font-size:3.08vw; } }
+
+@media(max-width:649px){ .hero { background:#080808; } .hero .hero-photo { top:40px; } .hero .hero-photo::before { height:38%; background:linear-gradient(to bottom,#080808 0%,rgba(8,8,8,.85) 15%,rgba(8,8,8,.45) 50%,transparent 100%); } }
