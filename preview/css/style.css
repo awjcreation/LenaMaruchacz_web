@@ -1103,3 +1103,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-identity { top:46px; } }
 
 @media(max-width:649px){ .hero .hero-photo::before { height:50%; } }
+
+@media(max-width:649px){ .hero .hero-identity { top:71px; } }
