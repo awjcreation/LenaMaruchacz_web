@@ -955,3 +955,7 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 .hero .hero-role { font:500 12px/1.4 Manrope,Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#c4a47c; margin:-8px 0 18px; }
 .hero .motto { font-size:clamp(17.765px,4.7025vw,21.945px); margin-bottom:8px; }
 .hero .motto-author { font-size:calc(.6842em + 1pt); }
+
+/* Group the artist role with the name, separate it from the quote. */
+.hero .hero-role { position:relative; top:-14px; letter-spacing:.14em; }
+.hero .hero-actions .hero-secondary { color:#c4a47c; }
