@@ -19,3 +19,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&!nav.h
 schedule();
 })();
 (function(){var b=document.querySelector('.back-to-top');if(!b)return;function update(){b.hidden=window.scrollY<window.innerHeight*.65;}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);b.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});update();})();
+
+
+(function(){
+ var root=document.documentElement,header=document.querySelector('.site-header'),button=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation'),language=document.querySelector('.site-header .language'),brand=document.querySelector('.site-header .brand');
+ if(!header||!button||!nav||!brand)return;
+ var name=document.createElement('span');name.className='intro-name';name.textContent='Lena Maruchacz';name.setAttribute('aria-hidden','true');header.appendChild(name);
+ root.classList.add('intro-enabled');brand.inert=true;
+ function update(){
+ var top=window.scrollY<=8;
+ if(top&&!nav.hidden){button.click();}
+ root.classList.toggle('intro-at-top',top);
+ button.inert=top;if(language)language.inert=top;
+ }
+ window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
+ // Keyboard users can reveal navigation directly without needing to scroll.
+ document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');button.inert=false;if(language)language.inert=false;}});
+})();
