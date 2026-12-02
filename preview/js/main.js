@@ -36,3 +36,5 @@ schedule();
  // Keyboard users can reveal navigation directly without needing to scroll.
  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');brand.inert=false;button.inert=false;if(language)language.inert=false;}});
 })();
+
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var sections=document.querySelectorAll('main > section.section');var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.remove('fade-pending');observer.unobserve(entry.target);}});},{rootMargin:'0px 0px -12% 0px',threshold:0});sections.forEach(function(section){if(section.querySelector('.inner')&&section.getBoundingClientRect().top>window.innerHeight*.88){section.classList.add('fade-pending');observer.observe(section);}});})();
