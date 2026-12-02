@@ -1056,3 +1056,10 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
 /* Align header controls with the upper name line, preserving touch target. */
 html.intro-enabled:not(.intro-at-top) .site-header .language { align-self:start; margin-top:17px; }
 html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:start; margin-top:4px; }
+
+/* Match header control scale to the name. */
+html.intro-enabled:not(.intro-at-top) .site-header .language { font-size:clamp(18px,5vw,28px); line-height:1.08; margin-top:17px; }
+html.intro-enabled:not(.intro-at-top) .site-header .hamburger { width:clamp(18px,5vw,28px); }
+html.intro-enabled:not(.intro-at-top) .site-header .hamburger::before { width:100%; }
+html.intro-enabled:not(.intro-at-top) .site-header .hamburger::after { width:72%; }
+html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle[aria-expanded="true"] .hamburger::after { width:100%; }
