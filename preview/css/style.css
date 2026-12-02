@@ -920,3 +920,7 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 
 /* Move the portrait slightly down within its crop. */
 .hero-photo img { object-position:70% 35%; }
+
+/* Explicit portrait offset, independent of available object-fit crop. */
+.hero-photo { overflow:hidden; background:#344c65; }
+.hero-photo img { transform:translateY(18px); }
