@@ -1133,3 +1133,5 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 .hero-language > span { display:block; width:1px; height:1.35em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
 
 .hero .hero-actions .cta { gap:4px; } .hero .hero-actions .cta .play-icon { margin:0; }
+
+.site-header .language > span { display:block; width:1px; height:1.35em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
