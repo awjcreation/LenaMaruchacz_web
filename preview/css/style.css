@@ -1092,5 +1092,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 
 .hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-10px; }
 
-.hero .hero-actions .cta { padding:0 6px; width:auto; min-width:max-content; }
+.hero .hero-actions .cta { padding:0 8px; width:auto; min-width:max-content; }
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
