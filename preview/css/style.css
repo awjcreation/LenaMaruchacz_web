@@ -1081,3 +1081,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-photo img { object-position:calc(76% + 5vw) top; transform-origin:center top; transform:translateX(3vw) scale(1.05); } }
 
 @media(max-width:649px){ .hero .hero-identity h1 { font-size:8.91vw; } .hero .hero-identity .hero-role { font-size:3.41vw; } }
+
+@media(max-width:649px){ .hero .hero-copy { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:3vw; row-gap:5vw; } .hero .hero-copy .motto { grid-column:1; grid-row:1; margin:0; } .hero .hero-actions { display:contents; } .hero .hero-actions .cta { grid-column:2; grid-row:1; justify-self:end; margin:0; } .hero .hero-actions .hero-secondary { grid-column:1/-1; grid-row:2; justify-self:center; border:1px solid #c4a47c; padding:10px 18px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; margin:0; } }
