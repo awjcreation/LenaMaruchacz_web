@@ -1087,3 +1087,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 .hero .hero-actions .cta { background:transparent; color:#c4a47c; box-shadow:none; border-color:transparent; } .hero .hero-actions .cta .play-icon { width:1.2em; height:1.2em; }
 
 .hero .hero-actions .cta { border:1px solid #c4a47c; } .hero .hero-actions .hero-secondary { border:none; } @media(max-width:649px){ .hero .motto-author { margin-top:1.25vw; } }
+
+@media(max-width:649px){ .hero .motto { font-size:4.73vw; } .hero .motto-author { font-size:3.08vw; } }
