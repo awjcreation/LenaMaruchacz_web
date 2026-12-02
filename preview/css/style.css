@@ -1104,3 +1104,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 .hero .hero-actions .cta .cta-content { display:flex; align-items:center; justify-content:center; gap:4px; padding:0; margin:0; white-space:nowrap; }
 
 .hero .hero-copy .motto { font-size:clamp(23.0945px,6.11325vw,28.5285px); } .hero .hero-copy .motto-author { font-size:calc(.5263077em + 1pt); } @media(max-width:649px){ .hero .hero-copy .motto { font-size:6.149vw; } .hero .hero-copy .motto-author { font-size:3.08vw; } }
+
+@media(max-width:649px){ .hero .hero-copy { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; row-gap:8px; } .hero .hero-copy .motto { grid-column:1; grid-row:1; top:0; white-space:nowrap; font-size:min(6.149vw,5.4vw); } .hero .hero-actions .cta { grid-column:1; grid-row:2; justify-self:end; top:0; } .hero .hero-actions .hero-secondary { grid-column:1; grid-row:3; } .hero .hero-copy .motto-author { white-space:normal; } }
