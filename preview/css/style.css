@@ -930,8 +930,16 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 
 .site-header .language a[aria-current="page"] { text-decoration:none; font-weight:700; }
 
-/* Align the lower fade with the shifted photo edge. */
-.hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,rgba(8,8,8,.75) calc(44px + 12%),transparent calc(44px + 48%)); }
-.hero-photo { background:#080808; }
+
+/* Preserve the shifted photograph's full visible extent and soften its edge. */
 .hero { background:#080808; }
-@media(min-width:650px){ .hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,transparent calc(44px + 25%)),linear-gradient(90deg,#080808 0%,rgba(8,8,8,.72) 20%,transparent 68%); } }
+.hero-photo { background:#080808; }
+.hero-photo img { height:100%; transform:translateY(-44px); }
+@media(max-width:649px){
+ .hero-photo { overflow:visible; margin-bottom:-44px; }
+ .hero-photo img { clip-path:inset(44px 0 0 0); }
+ .hero-photo::after { bottom:44px; background:linear-gradient(to top,#080808 0%,rgba(8,8,8,.65) 16%,transparent 42%); }
+}
+@media(min-width:650px){
+ .hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,transparent calc(44px + 18%)),linear-gradient(90deg,#080808 0%,rgba(8,8,8,.72) 20%,transparent 68%); }
+}
