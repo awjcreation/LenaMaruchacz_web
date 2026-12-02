@@ -1057,3 +1057,6 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
 html.intro-enabled:not(.intro-at-top) .site-header .language { align-self:start; margin-top:17px; }
 html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:start; margin-top:4px; }
 
+
+.hero .hero-identity h1 { font-variant-caps:small-caps; }
+@media(max-width:649px){ .hero .hero-photo img { transform:translateY(calc(-10% - 12px)); } }
