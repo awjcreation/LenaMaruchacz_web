@@ -918,10 +918,5 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 /* Subtle upper photo shading for language selector contrast. */
 .hero-photo::before { content:""; position:absolute; inset:0 0 auto; height:clamp(110px,22vh,190px); background:linear-gradient(to bottom,rgba(0,0,0,.68) 0%,rgba(0,0,0,.30) 45%,transparent 100%); z-index:1; pointer-events:none; }
 
-/* Move the portrait slightly down within its crop. */
-.hero-photo img { object-position:70% 35%; }
 
-/* Explicit portrait offset, independent of available object-fit crop. */
-.hero-photo { overflow:hidden; background:#344c65; }
-.hero-photo img { transform:translateY(18px); }
-
+.hero-photo img { object-position:70% 0%; transform:none; }
