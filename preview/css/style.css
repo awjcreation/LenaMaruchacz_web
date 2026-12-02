@@ -1077,3 +1077,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-photo::before { height:38%; background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.55) 40%,transparent); } .hero .hero-photo::after { background:none; opacity:0; } }
 
 @media(max-width:649px){ .hero .hero-photo img { object-position:calc(76% + 5vw) top; } .hero .hero-photo::after { opacity:1; background:linear-gradient(to top,#080808,rgba(8,8,8,.65) 12%,transparent 35%); } }
+
+@media(max-width:649px){ .hero .hero-photo img { object-position:calc(76% + 5vw) top; transform-origin:center top; transform:translateX(3vw) scale(1.05); } }
