@@ -900,5 +900,5 @@ html.intro-enabled .site-header .intro-name { display:none; }
 html.intro-enabled .site-header .brand { visibility:visible; opacity:1; pointer-events:auto; }
 html.intro-enabled.intro-at-top .site-header { opacity:0; transform:translateY(-100%); pointer-events:none; }
 html.intro-enabled.intro-at-top .site-header .brand { visibility:hidden; }
-html.intro-enabled.intro-at-top .hero { margin-top:-74px; min-height:100svh; }
+html.intro-enabled .hero { margin-top:-74px; min-height:100svh; }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header{transition:none;}}
