@@ -937,3 +937,6 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 .hero-photo { background:#080808; overflow:hidden; }
 .hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,transparent calc(44px + 8%)); }
 @media(min-width:650px){ .hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,transparent calc(44px + 8%)),linear-gradient(90deg,#080808 0%,rgba(8,8,8,.72) 20%,transparent 68%); } }
+
+/* Diagnostic preview: disable lower photo gradient. */
+.hero-photo::after { background:none; }
