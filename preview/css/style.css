@@ -1099,7 +1099,7 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 
 
 /* Identical fixed CTA dimensions in both languages */
-.hero .hero-actions .cta { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100px; min-width:100px; max-width:100px; height:36px; min-height:36px; max-height:36px; padding:0; flex:0 0 100px; }
+.hero .hero-actions .cta { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:150px; min-width:150px; max-width:150px; height:36px; min-height:36px; max-height:36px; padding:0; flex:0 0 150px; }
 .hero .hero-actions .cta::before { content:none; }
 .hero .hero-actions .cta .cta-content { display:flex; align-items:center; justify-content:center; gap:4px; padding:0; margin:0; white-space:nowrap; }
 
