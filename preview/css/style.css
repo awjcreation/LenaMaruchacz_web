@@ -924,3 +924,8 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 /* Explicit portrait offset, independent of available object-fit crop. */
 .hero-photo { overflow:hidden; background:#344c65; }
 .hero-photo img { transform:translateY(18px); }
+
+/* Fill the upper offset with the photograph itself, not a solid strip. */
+.hero-photo { background:none; }
+.hero-photo img { transform:translateY(18px) scale(1.15); transform-origin:50% 100%; }
+.hero-photo::before { height:clamp(110px,22vh,190px); }
