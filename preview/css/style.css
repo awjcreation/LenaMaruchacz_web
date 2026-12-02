@@ -1099,3 +1099,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-actions .cta { padding-block:4px; min-height:36px; } }
 
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:stretch; height:auto; min-height:0; padding-block:0; display:inline-flex; align-items:center; justify-content:center; } }
+
+@media(max-width:649px){ .hero .hero-identity { top:46px; } }
