@@ -1035,3 +1035,5 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
 
 /* Diagnostic: display full uncropped portrait. */
 @media(max-width:649px){ .hero .hero-photo img { object-fit:contain; object-position:center top; transform:none; } }
+
+@media(max-width:649px){ .hero .hero-identity { top:22px; } }
