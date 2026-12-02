@@ -1096,3 +1096,8 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
 
 .hero .hero-actions .cta { display:inline-flex; justify-content:center; align-items:center; gap:4px; padding-inline:8px; text-align:center; } .hero .hero-actions .cta .play-icon { display:block; flex:0 0 auto; margin:0; padding:0; } .hero .hero-actions .cta .cta-label { display:block; margin:0; padding:0; line-height:inherit; }
+
+/* Shared button dimensions based on the Polish label */
+.hero .hero-actions .cta { display:inline-grid; grid-template-columns:auto; grid-template-rows:auto; width:max-content; justify-items:center; align-items:center; }
+.hero .hero-actions .cta::before { content:"Posłuchaj"; visibility:hidden; grid-area:1/1; padding-inline-start:calc(.91em + 4px); pointer-events:none; }
+.hero .hero-actions .cta .cta-content { grid-area:1/1; display:flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; }
