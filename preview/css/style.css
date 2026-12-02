@@ -1131,3 +1131,5 @@ html.intro-enabled .hero { height:100vh; height:100dvh; min-height:0; }
 main > section.section:has(> .section-next) { display:flex; flex-direction:column; padding-bottom:12px; } main > section.section:has(> .section-next) > .inner { width:100%; margin-top:0; margin-bottom:18px; } main > section.section > .section-next { flex:0 0 44px; margin: auto auto 0; } @media(max-width:649px){ html.intro-enabled .hero .hero-copy { padding-bottom:12px; } }
 
 .hero-language > span { display:block; width:1px; height:1.35em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
+
+.hero .hero-actions .cta { gap:4px; } .hero .hero-actions .cta .play-icon { margin:0; }
