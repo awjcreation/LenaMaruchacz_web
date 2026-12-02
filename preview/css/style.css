@@ -984,3 +984,15 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 @media(max-width:649px){ .hero .hero-identity { top:82px; left:7%; right:7%; } .hero .hero-identity h1 { font-size:8.1vw; } .hero .hero-identity .hero-role { font-size:3.3vw; letter-spacing:.28em; } }
 
 @media(max-width:649px){ .hero .hero-identity h1 { font-size:9vw; } .hero .hero-identity .hero-role { font-size:3.65vw; } }
+
+/* Mobile proportions derived from the 1056px poster mockup. */
+@media(max-width:649px){
+ .hero .hero-identity h1 { font-size:8.1vw; letter-spacing:-.015em; line-height:1.08; }
+ .hero .hero-identity .hero-role { font-size:3.1vw; letter-spacing:.30em; font-weight:600; margin-top:1.8vw; gap:2.1vw; }
+ .hero .hero-role::after { flex:0 1 35.3vw; }
+ .hero .motto { font-size:4.3vw; margin-bottom:5.2vw; }
+ .hero .motto-author { font-size:2.8vw; margin-top:1.7vw; }
+ .hero .hero-actions { gap:5.6vw; }
+ .hero .hero-actions .cta,.hero .hero-actions .hero-secondary { font-size:3.1vw; }
+ .hero .hero-actions .cta { width:28.7vw; min-width:max-content; padding:8px 10px; }
+}
