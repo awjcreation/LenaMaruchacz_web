@@ -1128,3 +1128,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { position:fixed;
 
 /* Header is always outside document flow, including when closed. */
 html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:100%; box-sizing:border-box; } html.intro-enabled .hero { margin-top:0; } html.intro-enabled body { overflow-anchor:none; } html.intro-enabled .site-header:has(#navigation:not([hidden])) { overscroll-behavior:contain; }
+
+@media(max-width:649px){ .hero .hero-actions .cta { top:-20px; } }
