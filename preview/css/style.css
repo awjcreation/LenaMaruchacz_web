@@ -926,6 +926,12 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 .hero-photo::after { background-color:transparent; }
 
 /* Brighter champagne-gold active language, with matching underline. */
-.site-header .language a[aria-current="page"] { color:#d8b98e; text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1.5px; text-underline-offset:4px; text-shadow:0 0 7px rgba(216,185,142,.28); }
+.site-header .language a[aria-current="page"] { color:#d8b98e; text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1.5px; text-underline-offset:4px; text-shadow:none; }
 
 .site-header .language a[aria-current="page"] { text-decoration:none; font-weight:700; }
+
+/* Align the lower fade with the shifted photo edge. */
+.hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,rgba(8,8,8,.75) calc(44px + 12%),transparent calc(44px + 48%)); }
+.hero-photo { background:#080808; }
+.hero { background:#080808; }
+@media(min-width:650px){ .hero-photo::after { background:linear-gradient(to top,#080808 0px,#080808 44px,transparent calc(44px + 25%)),linear-gradient(90deg,#080808 0%,rgba(8,8,8,.72) 20%,transparent 68%); } }
