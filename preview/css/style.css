@@ -982,3 +982,5 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 }
 
 @media(max-width:649px){ .hero .hero-identity { top:82px; left:7%; right:7%; } .hero .hero-identity h1 { font-size:8.1vw; } .hero .hero-identity .hero-role { font-size:3.3vw; letter-spacing:.28em; } }
+
+@media(max-width:649px){ .hero .hero-identity h1 { font-size:9vw; } .hero .hero-identity .hero-role { font-size:3.65vw; } }
