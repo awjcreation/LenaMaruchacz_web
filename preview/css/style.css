@@ -1060,3 +1060,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 
 .hero .hero-identity h1 { font-variant-caps:small-caps; }
 @media(max-width:649px){ .hero .hero-photo img { transform:translateY(calc(-10% - 12px)); } }
+
+@media(max-width:649px){ .hero .hero-photo img { transform-origin:73% top; transform:translateY(calc(-10% - 12px)) scale(.8); } }
