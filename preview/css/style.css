@@ -1090,7 +1090,7 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 
 #navigation .social-links svg { display:block; width:24px; height:24px; flex:none; }
 
-.hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-10px; }
+.hero .hero-copy .motto,.hero .hero-actions .cta { position:relative; top:-20px; }
 
 .hero .hero-actions .cta { padding:0 8px; width:auto; min-width:max-content; }
 @media(max-width:649px){ .hero .hero-actions .cta { align-self:center; min-height:36px; } }
