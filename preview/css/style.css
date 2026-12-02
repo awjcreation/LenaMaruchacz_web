@@ -1073,3 +1073,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 
 /* Close portrait crop from second reference. */
 @media(max-width:649px){ .hero .hero-photo { aspect-ratio:0.76; height:auto; } .hero .hero-photo img { object-fit:cover; object-position:76% top; transform:none; } .hero-photo::after { background:linear-gradient(to top,#080808,rgba(8,8,8,.85) 12%,transparent 42%); } }
+
+@media(max-width:649px){ .hero .hero-photo::before { height:38%; background:linear-gradient(to bottom,rgba(0,0,0,.94),rgba(0,0,0,.55) 40%,transparent); } .hero .hero-photo::after { background:none; opacity:0; } }
