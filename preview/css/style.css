@@ -1125,3 +1125,5 @@ html.intro-enabled .hero { height:100vh; height:100dvh; min-height:0; }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header .language{transition:none;}}
 
 @media(max-width:649px){ html.intro-enabled .hero .hero-photo { height:auto; aspect-ratio:.76; top:clamp(0px,calc((100dvh - 131.579vw - 130px)*.4),80px); } html.intro-enabled .hero .hero-identity { top:clamp(24px,calc((100dvh - 131.579vw - 130px)*.4 + 31px),111px); } html.intro-enabled .hero { min-height:calc(131.579vw + 130px); } }
+
+.hero-language { position:absolute; top:20px; right:6.5%; z-index:4; display:flex; gap:5px; align-items:center; font:400 14px/1.2 Manrope,Arial,sans-serif; color:#f5f2ed; } .hero-language a { text-decoration:none; } .hero-language a[aria-current="page"] { color:#d8b98e; font-weight:700; } @media(max-width:649px){ .hero-language { font-size:clamp(11px,3.2vw,15px); } }
