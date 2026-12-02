@@ -1123,3 +1123,5 @@ html.intro-enabled .site-header #navigation:not([hidden]) { position:absolute; t
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow:visible; animation:menu-slide-down .32s ease-out both; }
 @keyframes menu-slide-down { from { transform:translateY(calc(-100% - var(--nav-panel-height,100dvh))); } to { transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header:has(#navigation:not([hidden])){animation:none;}}
+
+html.intro-enabled .site-header:has(#navigation:not([hidden])) { position:fixed; top:0; left:0; right:0; width:100%; box-sizing:border-box; background:#111; overflow-y:auto; max-height:100dvh; height:auto; } html.intro-enabled .site-header #navigation:not([hidden]) { position:static; inset:auto; grid-column:1/-1; grid-row:2; width:100%; box-sizing:border-box; margin:0; padding:6px 0; max-height:none; overflow:visible; transform:none; } html.intro-enabled .site-header:has(#navigation:not([hidden]))::before { display:none; } @keyframes menu-slide-down { from { transform:translateY(-100%); } to { transform:translateY(0); } }
