@@ -1132,4 +1132,5 @@ html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:
 @media(max-width:649px){ .hero .hero-actions .cta { top:-20px; } }
 
 
-@media(prefers-reduced-motion:no-preference){ main > section.section.fade-ready > .inner { opacity:0; transition:opacity 1.4s ease-in-out; } main > section.section.fade-ready.fade-visible > .inner, main > section.section.fade-ready:focus-within > .inner { opacity:1; } }
+
+main > section.section.fade-visible > .inner { animation:section-reveal 1.5s ease-out both; } @keyframes section-reveal { from { opacity:0; } to { opacity:1; } }
