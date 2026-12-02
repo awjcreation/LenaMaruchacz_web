@@ -28,11 +28,11 @@ schedule();
  function update(){
  var title=document.querySelector('.hero h1');
  var top=title ? title.getBoundingClientRect().top>0 : window.scrollY<=8;
- if(top&&!nav.hidden){button.click();}
+ if(!nav.hidden)top=false;
  root.classList.toggle('intro-at-top',top);
  brand.inert=top;button.inert=top;if(language)language.inert=top;
  }
- window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
+ var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus();}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();
  // Keyboard users can reveal navigation directly without needing to scroll.
  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');brand.inert=false;button.inert=false;if(language)language.inert=false;}});
 })();
