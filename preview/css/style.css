@@ -926,6 +926,6 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 .hero-photo::after { background-color:transparent; }
 
 /* Brighter champagne-gold active language, with matching underline. */
-.site-header .language a[aria-current="page"] { color:#f2d9ad; text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1.5px; text-underline-offset:4px; text-shadow:0 0 7px rgba(242,217,173,.38); }
+.site-header .language a[aria-current="page"] { color:#d8b98e; text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1.5px; text-underline-offset:4px; text-shadow:0 0 7px rgba(216,185,142,.28); }
 
 .site-header .language a[aria-current="page"] { text-decoration:none; font-weight:700; }
