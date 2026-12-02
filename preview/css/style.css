@@ -1015,3 +1015,13 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 }
 
 @media(max-width:649px){ .hero .hero-identity .hero-role { margin-top:-.2vw; } }
+
+/* Anchor the portrait to the top of the mobile hero, independently of copy height. */
+@media(max-width:649px){
+ html.intro-enabled .hero { justify-content:flex-start; }
+ .hero .hero-photo { position:absolute; inset:0 0 auto; width:100%; height:100%; }
+ .hero .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% top; transform:none; }
+ .hero .hero-copy { margin-top:auto; }
+ .hero-photo::before { height:38vw; background:linear-gradient(to bottom,rgba(0,0,0,.76),rgba(0,0,0,.30) 60%,transparent); }
+ .hero-photo::after { background:linear-gradient(to top,#080808 0%,rgba(8,8,8,.95) 8%,rgba(8,8,8,.65) 18%,transparent 34%); }
+}
