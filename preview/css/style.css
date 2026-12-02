@@ -1052,3 +1052,7 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
 .site-header .brand-role::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#c4a47c,transparent); }
 
 @media(max-width:649px){ .hero .hero-photo img { object-position:73% top; transform:translateY(-12px); } .hero .hero-photo::after { background:linear-gradient(to top,#080808 12px,rgba(8,8,8,.95) 8%,rgba(8,8,8,.65) 18%,transparent 34%); } }
+
+/* Align header controls with the upper name line, preserving touch target. */
+html.intro-enabled:not(.intro-at-top) .site-header .language { align-self:start; margin-top:17px; }
+html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:start; margin-top:4px; }
