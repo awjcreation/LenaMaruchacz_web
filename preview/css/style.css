@@ -893,3 +893,12 @@ html.intro-enabled.intro-at-top .site-header .intro-name { opacity:1; transform:
 html.intro-enabled.intro-at-top .site-header .language,
 html.intro-enabled.intro-at-top .site-header .menu-toggle { opacity:0; transform:translateY(8px); pointer-events:none; }
 @media(prefers-reduced-motion:reduce){ .site-header .brand,.site-header .language,.site-header .menu-toggle,.site-header .intro-name { transition:none; } }
+
+/* Hide the entire header at the top; restore the original header on scroll. */
+html.intro-enabled .site-header { transition:opacity .32s ease,transform .32s ease; }
+html.intro-enabled .site-header .intro-name { display:none; }
+html.intro-enabled .site-header .brand { visibility:visible; opacity:1; pointer-events:auto; }
+html.intro-enabled.intro-at-top .site-header { opacity:0; transform:translateY(-100%); pointer-events:none; }
+html.intro-enabled.intro-at-top .site-header .brand { visibility:hidden; }
+html.intro-enabled.intro-at-top .hero { margin-top:-74px; min-height:100svh; }
+@media(prefers-reduced-motion:reduce){html.intro-enabled .site-header{transition:none;}}
