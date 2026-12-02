@@ -1129,3 +1129,5 @@ html.intro-enabled .hero { height:100vh; height:100dvh; min-height:0; }
 .hero-language { position:absolute; top:20px; right:6.5%; z-index:4; display:flex; gap:5px; align-items:center; font:400 14px/1.2 Manrope,Arial,sans-serif; color:#f5f2ed; } .hero-language a { text-decoration:none; } .hero-language a[aria-current="page"] { color:#d8b98e; font-weight:700; } @media(max-width:649px){ .hero-language { font-size:clamp(11px,3.2vw,15px); } }
 
 main > section.section:has(> .section-next) { display:flex; flex-direction:column; padding-bottom:12px; } main > section.section:has(> .section-next) > .inner { width:100%; margin-top:0; margin-bottom:18px; } main > section.section > .section-next { flex:0 0 44px; margin: auto auto 0; } @media(max-width:649px){ html.intro-enabled .hero .hero-copy { padding-bottom:12px; } }
+
+.hero-language > span { display:block; width:1px; height:1.35em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
