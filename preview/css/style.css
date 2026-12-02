@@ -1032,3 +1032,6 @@ html.intro-enabled.intro-at-top .site-header .language { grid-column:2/4; justif
  .hero .hero-photo img { object-position:42% top; }
  .hero .hero-photo { overflow:hidden; }
 }
+
+/* Diagnostic: display full uncropped portrait. */
+@media(max-width:649px){ .hero .hero-photo img { object-fit:contain; object-position:center top; transform:none; } }
