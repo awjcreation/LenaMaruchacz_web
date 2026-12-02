@@ -959,3 +959,17 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
 /* Group the artist role with the name, separate it from the quote. */
 .hero .hero-role { position:relative; top:-14px; letter-spacing:.14em; }
 .hero .hero-actions .hero-secondary { color:#c4a47c; }
+
+/* Poster-style hero: identity above the portrait, quote and actions below. */
+.hero .hero-identity { position:absolute; z-index:2; top:82px; left:7%; right:7%; }
+.hero .hero-identity h1 { position:static; font-size:clamp(28px,7.8vw,52px); line-height:1.08; white-space:nowrap; }
+.hero .hero-identity .hero-role { position:static; display:flex; align-items:center; gap:12px; margin:8px 0 0; letter-spacing:.16em; }
+.hero .hero-role::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#c4a47c,transparent); }
+.hero .hero-copy { margin-top:-48px; }
+.hero .motto { position:static; margin-top:0; margin-bottom:24px; }
+.hero-photo::before { height:clamp(150px,30vw,260px); background:linear-gradient(to bottom,rgba(0,0,0,.82),rgba(0,0,0,.40) 60%,transparent); }
+@media(min-width:650px){
+ .hero .hero-identity { left:6%; right:42%; top:100px; }
+ .hero .hero-identity h1 { font-size:clamp(30px,4.2vw,72px); white-space:normal; }
+ .hero .hero-copy { margin:0; margin-top:auto; }
+}
