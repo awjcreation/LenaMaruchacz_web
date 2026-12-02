@@ -1064,3 +1064,6 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-photo img { transform-origin:73% top; transform:translateY(calc(-10% - 12px)) scale(.8); } }
 
 @media(max-width:649px){ .hero .hero-photo { inset:0 0 auto; width:100%; height:auto; aspect-ratio:auto; overflow:visible; } .hero .hero-photo img { position:relative; inset:auto; display:block; width:100%; height:auto; object-fit:contain; object-position:center; transform:none; } .hero-photo::before { height:30%; background:linear-gradient(to bottom,#080808,transparent); } .hero-photo::after { background:linear-gradient(to top,#080808,transparent 30%); } }
+
+/* Wide mobile crop retaining the foreground violinist and saxophonist. */
+@media(max-width:649px){ .hero .hero-photo { overflow:hidden; aspect-ratio:1.2; height:auto; } .hero .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:0% center; transform:none; } }
