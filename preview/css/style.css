@@ -1105,3 +1105,5 @@ html.intro-enabled:not(.intro-at-top) .site-header .menu-toggle { align-self:sta
 @media(max-width:649px){ .hero .hero-photo::before { height:50%; } }
 
 @media(max-width:649px){ .hero .hero-identity { top:71px; } }
+
+@media(max-width:649px){ .hero .hero-photo::before { inset:0; height:100%; background:linear-gradient(to bottom,#080808 0%,rgba(8,8,8,.78) 6%,rgba(8,8,8,.32) 21%,transparent 42.5%),radial-gradient(ellipse at 60% 48%,transparent 28%,rgba(8,8,8,.12) 48%,rgba(8,8,8,.65) 85%,#080808 100%); } }
