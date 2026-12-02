@@ -973,3 +973,10 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
  .hero .hero-identity h1 { font-size:clamp(30px,4.2vw,72px); white-space:normal; }
  .hero .hero-copy { margin:0; margin-top:auto; }
 }
+
+@media(max-width:649px){
+ .hero .hero-identity { top:29px; left:6.5%; right:6.5%; }
+ .hero .hero-identity h1 { font-size:7.6vw; line-height:1.08; letter-spacing:-.025em; }
+ .hero .hero-identity .hero-role { font-size:3.1vw; letter-spacing:.28em; margin-top:5px; gap:8px; }
+ .hero .hero-identity { padding-right:0; }
+}
