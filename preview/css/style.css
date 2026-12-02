@@ -996,3 +996,20 @@ html.intro-enabled .site-header:has(.menu-toggle[aria-expanded="true"]) { overfl
  .hero .hero-actions .cta,.hero .hero-actions .hero-secondary { font-size:3.1vw; }
  .hero .hero-actions .cta { width:28.7vw; min-width:max-content; padding:8px 10px; }
 }
+
+/* Match poster typography and vertical rhythm. */
+.hero .motto { font-style:italic; line-height:1.25; }
+.hero .motto-author { font-style:normal; line-height:1.2; }
+.hero .hero-identity h1 { line-height:1.08; }
+.hero .hero-identity .hero-role { line-height:1.2; }
+@media(max-width:649px){
+ .hero .hero-identity { left:6.5%; right:6.5%; }
+ .hero .hero-identity h1 { font-size:8.1vw; letter-spacing:0; }
+ .hero .hero-identity .hero-role { font-size:3.1vw; letter-spacing:.30em; margin-top:2.8vw; gap:2.1vw; }
+ .hero .hero-role::after { flex:0 1 35.3vw; }
+ .hero .motto { font-size:4.3vw; margin-bottom:5.5vw; }
+ .hero .motto-author { font-size:2.8vw; margin-top:2.5vw; }
+ .hero .hero-actions { gap:5.6vw; }
+ .hero .hero-actions .cta,.hero .hero-actions .hero-secondary { font-size:3.1vw; font-weight:500; }
+ .hero .hero-actions .cta { width:28.7vw; min-height:44px; }
+}
