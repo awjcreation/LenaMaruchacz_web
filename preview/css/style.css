@@ -1110,3 +1110,5 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 @media(max-width:649px){ .hero .hero-actions .cta { margin-bottom:0; } .hero .hero-actions .hero-secondary { padding-top:0; } }
 
 .hero .hero-copy .motto { transform:translateY(-25px); transform-origin:left bottom; } @media(max-width:649px){ .hero .hero-copy .motto { transform:translateY(-25px) scale(1.3); transform-origin:left bottom; } } @media(min-width:650px){ .hero .hero-copy .motto { transform:translateY(-25px) scale(1.3); } }
+
+.hero-language .hero-menu-toggle { display:flex; align-items:center; justify-content:flex-end; width:31px; min-height:44px; padding:0; border:0; background:transparent; color:white; margin-left:5px; cursor:pointer; } .hero-language { top:8px; } html.intro-enabled:not(.intro-at-top) .hero-language { visibility:hidden; pointer-events:none; }
