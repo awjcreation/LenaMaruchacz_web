@@ -1358,7 +1358,7 @@ footer .rights { font-size:10.08px; color:inherit; }
 
 /* Editorial section titles — portrait and heading above full-width text. */
 main > section.section .section-title {
- position:relative; padding-bottom:12px; margin:0 0 20.4px;
+ position:relative; padding-bottom:5px; margin:0 0 20.4px;
  border-bottom:1px solid #b29872;
 }
 .about .inner,.biography .inner {
@@ -1375,8 +1375,8 @@ main > section.section .section-title {
 main > section.about .section-title,main > section.biography .section-title {
  grid-row:1; align-self:end; margin:0 0 12px;
 }
-.about .section-title { grid-column:2; padding-left:clamp(12px,3vw,40px); }
-.biography .section-title { grid-column:1; padding-right:clamp(12px,3vw,40px); }
+.about .section-title { grid-column:2; padding-left:0; text-align:right; }
+.biography .section-title { grid-column:1; padding-right:0; text-align:left; }
 .about .inner > div > p,.biography .inner > div > p {
  grid-column:1/-1; grid-row:2; margin:0;
 }
