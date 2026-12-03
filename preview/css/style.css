@@ -1441,7 +1441,8 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
   overflow-wrap:break-word;
 }
 .portfolio .performance .concert-place { color:#d8b98e; }
-.portfolio .performance .concert-credit { color:#c2b9ae; }
+.portfolio .performance .concert-credit { color:inherit; }
+.portfolio .performance .concert-role { color:#bca17e; }
 .portfolio .portfolio-item .work-description {
   margin:0;
   font-family:var(--ui);
