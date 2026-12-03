@@ -1147,5 +1147,5 @@ html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:
 /* Text-only reveal; never animate image containers. */
 @media(prefers-reduced-motion:no-preference){
  html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity 1.2s ease-out; }
- html.text-reveal-ready main > section.section.fade-visible .reveal-text,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
+ html.text-reveal-ready main > section.section .reveal-text.text-visible,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
 }
