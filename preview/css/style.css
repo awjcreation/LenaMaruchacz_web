@@ -1174,3 +1174,12 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:c
 /* Match the right CTA inset to the left quote-rule inset. */
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(25px,5vw,55px); }
 @media(max-width:649px){ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:6vw; } }
+
+/* Lift quote and CTA independently; match section navigation bottom inset. */
+html .hero .hero-copy { translate:none; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:0 -30px; }
+html .hero { position:relative; }
+html .hero .hero-actions .hero-secondary { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:44px; height:44px; min-height:44px; padding:0; margin:0; }
+html .hero .hero-actions .hero-secondary .hero-arrow { width:18px; height:12px; }
+html .hero .hero-copy { position:static; grid-template-rows:auto 44px; }
+html.intro-enabled .hero .hero-copy { position:static; grid-template-rows:auto 44px; }
