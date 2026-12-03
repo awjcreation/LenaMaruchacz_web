@@ -1167,3 +1167,6 @@ html .hero .hero-actions .hero-secondary { grid-column:1/-1; grid-row:2; justify
 
 /* Raise the complete hero footer without changing its internal alignment. */
 html .hero .hero-copy { translate:0 -15px; }
+
+/* Vertically center listening CTA against the complete quote block. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:center; }
