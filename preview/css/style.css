@@ -1303,4 +1303,4 @@ html .hero .hero-copy .motto { translate:-2vw -30px; }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-2vw -30px; }
 
 /* Explicit relative positioning for the horizontal offset. */
-html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-2vw; right:auto; translate:0 -30px; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-1vw; right:auto; translate:0 -5px; }
