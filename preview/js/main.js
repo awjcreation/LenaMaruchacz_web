@@ -40,7 +40,7 @@ size();
 (function(){
  var root=document.documentElement,header=document.querySelector('.site-header'),button=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation'),language=document.querySelector('.site-header .language'),brand=document.querySelector('.site-header .brand');
  if(!header||!button||!nav||!brand)return;
- var name=document.createElement('span');name.className='intro-name';name.textContent='Lena Maruchacz';name.setAttribute('aria-hidden','true');header.appendChild(name);
+ 
  root.classList.add('intro-enabled');brand.inert=false;
  function update(){
  var title=document.querySelector('.hero h1');
@@ -50,7 +50,7 @@ size();
  root.classList.toggle('intro-at-top',top);
  brand.inert=top;button.inert=top;if(language)language.inert=top;
  }
- var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus({preventScroll:true});}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();requestAnimationFrame(function(){update();header.removeAttribute('data-initializing');});
+ var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus({preventScroll:true});}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();requestAnimationFrame(function(){update();requestAnimationFrame(function(){update();header.removeAttribute('data-initializing');root.classList.add('header-ready');});});
  // Keyboard users can reveal navigation directly without needing to scroll.
  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');brand.inert=false;button.inert=false;if(language)language.inert=false;}});
 })();
