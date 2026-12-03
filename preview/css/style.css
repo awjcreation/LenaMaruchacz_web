@@ -1149,3 +1149,7 @@ html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:
  html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity 1.2s ease-out; }
  html.text-reveal-ready main > section.section .reveal-text.text-visible,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
 }
+
+/* Bring the listening underline directly beneath the label, preserving touch area. */
+.hero .hero-actions .cta,.hero .hero-actions .cta:hover { border-bottom:0; }
+.hero .hero-actions .cta .cta-content { border-bottom:1px solid var(--gold); padding-bottom:2px; }
