@@ -1188,6 +1188,6 @@ html.intro-enabled .hero .hero-copy { position:static; grid-template-rows:auto 4
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding-block:0; padding-inline:calc(clamp(7px,2vw,18px) + 4px); min-height:40px; }
 
 /* Enlarge quote typography by 15%, lift it 10px and align CTA bottoms. */
-html .hero .hero-copy .motto { font-size:clamp(19.55px,4.37vw,34.5px); translate:0 -40px; }
-@media(max-width:649px){ html .hero .hero-copy .motto { font-size:clamp(16.1px,4.83vw,26.45px); } }
+html .hero .hero-copy .motto { font-size:clamp(22.4825px,5.0255vw,39.675px); translate:0 -40px; }
+@media(max-width:649px){ html .hero .hero-copy .motto { font-size:clamp(18.515px,5.5545vw,30.4175px); } }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:end; translate:0 -40px; }
