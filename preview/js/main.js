@@ -44,7 +44,8 @@ size();
  root.classList.add('intro-enabled');brand.inert=false;
  function update(){
  var title=document.querySelector('.hero h1');
- var top=title ? title.getBoundingClientRect().top>0 : window.scrollY<=8;
+ var wasTop=root.classList.contains('intro-at-top');
+ var top=title ? title.getBoundingClientRect().top>(wasTop?-8:8) : window.scrollY<=(wasTop?16:4);
  if(!nav.hidden){top=false;header.style.setProperty('--nav-panel-height',nav.offsetHeight+'px');}
  root.classList.toggle('intro-at-top',top);
  brand.inert=top;button.inert=top;if(language)language.inert=top;
