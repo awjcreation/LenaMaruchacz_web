@@ -1352,3 +1352,6 @@ footer .rights { font-size:10.08px; color:inherit; }
  .biography .biography-portrait { grid-column:2; grid-row:1; justify-self:end; }
  .biography .inner > div { grid-column:1; grid-row:1; }
 }
+
+/* About label navigates; right-hand summary arrow toggles submenu. */
+#navigation summary > .about-menu-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
