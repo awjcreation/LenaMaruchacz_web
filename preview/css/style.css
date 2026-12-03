@@ -1313,4 +1313,6 @@ html.menu-transition.text-reveal-ready main > section.section .reveal-text { tra
 
 /* Trial: thin ring around play icon, without changing its layout or baseline. */
 html .hero .hero-actions .cta .audio-play { position:relative; }
-html .hero .hero-actions .cta .audio-play::after { content:""; position:absolute; inset:-.32em; border:.75px solid var(--gold); border-radius:50%; pointer-events:none; }
+html .hero .hero-actions .cta .audio-play::after { content:""; position:absolute; inset:calc(-.32em - 1px); border:.75px solid var(--gold); border-radius:50%; pointer-events:none; }
+
+html .hero .hero-actions .cta .audio-play { margin-left:1px; }
