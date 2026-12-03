@@ -1231,3 +1231,6 @@ html .hero .hero-actions .cta .cta-label { line-height:1; align-self:end; }
 html .hero .hero-actions .cta .audio-bars { width:clamp(19.110125px,5.620625vw,35.972px); align-self:end; }
 html .hero .hero-actions .cta .audio-play { align-self:end; }
 @media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(10.117125px,2.75410625vw,14.613625px); }}
+
+/* Center play disc on label without moving the label or equalizer. */
+html .hero .hero-actions .cta .audio-play { align-self:end; transform:translateY(calc((100% - 1em) / 2)); }
