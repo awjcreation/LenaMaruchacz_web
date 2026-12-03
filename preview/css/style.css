@@ -1201,3 +1201,10 @@ html .hero .hero-actions .cta .audio-play { display:grid; place-items:center; fl
 html .hero .hero-actions .cta .audio-play svg { width:48%; height:48%; margin-left:2px; }
 html .hero .hero-actions .cta:hover .audio-play,html .hero .hero-actions .cta:focus-visible .audio-play { box-shadow:0 0 10px #f0d39d,0 0 22px rgba(218,172,90,.75); }
 @media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(9px,2.45vw,13px); padding-left:7px; padding-right:4px; } html .hero .hero-actions .cta .cta-content { gap:5px; } }
+
+/* Compact audio capsule, 85% scale plus 1px horizontal padding per side. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { min-height:32.3px; font-size:clamp(8.5px,2.295vw,12.75px); padding:3.4px 5.25px 3.4px 9.5px; }
+html .hero .hero-actions .cta .cta-content { gap:clamp(4.25px,1.105vw,10.2px); }
+html .hero .hero-actions .cta .audio-bars { width:clamp(14.45px,4.25vw,27.2px); }
+html .hero .hero-actions .cta .audio-play { width:clamp(22.1px,4.25vw,32.3px); }
+@media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(7.65px,2.0825vw,11.05px); padding-left:6.95px; padding-right:4.4px; } html .hero .hero-actions .cta .cta-content { gap:4.25px; } }
