@@ -45,12 +45,12 @@ size();
  function update(){
  var title=document.querySelector('.hero h1');
  var wasTop=root.classList.contains('intro-at-top');
- var top=title ? title.getBoundingClientRect().top>(wasTop?-8:8) : window.scrollY<=(wasTop?16:4);
+ var top=window.scrollY<=8 || (title ? title.getBoundingClientRect().top>(wasTop?-8:8) : window.scrollY<=16);
  if(!nav.hidden){top=false;header.style.setProperty('--nav-panel-height',nav.offsetHeight+'px');}
  root.classList.toggle('intro-at-top',top);
  brand.inert=top;button.inert=top;if(language)language.inert=top;
  }
- var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus({preventScroll:true});}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});window.addEventListener('pageshow',update);update();requestAnimationFrame(function(){update();requestAnimationFrame(function(){update();header.removeAttribute('data-initializing');root.classList.add('header-ready');});});
+ var heroButton=document.querySelector('.hero-menu-toggle'); if(heroButton)heroButton.addEventListener('click',function(){button.click();update();button.focus({preventScroll:true});}); new MutationObserver(update).observe(nav,{attributes:true,attributeFilter:['hidden']}); window.addEventListener('scroll',update,{passive:true});function ready(){update();requestAnimationFrame(function(){update();header.removeAttribute('data-initializing');root.classList.add('header-ready');});} window.addEventListener('pageshow',ready);update();if(document.readyState==='complete')ready();
  // Keyboard users can reveal navigation directly without needing to scroll.
  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&root.classList.contains('intro-at-top')){root.classList.remove('intro-at-top');brand.inert=false;button.inert=false;if(language)language.inert=false;}});
 })();
