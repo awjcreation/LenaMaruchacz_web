@@ -70,17 +70,17 @@ schedule();
   if(busy)return;busy=true;
   var nav=document.getElementById('navigation'),header=document.querySelector('.site-header');
   var y=window.scrollY,section=Array.from(document.querySelectorAll('main > section')).find(function(s){var r=s.getBoundingClientRect();return r.top<=74&&r.bottom>74;}),offset=section?section.getBoundingClientRect().top:0;
-  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .hero-copy,main .hero-role,main > section.section,footer'));
+  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .motto,main .cta-label,main .hero-role,main .section h2,main .section h3,main .section h4,main .section p,main .recording-caption,main .performance,main .work-description,main .download-links button,main .contact-save,main .section li,footer .rights')).filter(function(n,i,all){return !all.some(function(p){return p!==n&&p.contains(n);})&&!n.querySelector('img,picture,video,iframe');});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   try{
    var response=await fetch(url.href);if(!response.ok)throw Error('Language unavailable');
    var doc=new DOMParser().parseFromString(await response.text(),'text/html');if(!doc.querySelector('main'))throw Error('Invalid language page');
-   if(!reduced)await Promise.all(targets.map(function(n){return n.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).finished;}));
+   if(!reduced)await Promise.all(targets.map(function(n){return n.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished;}));
    selectors.forEach(function(s){var a=document.querySelector(s),b=doc.querySelector(s);if(a&&b)sync(a,b);});
    root.lang=doc.documentElement.lang;document.title=doc.title;
    if(push)history.pushState(null,'',url.pathname+url.search+location.hash);
    window.scrollTo({top:section&&section.isConnected?window.scrollY+section.getBoundingClientRect().top-offset:y,behavior:'instant'});
-   targets.forEach(function(n){n.getAnimations().forEach(function(a){a.cancel();});if(!reduced&&n.isConnected)n.animate([{opacity:0},{opacity:1}],{duration:200});});
+   targets.forEach(function(n){n.getAnimations().forEach(function(a){a.cancel();});if(!reduced&&n.isConnected)n.animate([{opacity:0},{opacity:1}],{duration:260});});
    window.dispatchEvent(new Event('resize'));
   }catch(e){location.href=url.href;}finally{busy=false;}
  }
