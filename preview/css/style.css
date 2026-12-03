@@ -1216,3 +1216,10 @@ html .hero .hero-actions .cta .audio-bars line { transform-box:fill-box; transfo
 html .hero .hero-actions .cta .audio-bars line:nth-child(2n) { animation-delay:-.65s; animation-duration:1.1s; }
 html .hero .hero-actions .cta .audio-bars line:nth-child(3n) { animation-delay:-.35s; animation-duration:1.7s; }
 @media(prefers-reduced-motion:reduce){html .hero .hero-actions .cta .audio-bars line { animation:none; }}
+
+/* Enlarge frameless audio CTA by 15%, preserving label bottom alignment. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { min-height:37.145px; font-size:clamp(9.775px,2.63925vw,14.6625px); padding:3.91px 6.0375px 3.91px 10.925px; translate:0 calc(-40px + 0.5 * (25.415px - 1em) + 3.91px); }
+html .hero .hero-actions .cta .cta-content { gap:clamp(4.8875px,1.27075vw,11.73px); }
+html .hero .hero-actions .cta .audio-bars { width:clamp(16.6175px,4.8875vw,31.28px); }
+html .hero .hero-actions .cta .audio-play { width:clamp(25.415px,4.8875vw,37.145px); }
+@media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(8.7975px,2.394875vw,12.7075px); padding-left:7.9925px; padding-right:5.06px; } html .hero .hero-actions .cta .cta-content { gap:4.8875px; } }
