@@ -1371,7 +1371,7 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 /* Lift the entire quote block by 75% of its own height without affecting the CTA layout. */
 html .hero .hero-copy .motto { translate:0 -75%; scale:1.1; transform-origin:left bottom; }
 
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:calc(-1vw - 15px) var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:var(--cta-x-offset,0px) var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
 
 /* Subtle champagne-gold glow on the artist role. */
 html .hero .hero-role,html.intro-enabled .site-header .brand-role { color:#d8b98e; background-image:none; background-clip:border-box; -webkit-background-clip:border-box; -webkit-text-fill-color:currentColor; text-shadow:none; }
