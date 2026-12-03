@@ -360,9 +360,9 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .recording { display:block; border:0; padding:0; min-width:0; }
 .recording .video-thumb { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#111110; }
 .recording .video-frame { position:relative; display:block; }
-.recording .play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#111110cc; color:#f4f0e8; border:1px solid #b89a5c; border-radius:50%; width:52px; height:52px; display:grid; place-items:center; }
-.recording .recording-caption { display:block; padding:14px 0 8px; }
-.recording:hover .recording-caption { color:#e0c58c; }
+
+
+
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#111110 0%,rgba(17,17,16,.72) 24%,transparent 72%); } }
 
 /* Contact — dark editorial */
@@ -407,9 +407,9 @@ h1,h2,h3,.contact h2 { font-family:Manrope,Arial,sans-serif; font-weight:400; }
 
 .portfolio-item { min-width:0; }
 .portfolio-item.featured { grid-column:1/-1; }
-.portfolio-item .recording-caption { font-family:Manrope,Arial,sans-serif; font-size:clamp(19px,2vw,24px); }
-.portfolio-item .performance { font-family:Manrope,Arial,sans-serif; }
-.portfolio-item .work-description { margin:0; }
+
+
+
 
 /* Refined opening screen */
 .site-header { grid-template-rows:73px auto; padding-block:0; border-bottom:1px solid #62543a; }
@@ -437,9 +437,9 @@ h1,h2,h3,.contact h2 { font-family:Manrope,Arial,sans-serif; font-weight:400; }
 .portfolio-item { padding:28px 0; border-bottom:1px solid #777572; }
 .portfolio-item:first-child { padding-top:0; }
 .portfolio-item:last-child { border-bottom:0; padding-bottom:0; }
-.portfolio-item .performance { margin:0 0 14px; color:var(--gold); }
 
-.portfolio-item .performance { line-height:1.35; display:flex; flex-direction:column; gap:9px; overflow-wrap:break-word; }
+
+
 
 /* Hero action alignment */
 
@@ -590,8 +590,8 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 
 .contact,footer { color:var(--concert-paper); }
 .rule { background:#a28e6b; }
-.portfolio-item .recording-caption { font-family:var(--display); font-weight:500; }
-.portfolio-item .performance { font-family:var(--ui); }
+
+
 .portfolio-item { border-bottom-color:#55514b; }
 .contact .contact-save:hover,.cta:hover { background:#35322c; }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
@@ -659,9 +659,9 @@ h2 { font-size:clamp(37.8px,4.2vw,54.6px); }
 .hero .motto { font-size:clamp(18.7px,4.95vw,23.1px); }
 .hero .hero-actions .cta,.hero .hero-actions .hero-secondary,.contact .contact-save { font-size:15.75px; }
 .download-links button { font-size:1.05rem; }
-.portfolio-item .recording-caption { font-size:clamp(20.9px,2.2vw,26.4px); }
-.portfolio-item .work-description { font-size:17.6px; }
-.portfolio-item .performance { font-size:15.4px; }
+
+
+
 .downloads .usage-terms { font-size:13.65px; line-height:1.6; }
 
 
@@ -1348,4 +1348,105 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 }
 .portfolio .portfolio-intro + .portfolio-intro {
   margin-bottom:30px;
+}
+
+/* Portfolio — editorial concert programme, shared by PL, EN and FR. */
+.portfolio .portfolio-item .concert-index {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 16px;
+  font-family:var(--ui);
+  font-size:clamp(10.5px,1.3vw,13px);
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:.06em;
+  color:#bca17e;
+}
+.portfolio .concert-index .concert-line {
+  flex:1 1 16px;
+  min-width:8px;
+  height:1px;
+  background:#77654f;
+}
+.portfolio .concert-index .concert-date {
+  flex:none;
+  white-space:nowrap;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+.portfolio .portfolio-item .recording-caption {
+  display:block;
+  margin:0;
+  padding:0 0 15px;
+  font-family:var(--display);
+  font-weight:400;
+  line-height:1.2;
+}
+.portfolio .recording-caption .concert-composer,
+.portfolio .recording-caption .concert-work,
+.portfolio .recording-caption .concert-year {
+  display:block;
+}
+.portfolio .recording-caption .concert-composer {
+  font-size:clamp(19px,2.1vw,25px);
+  color:#d8b98e;
+  margin-bottom:5px;
+}
+.portfolio .recording-caption .concert-work {
+  font-size:clamp(25px,3vw,34px);
+  font-style:italic;
+  color:#f4f0e9;
+  overflow-wrap:break-word;
+}
+.portfolio .recording-caption .concert-year {
+  font-family:var(--ui);
+  font-size:12px;
+  font-weight:450;
+  color:#a99c8a;
+  margin-top:7px;
+}
+.portfolio .recording .play {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid #d8b98e;
+  border-radius:50%;
+  background:rgba(17,17,16,.68);
+  color:#f0d39d;
+  font-size:16px;
+}
+.portfolio .recording:hover .play,
+.portfolio .recording:focus-visible .play {
+  background:#171614;
+  border-color:#f0d39d;
+}
+.portfolio .portfolio-item .performance {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:18px 0 15px;
+  padding-left:13px;
+  border-left:1px solid #b29872;
+  font-family:var(--ui);
+  font-size:clamp(13px,1.3vw,15px);
+  font-weight:450;
+  line-height:1.45;
+  color:#d4d4d4;
+  overflow-wrap:break-word;
+}
+.portfolio .performance .concert-place { color:#d8b98e; }
+.portfolio .performance .concert-credit { color:#c2b9ae; }
+.portfolio .portfolio-item .work-description {
+  margin:0;
+  font-family:var(--ui);
+  font-size:15.84px;
+  font-weight:450;
+  line-height:1.55;
+  color:inherit;
 }
