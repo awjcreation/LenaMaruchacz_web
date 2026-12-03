@@ -1238,3 +1238,7 @@ html .hero .hero-actions .cta .audio-play { align-self:end; transform:translateY
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(12.9274375px,3.490408125vw,19.39115625px); }
 html .hero .hero-actions .cta .audio-bars { width:clamp(21.97664375px,6.46371875vw,41.3678px); }
 @media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(11.63469375px,3.1672221875vw,16.80566875px); }}
+
+html .hero .hero-copy .motto { margin-left:clamp(20px,4vw,44px); }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(20px,4vw,44px); }
+@media(max-width:649px){html .hero .hero-copy .motto { margin-left:4.8vw; } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:4.8vw; }}
