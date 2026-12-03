@@ -1372,3 +1372,6 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 html .hero .hero-copy .motto { translate:0 -75%; scale:1.1; transform-origin:left bottom; }
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:calc(-1vw - 15px); translate:0 var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
+
+/* Subtle champagne-gold glow on the artist role. */
+html .hero .hero-role,html.intro-enabled .site-header .brand-role { text-shadow:0 0 5px rgba(216,185,142,.55),0 0 12px rgba(216,185,142,.25); }
