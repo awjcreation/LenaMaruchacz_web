@@ -1223,3 +1223,11 @@ html .hero .hero-actions .cta .cta-content { gap:clamp(4.8875px,1.27075vw,11.73p
 html .hero .hero-actions .cta .audio-bars { width:clamp(16.6175px,4.8875vw,31.28px); }
 html .hero .hero-actions .cta .audio-play { width:clamp(25.415px,4.8875vw,37.145px); }
 @media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(8.7975px,2.394875vw,12.7075px); padding-left:7.9925px; padding-right:5.06px; } html .hero .hero-actions .cta .cta-content { gap:4.8875px; } }
+
+/* Increase label and equalizer only; align their lower edges with author. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(11.24125px,3.0351375vw,16.861875px); padding-bottom:0; translate:0 -40px; }
+html .hero .hero-actions .cta .cta-content { align-items:end; }
+html .hero .hero-actions .cta .cta-label { line-height:1; align-self:end; }
+html .hero .hero-actions .cta .audio-bars { width:clamp(19.110125px,5.620625vw,35.972px); align-self:end; }
+html .hero .hero-actions .cta .audio-play { align-self:end; }
+@media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(10.117125px,2.75410625vw,14.613625px); }}
