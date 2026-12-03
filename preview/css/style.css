@@ -354,7 +354,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .hero-photo:after { background:linear-gradient(0deg,#111110,transparent 42%); }
 
 .competitions,.portfolio,footer { background:#252422; color:#f4f0e8; }
-.about p { font-family: Manrope,Arial,sans-serif; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
+.about p,.portfolio .portfolio-intro { font-family: Manrope,Arial,sans-serif; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; font-weight: 400; margin: 0; }
 .about .inner { align-items:center; }
 .about .rule { height:1px; }
 .recording { display:block; border:0; padding:0; min-width:0; }
@@ -1344,11 +1344,6 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 
 /* Portfolio introduction — shared across PL, EN and FR. */
 .portfolio .portfolio-intro {
-  font-family:var(--display);
-  font-size:clamp(20px,2.1vw,25px);
-  font-weight:400;
-  line-height:1.55;
-  max-width:42ch;
   margin:0 0 .7em;
 }
 .portfolio .portfolio-intro + .portfolio-intro {
