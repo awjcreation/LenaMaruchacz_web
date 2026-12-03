@@ -91,7 +91,7 @@ size();
    var response=await fetch(url.href);if(!response.ok)throw Error('Language unavailable');
    var doc=new DOMParser().parseFromString(await response.text(),'text/html');if(!doc.querySelector('main'))throw Error('Invalid language page');
    if(!reduced)await Promise.all(targets.map(function(n){return n.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished;}));
-   selectors.forEach(function(s){var a=document.querySelector(s),b=doc.querySelector(s);if(a&&b)sync(a,b);});
+   selectors.forEach(function(s){var a=document.querySelector(s),b=doc.querySelector(s);if(a&&b)sync(a,b);});document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(function(n){var k=n.hasAttribute('name')?'name':'property',b=doc.querySelector('meta['+k+'="'+n.getAttribute(k)+'"]');if(b)n.content=b.content;});document.querySelectorAll('link[rel="alternate"]').forEach(function(n){n.remove();});doc.querySelectorAll('link[rel="alternate"]').forEach(function(n){document.head.appendChild(document.importNode(n,true));});
    root.lang=doc.documentElement.lang;document.title=doc.title;
    if(push)history.pushState(null,'',url.pathname+url.search+location.hash);
    window.scrollTo({top:section&&section.isConnected?window.scrollY+section.getBoundingClientRect().top-offset:y,behavior:'instant'});
@@ -100,7 +100,7 @@ size();
   }catch(e){location.href=url.href;}finally{busy=false;}
  }
  document.addEventListener('click',function(e){var a=e.target.closest('.site-header .language a,.hero-language a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;var url=new URL(a.href,location.href);if(url.origin!==location.origin)return;e.preventDefault();if(url.pathname!==location.pathname)change(url,true);},true);
- window.addEventListener('popstate',function(){var lang=/en\.html$/.test(location.pathname)?'en':'pl';if(root.lang!==lang)change(new URL(location.href),false);});
+ window.addEventListener('popstate',function(){var lang=/fr\.html$/.test(location.pathname)?'fr':/en\.html$/.test(location.pathname)?'en':'pl';if(root.lang!==lang)change(new URL(location.href),false);});
 })();
 
 /* Measure the actual photo boundary; reserve a readable footer on wide layouts. */
