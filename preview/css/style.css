@@ -989,7 +989,7 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 #navigation details { padding:0; margin:0; }
 #navigation summary { cursor:pointer; list-style:none; padding-right:36px; }
 #navigation .subnav { padding-left:18px; }
-#navigation .subnav a { min-height:34px; text-transform:lowercase; color:#c8bfb4; }
+#navigation .subnav a { min-height:34px; font-size:15px; text-transform:lowercase; color:#c8bfb4; }
 #navigation .social-links { display:flex; align-items:center; justify-content:center; gap:3.4px; position:relative; padding:3px 0 0; margin-top:3px; color:var(--gold); }
 #navigation .social-links::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:52px; height:.5px; background:#62543a; }
 #navigation .social-links a,#navigation .social-links span { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; color:inherit; }
