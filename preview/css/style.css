@@ -1250,3 +1250,8 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding:0; }
 html .hero .hero-actions .cta .cta-content { padding:0; }
+
+/* Reduce both outer insets by 25%. */
+html .hero .hero-copy .motto { margin-left:calc(clamp(15px,3vw,33px) + var(--quote-offset)); }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(15px,3vw,33px); }
+@media(max-width:649px){html .hero .hero-copy .motto { margin-left:calc(3.6vw + var(--quote-offset)); } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:3.6vw; }}
