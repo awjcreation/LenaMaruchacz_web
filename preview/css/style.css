@@ -1170,3 +1170,7 @@ html .hero .hero-copy { translate:0 -15px; }
 
 /* Vertically center listening CTA against the complete quote block. */
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:center; }
+
+/* Match the right CTA inset to the left quote-rule inset. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(25px,5vw,55px); }
+@media(max-width:649px){ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:6vw; } }
