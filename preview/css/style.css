@@ -1364,6 +1364,7 @@ main > section.section .section-title {
 .about .inner,.biography .inner {
  display:grid; grid-template-columns:minmax(0,54%) minmax(0,1fr);
  column-gap:0; row-gap:24px; align-items:end;
+ grid-template-rows:auto minmax(min-content,1fr); flex:1 0 auto;
 }
 .about .about-portrait {
  width:100%; height:auto; aspect-ratio:1157/1446; object-fit:cover;
@@ -1378,7 +1379,7 @@ main > section.about .section-title,main > section.biography .section-title {
 .about .section-title { grid-column:2; padding-inline:8px; text-align:right; }
 .biography .section-title { grid-column:1; padding-inline:8px; text-align:left; }
 .about .inner > div > p,.biography .inner > div > p {
- grid-column:1/-1; grid-row:2; margin:0;
+ grid-column:1/-1; grid-row:2; margin:0; align-self:center;
 }
 @media(max-width:649px){
  .about .inner { grid-template-columns:minmax(0,48%) minmax(0,1fr); }
