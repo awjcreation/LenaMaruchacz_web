@@ -1146,7 +1146,7 @@ html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:
 
 /* Text-only reveal; never animate image containers. */
 @media(prefers-reduced-motion:no-preference){
- html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity 1.2s ease-out; }
+ html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity .6s ease-out; }
  html.text-reveal-ready main > section.section .reveal-text.text-visible,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
 }
 
@@ -1307,3 +1307,6 @@ html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-acti
 
 /* Increase bottom spacing below menu social icons only. */
 html.intro-enabled .site-header #navigation:not([hidden]), .site-header #navigation { padding-bottom:8px; }
+
+/* Menu transition owns the fade; prevent a second text fade. */
+html.menu-transition.text-reveal-ready main > section.section .reveal-text { transition:none; }
