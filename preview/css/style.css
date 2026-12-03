@@ -1120,7 +1120,7 @@ html.intro-enabled .site-header { overflow:visible; transition:none; }
 html.intro-enabled .site-header::before { transition:none; }
 html.intro-enabled .site-header .brand,html.intro-enabled .site-header .language,html.intro-enabled .site-header .menu-toggle { transition:none; }
 html.intro-enabled .site-header #navigation:not([hidden]) { position:absolute; top:73px; left:0; right:0; width:100%; padding-inline:6.5%; background:#111; max-height:calc(100dvh - 74px); overflow-y:auto; }
-html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow:visible; animation:menu-slide-down .32s ease-out both; }
+html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow:visible; animation:menu-slide-down .4s ease-out both; }
 @keyframes menu-slide-down { from { transform:translateY(calc(-100% - var(--nav-panel-height,100dvh))); } to { transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header:has(#navigation:not([hidden])){animation:none;}}
 
