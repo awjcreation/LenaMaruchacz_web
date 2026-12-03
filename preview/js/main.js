@@ -7,7 +7,28 @@ var sections=Array.from(main.querySelectorAll(':scope > section')), frame=0, gen
 var reduced=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches;};
 function inset(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||74;}
 function viewport(){return window.innerHeight;}
-function size(){var anchor=sections.find(function(s){return s.getBoundingClientRect().bottom>inset();});var before=anchor?anchor.getBoundingClientRect().top:0;var v=window.visualViewport;var height=v&&Math.abs(v.scale-1)<.01?v.height:viewport();var h=height-inset(),footerHeight=footer?footer.offsetHeight:0,changed=false;function setHeight(el,name,value){var next=value+'px';if(el.style.getPropertyValue(name)!==next){el.style.setProperty(name,next);changed=true;}}setHeight(root,'--settled-viewport',height);sections.forEach(function(s){setHeight(s,'--section-height',Math.max(0,h-(s.classList.contains('contact')?footerHeight:0)));});if(!changed)return;if(anchor&&window.scrollY>8){var delta=anchor.getBoundingClientRect().top-before;if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});}}
+// The document geometry stays fixed during manual scrolling. Only explicit
+// navigation to Home may resize the hero independently of the other sections.
+function size(heroOnly){
+ var anchor=sections.find(function(s){return s.getBoundingClientRect().bottom>inset();});
+ var before=anchor?anchor.getBoundingClientRect().top:0;
+ var v=window.visualViewport;
+ var height=v&&Math.abs(v.scale-1)<.01?v.height:viewport();
+ var changed=false;
+ function setHeight(el,name,value){
+  var next=value+'px';
+  if(el.style.getPropertyValue(name)!==next){el.style.setProperty(name,next);changed=true;}
+ }
+ setHeight(root,'--settled-viewport',height);
+ if(!heroOnly){
+  var h=height-inset(),footerHeight=footer?footer.offsetHeight:0;
+  sections.forEach(function(s){if(!s.classList.contains('hero'))setHeight(s,'--section-height',Math.max(0,h-(s.classList.contains('contact')?footerHeight:0)));});
+ }
+ if(changed&&anchor&&window.scrollY>8){
+  var delta=anchor.getBoundingClientRect().top-before;
+  if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+ }
+}
 let menuClosing=null;
 function open(value){if(!nav||!button)return;if(menuClosing){menuClosing.cancel();menuClosing=null;if(!value){nav.hidden=true;button.setAttribute('aria-expanded','false');return;}}if(value){nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=false;button.setAttribute('aria-expanded','true');return;}button.setAttribute('aria-expanded','false');if(nav.hidden||reduced()||!header.animate){nav.hidden=true;return;}var a=header.animate([{transform:getComputedStyle(header).transform},{transform:'translateY(-100%)'}],{duration:timing.menuClose,easing:'ease-in',fill:'forwards'});menuClosing=a;a.finished.then(function(){if(menuClosing!==a)return;var title=document.querySelector('.hero h1');var atTop=window.scrollY<=8||(title&&title.getBoundingClientRect().top>8);header.style.transition='none';if(atTop)root.classList.add('intro-at-top');nav.hidden=true;menuClosing=null;header.getBoundingClientRect();a.cancel();header.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){header.style.removeProperty('transition');});});},function(){});}
 if(button&&nav){button.hidden=false;open(false);button.addEventListener('click',function(){open(nav.hidden||!!menuClosing);});}
@@ -21,7 +42,7 @@ function targetText(target){return target?Array.from(target.querySelectorAll('.r
 function animateText(nodes,delay){clearTextAnimations();if(!Element.prototype.animate)return;var frames=[{opacity:0},{opacity:1}];textAnimations=nodes.map(function(n){return n.animate(frames,{duration:timing.text,delay:delay||0,fill:'backwards'});});}
 function waitForText(){return Promise.all(textAnimations.map(function(a){return a.finished.catch(function(){});}));}
 async function go(target,mode,speed){
- cancel();if(!target||target.id==='main')size();var token=generation;running=true;
+ cancel();if(!target||target.id==='main')size(true);var token=generation;running=true;
  if(reduced()){jump(target);running=false;return;}
  if(mode==='fade'&&main.animate){
   try{animation=main.animate([{opacity:1},{opacity:0}],{duration:timing.fadeOut,fill:'forwards'});await animation.finished;if(menuClosing)await menuClosing.finished.catch(function(){});if(token!==generation)return;
@@ -39,9 +60,26 @@ var back=document.querySelector('.back-to-top');if(back)back.addEventListener('c
 ['wheel','touchstart'].forEach(function(n){window.addEventListener(n,function(){if(running)cancel();},{passive:true});});
 window.addEventListener('lena-cancel-navigation',cancel);
 window.addEventListener('lena-refresh-reveal',revealNow);
-var settleTimer=0,touching=false,lastWidth=window.innerWidth;function settle(){clearTimeout(settleTimer);settleTimer=setTimeout(function(){if(touching||running)return;var width=window.innerWidth;if(Math.abs(width-lastWidth)>2){lastWidth=width;size();}else if(sections[0]&&sections[0].getBoundingClientRect().bottom<=0){size();}},300);}window.addEventListener('touchstart',function(){touching=true;clearTimeout(settleTimer);},{passive:true});['touchend','touchcancel'].forEach(function(n){window.addEventListener(n,function(){touching=false;settle();},{passive:true});});window.addEventListener('scroll',function(){clearTimeout(settleTimer);if(!touching&&!running&&sections[0]&&sections[0].getBoundingClientRect().bottom<=0)settle();},{passive:true});window.addEventListener('resize',settle);if(window.visualViewport)window.visualViewport.addEventListener('resize',settle);
+// Mobile browser chrome changes visual viewport height while scrolling.
+ // Ignore those height-only events: they are not document resize requests.
+ var resizeTimer=0,lastWidth=window.innerWidth,lastHeight=window.innerHeight;
+ var touchLayout=matchMedia('(pointer: coarse)');
+ function realResize(){
+  var width=window.innerWidth,height=window.innerHeight;
+  var widthChanged=Math.abs(width-lastWidth)>2;
+  var desktopHeightChanged=!touchLayout.matches&&Math.abs(height-lastHeight)>2;
+  if(!widthChanged&&!desktopHeightChanged)return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){
+   if(running){realResize();return;}
+   lastWidth=window.innerWidth;lastHeight=window.innerHeight;
+   size(false);
+  },300);
+ }
+ window.addEventListener('resize',realResize);
+ // No scroll, touchend or visualViewport resize handler may resize sections.
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&!nav.hidden){open(false);var hb=document.querySelector('.hero-menu-toggle');if(hb&&root.classList.contains('intro-at-top'))hb.focus({preventScroll:true});else button.focus({preventScroll:true});}else if(running&&['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(e.key))cancel();});
-size();
+size(false);
 })();
 (function(){var b=document.querySelector('.back-to-top');if(!b)return;function update(){b.hidden=window.scrollY<window.innerHeight*.65;}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();})();
 
