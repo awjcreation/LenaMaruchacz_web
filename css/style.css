@@ -881,3 +881,13 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
 /* Lowercase submenu and fine attribution alignment */
 .site-header #navigation .subnav a { text-transform:lowercase; }
 .hero .motto-author { margin-left:calc(.45em + 1pt); margin-top:calc(5px - 1pt); }
+
+/* Compact mobile hero composition */
+@media(max-width:649px){
+ .hero .motto { font-size:clamp(16.46px,4.356vw,20.33px); margin-bottom:14px; }
+ .hero .motto-author { margin-top:1px; }
+ .hero .hero-actions { gap:18px; }
+ .hero .hero-actions .cta { min-width:185px; }
+ .hero .hero-actions .hero-secondary { font-size:14.175px; }
+ .hero-photo:after { background:linear-gradient(0deg,#080808 0%,rgba(8,8,8,.78) 12%,rgba(8,8,8,.32) 30%,transparent 55%); }
+}
