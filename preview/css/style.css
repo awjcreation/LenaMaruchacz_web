@@ -1367,3 +1367,6 @@ html .hero-language .hero-menu-toggle { width:37.2px; }
 html.intro-enabled .site-header { grid-template-columns:minmax(0,1fr) auto 37.2px; }
 html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { transform:scale(1.2); transform-origin:right center; }
 @media(max-width:649px){html .hero-language,html.intro-enabled .site-header .language { font-size:clamp(13.2px,3.84vw,18px); }}
+
+/* Lift the entire quote block by 75% of its own height without affecting the CTA layout. */
+html .hero .hero-copy .motto { translate:0 -75%; }
