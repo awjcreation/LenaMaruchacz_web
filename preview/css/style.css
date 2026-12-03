@@ -1326,3 +1326,11 @@ main > section.section.contact .rule { margin-block:19.55px; }
 main > section.section .rule + p, main > section.section .rule + ul, main > section.section .rule + h3 { margin-top:0; }
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:calc(-1vw - 5px); }
+
+/* Unified header reveal on scroll, independent of the expanded menu. */
+html.intro-enabled .site-header { opacity:1; transform:translateY(0); transition:opacity .4s ease-out,transform .4s ease-out; }
+html.intro-enabled.intro-at-top .site-header { opacity:0; transform:translateY(-12px); pointer-events:none; transition-timing-function:ease-in; }
+html.intro-enabled.intro-at-top .site-header .brand,html.intro-enabled.intro-at-top .site-header .language,html.intro-enabled.intro-at-top .site-header .menu-toggle { opacity:1; transform:none; pointer-events:none; }
+html.intro-enabled.intro-at-top .site-header::before { opacity:1; transform:none; }
+html.intro-enabled .site-header:has(#navigation:not([hidden])) { transition:none; }
+@media(prefers-reduced-motion:reduce){html.intro-enabled .site-header,html.intro-enabled.intro-at-top .site-header{transition:none;}}
