@@ -6,8 +6,9 @@ var reduced=function(){return matchMedia('(prefers-reduced-motion: reduce)').mat
 function inset(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||74;}
 function viewport(){return window.innerHeight;}
 function size(){var h=viewport()-inset();sections.forEach(function(s){s.style.setProperty('--section-height',Math.max(0,h-(s.classList.contains('contact')&&footer?footer.offsetHeight:0))+'px');});}
-function open(value){if(!nav||!button)return;if(value)nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=!value;button.setAttribute('aria-expanded',String(value));}
-if(button&&nav){button.hidden=false;open(false);button.addEventListener('click',function(){open(nav.hidden);});}
+let menuClosing=null;
+function open(value){if(!nav||!button)return;if(menuClosing){menuClosing.cancel();menuClosing=null;if(!value){nav.hidden=true;button.setAttribute('aria-expanded','false');return;}}if(value){nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=false;button.setAttribute('aria-expanded','true');return;}button.setAttribute('aria-expanded','false');if(nav.hidden||reduced()||!header.animate){nav.hidden=true;return;}var a=header.animate([{transform:getComputedStyle(header).transform},{transform:'translateY(-100%)'}],{duration:400,easing:'ease-in',fill:'forwards'});menuClosing=a;a.finished.then(function(){if(menuClosing!==a)return;nav.hidden=true;menuClosing=null;a.cancel();},function(){});}
+if(button&&nav){button.hidden=false;open(false);button.addEventListener('click',function(){open(nav.hidden||!!menuClosing);});}
 function cancel(){generation++;cancelAnimationFrame(frame);if(animation){animation.cancel();animation=null;}running=false;root.classList.remove('menu-transition');}
 function destination(target){if(!target||target.id==='main')return 0;return Math.max(0,Math.min(root.scrollHeight-viewport(),window.scrollY+target.getBoundingClientRect().top-inset()-(parseFloat(getComputedStyle(target).scrollMarginTop)||0)));}
 function jump(target){window.scrollTo({top:destination(target),behavior:'instant'});}
