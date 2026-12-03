@@ -1242,3 +1242,8 @@ html .hero .hero-actions .cta .audio-bars { width:clamp(21.97664375px,6.46371875
 html .hero .hero-copy .motto { margin-left:clamp(20px,4vw,44px); }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(20px,4vw,44px); }
 @media(max-width:649px){html .hero .hero-copy .motto { margin-left:4.8vw; } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:4.8vw; }}
+
+/* Match visible outer edges of quotation mark and play disc. */
+html .hero .hero-copy .motto { --quote-size:clamp(19.55px,4.37vw,34.5px); --quote-offset:calc(var(--quote-size) * .9324 + 9px); margin-left:calc(clamp(20px,4vw,44px) + var(--quote-offset)); translate:0 -30px; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(20px,4vw,44px); padding-right:0; border-right-width:0; translate:0 -30px; }
+@media(max-width:649px){html .hero .hero-copy .motto { --quote-size:clamp(16.1px,4.83vw,26.45px); --quote-offset:calc(var(--quote-size) * .7992 + 5px); margin-left:calc(4.8vw + var(--quote-offset)); } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:4.8vw; }}
