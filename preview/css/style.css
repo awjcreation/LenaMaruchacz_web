@@ -983,13 +983,13 @@ main > section.section:has(> .section-next) { display:flex; flex-direction:colum
 .site-header .language > span { display:block; width:.75px; height:1.15em; background:currentColor; font-size:inherit; color:#f5f2ed; overflow:hidden; text-indent:10px; flex:none; }
 
 /* Navigation: consolidated spacing and typography */
-.site-header #navigation { grid-column:1/-1; grid-row:2; display:flex; flex-direction:column; align-items:stretch; width:100%; border-top:.5px solid #62543a; font:400 17px/1.25 var(--ui); padding:6px 0 6px; gap:0; }
+.site-header #navigation { grid-column:1/-1; grid-row:2; display:flex; flex-direction:column; align-items:stretch; width:100%; border-top:.5px solid #62543a; font:500 17px/1.25 var(--ui); padding:6px 0 6px; gap:0; }
 .site-header #navigation[hidden] { display:none; }
 #navigation a,#navigation summary { position:relative; display:flex; align-items:center; min-height:34px; padding:0; font:inherit; text-decoration:none; }
 #navigation details { padding:0; margin:0; }
 #navigation summary { cursor:pointer; list-style:none; padding-right:36px; }
-#navigation .subnav { padding-left:18px; }
-#navigation .subnav a { min-height:34px; font-size:15px; text-transform:lowercase; color:#c8bfb4; }
+#navigation .subnav { margin:2px 0 6px; padding-left:10px; margin-left:3px; border-left:1px solid #62543a; }
+#navigation .subnav a { min-height:27.2px; font-size:15px; font-weight:400; text-transform:lowercase; color:#c8bfb4; }
 #navigation .social-links { display:flex; align-items:center; justify-content:center; gap:3.4px; position:relative; padding:3px 0 0; margin-top:3px; color:var(--gold); }
 #navigation .social-links::before { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:52px; height:.5px; background:#62543a; }
 #navigation .social-links a,#navigation .social-links span { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; color:inherit; }
@@ -1453,4 +1453,5 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 }
 
 /* Preserve proper names and work titles in the Portfolio submenu. */
-#navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:4px; }
+#navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:2px; }
+#navigation .portfolio-subnav em { font-style:italic; }
