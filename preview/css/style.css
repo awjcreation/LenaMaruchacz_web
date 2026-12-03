@@ -1191,3 +1191,13 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding-bloc
 html .hero .hero-copy .motto { font-size:clamp(19.55px,4.37vw,34.5px); translate:0 -40px; }
 @media(max-width:649px){ html .hero .hero-copy .motto { font-size:clamp(16.1px,4.83vw,26.45px); } }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:end; translate:0 -40px; }
+
+/* Approved illuminated audio capsule — preview only. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { box-sizing:border-box; border:1px solid #c4a47c; border-radius:999px; min-height:38px; padding:4px 5px 4px 10px; color:#d9bd94; background:radial-gradient(ellipse at 91% 50%,rgba(196,164,124,.20),transparent 48%),linear-gradient(145deg,#17130f,#080808 58%); box-shadow:inset 0 1px 3px rgba(245,222,182,.24),0 0 10px rgba(196,164,124,.13); }
+html .hero .hero-actions .cta .cta-content { display:flex; gap:clamp(5px,1.3vw,12px); align-items:center; border:0; padding:0; }
+html .hero .hero-actions .cta .audio-bars { display:block; width:clamp(17px,5vw,32px); height:auto; flex:none; color:#c4a47c; filter:drop-shadow(0 0 3px rgba(196,164,124,.45)); }
+html .hero .hero-actions .cta .cta-label { font-size:inherit; letter-spacing:.075em; white-space:nowrap; }
+html .hero .hero-actions .cta .audio-play { display:grid; place-items:center; flex:none; width:clamp(26px,5vw,38px); aspect-ratio:1; border-radius:50%; color:#59401b; background:radial-gradient(circle at 38% 35%,#fff0c8,#e6c58a 65%,#c4a47c); box-shadow:0 0 7px #d9b677,0 0 18px rgba(218,172,90,.55); }
+html .hero .hero-actions .cta .audio-play svg { width:48%; height:48%; margin-left:2px; }
+html .hero .hero-actions .cta:hover .audio-play,html .hero .hero-actions .cta:focus-visible .audio-play { box-shadow:0 0 10px #f0d39d,0 0 22px rgba(218,172,90,.75); }
+@media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(9px,2.45vw,13px); padding-left:7px; padding-right:4px; } html .hero .hero-actions .cta .cta-content { gap:5px; } }
