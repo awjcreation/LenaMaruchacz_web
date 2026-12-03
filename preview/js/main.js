@@ -17,9 +17,9 @@ async function go(target,mode,speed){
  cancel();if(!target||target.id==='main')size();var token=generation;running=true;
  if(reduced()){jump(target);running=false;return;}
  if(mode==='fade'&&main.animate){
-  try{animation=main.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});await animation.finished;if(token!==generation)return;
+  try{animation=main.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});await animation.finished;if(menuClosing)await menuClosing.finished.catch(function(){});if(token!==generation)return;
    root.classList.add('menu-transition');jump(target);revealNow();animation.cancel();
-   animation=main.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});await animation.finished;if(token!==generation)return;jump(target);revealNow();cancel();
+   var texts=target?Array.from(target.querySelectorAll('.reveal-text')).filter(function(n){var r=n.getBoundingClientRect();return r.bottom>0&&r.top<viewport();}):[];var reveals=texts.map(function(n){return n.animate([{opacity:0,offset:0},{opacity:0,offset:1/3},{opacity:1,offset:1}],{duration:900,fill:'none'});});animation=main.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'});await animation.finished;if(token!==generation)return;jump(target);revealNow();await Promise.all(reveals.map(function(a){return a.finished.catch(function(){});}));if(token===generation)cancel();
   }catch(e){if(token===generation)cancel();}return;
  }
  var start=window.scrollY,end=destination(target),duration=speed===750?Math.max(500,Math.min(1550,Math.abs(end-start)/viewport()*speed)):Math.max(1,Math.abs(end-start)/viewport()*speed),t0=null;
