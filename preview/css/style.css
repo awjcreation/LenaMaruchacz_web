@@ -629,12 +629,8 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 .site-header .language,.site-header #navigation,.section p,.contact p,.cta,.contact-save,.hero-secondary,.recording-caption,footer,.download-links button { font-family:var(--ui); }
 .hero { background:linear-gradient(125deg,#141414,#242424); color:var(--concert-paper); }
 .hero-photo:after { background:linear-gradient(0deg,#242424 0%,rgba(36,36,36,.85) 12%,transparent 55%); }
-.hero .motto { color:#e6dfd2; }
 .hero .motto-author { font-family:var(--ui); }
-.hero .hero-actions .cta { background:var(--gold); color:#141414; border-color:var(--gold); }
-.hero .hero-actions .cta:hover { background:#e0c3a3; color:#141414; }
 .hero .hero-actions .hero-secondary { color:var(--concert-paper); }
-.section { border-bottom-color:#d8d4cd; }
 .biography,.downloads { background:#f5f2ed; }
 .about,.masterclasses { background:#eeebe5; }
 .competitions,.portfolio { background:var(--concert-wine); color:var(--concert-paper); }
@@ -644,7 +640,6 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 .portfolio-item .performance { font-family:var(--ui); }
 .portfolio-item { border-bottom-color:#55514b; }
 .contact .contact-save:hover,.cta:hover { background:#35322c; }
-.download-links button { border-color:#807057; }
 @media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
 
 /* Contemporary Concert — experimental branch */
@@ -694,10 +689,7 @@ body { background:var(--paper); color:var(--ink); }
 
 /* Refined typography and light-surface contrast */
 :root { --display:Lora,Georgia,serif; --ui:"Source Sans 3",Arial,sans-serif; --gold-on-light:#927653; }
-body,.section p,.download-links button,.hero .motto-author { font-family:var(--ui); }
-h1,h2,h3,.site-header .brand,.site-header .brand-role,.hero .motto,.portfolio-item .recording-caption { font-family:var(--display); }
 .hero h1 { letter-spacing:-.025em; }
-.about .rule,.biography .rule,.masterclasses .rule,.downloads .rule { background:var(--gold-on-light); }
 .download-links button { border-color:var(--gold-on-light); border-radius:0; box-shadow:none; background:transparent; color:#141414; }
 .back-to-top { border-image:none; border-color:#927653; color:#927653; }
 
@@ -1089,7 +1081,6 @@ html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow-y:auto
 /* One top-down animation for the complete navigation panel; keep header footprint constant. */
 html.intro-enabled .site-header { overflow:visible; transition:none; }
 html.intro-enabled .site-header::before { transition:none; }
-html.intro-enabled .site-header .brand,html.intro-enabled .site-header .language,html.intro-enabled .site-header .menu-toggle { transition:none; }
 html.intro-enabled .site-header #navigation:not([hidden]) { position:absolute; top:73px; left:0; right:0; width:100%; padding-inline:6.5%; background:#111; max-height:calc(100dvh - 74px); overflow-y:auto; }
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { overflow:visible; animation:menu-slide-down .4s ease-out both; }
 @keyframes menu-slide-down { from { transform:translateY(calc(-100% - var(--nav-panel-height,100dvh))); } to { transform:translateY(0); } }
@@ -1133,10 +1124,7 @@ html .hero .hero-actions .hero-secondary { grid-column:1/-1; grid-row:2; justify
 @media(max-width:649px){ html.intro-enabled .hero .hero-copy { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:2.5vw; } html .hero .hero-copy .motto { font-size:clamp(14px,4.2vw,23px); margin-left:6vw; padding-left:2.5vw; } html .hero .hero-copy .motto::before { right:calc(100% + 5px); font-size:1.8em; } }
 
 /* Raise the complete hero footer without changing its internal alignment. */
-html .hero .hero-copy { translate:0 -15px; }
-
-/* Vertically center listening CTA against the complete quote block. */
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:center; }
+html .hero .hero-copy { translate:0 -15px; }/* Vertically center listening CTA against the complete quote block. */
 
 /* Match the right CTA inset to the left quote-rule inset. */
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(25px,5vw,55px); }
@@ -1239,8 +1227,6 @@ html .hero .hero-actions .cta .cta-content { gap:calc(clamp(4.8875px,1.27075vw,1
 html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:last baseline; }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { min-height:0; align-items:last baseline; }
 html .hero .hero-actions .cta .cta-content { align-items:last baseline; }
-html .hero .hero-actions .cta .cta-label { align-self:last baseline; }
-html .hero .hero-actions .cta .audio-bars { align-self:last baseline; }
 html .hero .hero-actions .cta .audio-play { align-self:last baseline; transform:translateY(calc((100% - 1em) / 2)); }
 
 /* Shift the shared quote and CTA container left by 5% of viewport width. */
@@ -1339,7 +1325,6 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; righ
 
 /* Artist role: crisp champagne gold. */
 html .hero .hero-role,html.intro-enabled .site-header .brand-role { color:#d8b98e; background-image:none; background-clip:border-box; -webkit-background-clip:border-box; -webkit-text-fill-color:currentColor; text-shadow:none; }
-
 
 /* Final editorial refinements — shared by PL and EN. */
 html .hero { --gold:#d8b98e; }
