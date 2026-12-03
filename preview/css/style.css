@@ -1369,13 +1369,10 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 @media(max-width:649px){html .hero-language,html.intro-enabled .site-header .language { font-size:clamp(13.2px,3.84vw,18px); }}
 
 /* Lift the entire quote block by 75% of its own height without affecting the CTA layout. */
-html .hero .hero-copy .motto { translate:0 -65%; scale:1.1; transform-origin:left bottom; }
+html .hero .hero-copy .motto { translate:0 -60%; scale:1.1; transform-origin:left bottom; }
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:var(--cta-x-offset,0px) var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
 
 /* Subtle champagne-gold glow on the artist role. */
 html .hero .hero-role,html.intro-enabled .site-header .brand-role { color:#d8b98e; background-image:none; background-clip:border-box; -webkit-background-clip:border-box; -webkit-text-fill-color:currentColor; text-shadow:none; }
 
-/* Static optical flare at the end of the gold rule, not on the lettering. */
-html .hero .hero-role::after,html.intro-enabled .site-header .brand-role::after { height:16px; background:radial-gradient(ellipse 4px 7px at calc(100% - 7px) 50%,#fff8df 0%,#ffdfa1 20%,rgba(255,190,85,.5) 45%,transparent 100%),radial-gradient(ellipse 24px 2px at calc(100% - 7px) 50%,#fff5d5 0%,#efbd76 25%,transparent 100%),linear-gradient(90deg,transparent,#c4a47c) center/100% 1px no-repeat; }
-@media(min-width:650px){html .hero .hero-role::after,html.intro-enabled .site-header .brand-role::after { transform:scaleX(-1); }}
