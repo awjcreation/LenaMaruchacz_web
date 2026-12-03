@@ -1346,3 +1346,11 @@ html .hero .hero-actions .hero-secondary { position:absolute; bottom:12px; left:
 /* Keep header controls in fixed grid positions throughout the reveal. */
 html.intro-enabled .site-header .language,html.intro-enabled.intro-at-top .site-header .language { grid-column:2; justify-self:end; margin-right:0; }
 html.intro-enabled .site-header .brand,html.intro-enabled .site-header .language,html.intro-enabled .site-header .menu-toggle { transition:none; }
+
+/* Match hero controls to the fixed header geometry and typography. */
+html .hero-language { top:0; right:6.5%; height:73px; gap:4px; font:400 17px/1.2 var(--ui); color:#fff; }
+html .hero-language .hero-menu-toggle { margin-left:6px; width:31px; min-height:44px; padding:0; justify-content:flex-end; }
+html.intro-enabled .site-header { padding-inline:6.5%; column-gap:10px; }
+html.intro-enabled .site-header .menu-toggle { padding:0; justify-content:flex-end; }
+html.intro-enabled .site-header .language { font-size:17px; }
+@media(max-width:649px){html .hero-language,html.intro-enabled .site-header .language { font-size:clamp(11px,3.2vw,15px); }}
