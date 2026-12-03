@@ -1285,3 +1285,12 @@ html .hero .hero-copy,html.intro-enabled .hero .hero-copy { translate:none; }
 html .hero .hero-copy .motto { translate:-5vw -30px; }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-5vw -26px; }
 html .hero .hero-actions .hero-secondary { translate:none; }
+
+/* Frameless luminous play triangle; shared text baseline and symmetric insets. */
+html .hero .hero-copy .motto { translate:0 -30px; align-self:last baseline; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:0 -30px; align-self:last baseline; align-items:last baseline; min-height:0; }
+html .hero .hero-actions .cta .cta-content { display:inline-flex; align-items:last baseline; }
+html .hero .hero-actions .cta .cta-label { align-self:last baseline; }
+html .hero .hero-actions .cta .audio-bars { align-self:last baseline; }
+html .hero .hero-actions .cta .audio-play,html .hero .hero-actions .cta:hover .audio-play,html .hero .hero-actions .cta:focus-visible .audio-play { display:inline-block; align-self:last baseline; width:1em; height:1em; aspect-ratio:auto; border-radius:0; background:none; box-shadow:none; color:#f0d39d; transform:none; filter:drop-shadow(0 0 4px #d9b677) drop-shadow(0 0 8px rgba(218,172,90,.55)); }
+html .hero .hero-actions .cta .audio-play svg { display:block; width:100%; height:100%; margin:0; }
