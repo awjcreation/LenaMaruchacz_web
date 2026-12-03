@@ -1122,8 +1122,7 @@ html .hero .hero-actions .hero-secondary { grid-column:1/-1; grid-row:2; justify
 @media(max-width:649px){ html.intro-enabled .hero .hero-copy { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:2.5vw; } html .hero .hero-copy .motto { font-size:clamp(14px,4.2vw,23px); margin-left:6vw; padding-left:2.5vw; } html .hero .hero-copy .motto::before { right:calc(100% + 5px); font-size:1.8em; } }
 
 /* Raise the complete hero footer without changing its internal alignment. */
-html .hero .hero-copy { translate:0 -15px; }
-/* Vertically center listening CTA against the complete quote block. */
+html .hero .hero-copy { translate:0 -15px; }/* Vertically center listening CTA against the complete quote block. */
 
 /* Match the right CTA inset to the left quote-rule inset. */
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(25px,5vw,55px); }
@@ -1339,6 +1338,10 @@ html .hero .hero-actions .cta { color:var(--gold); }
   html .hero .hero-copy .motto::before { font-size:1.53em; }
   html .hero .hero-photo::before { background:linear-gradient(to bottom,#080808 0%,rgba(8,8,8,.88) 9%,rgba(22,16,12,.54) 23%,transparent 48%),linear-gradient(to right,rgba(8,8,8,.48),transparent 43%,transparent 86%,rgba(8,8,8,.15)),radial-gradient(ellipse at 60% 48%,transparent 28%,rgba(8,8,8,.12) 48%,rgba(8,8,8,.65) 85%,#080808 100%); }
 }
+
+/* Footer typography — match the quote attribution. */
+footer { font-size:11.2px; color:#a99c8a; }
+footer .rights { font-size:10.08px; color:inherit; }
 
 /* Artist portraits — static images, responsive editorial layout. */
 .about .about-portrait,.biography .biography-portrait { display:block; width:100%; height:auto; margin:0 0 26px; border:0; border-radius:0; box-shadow:none; }
