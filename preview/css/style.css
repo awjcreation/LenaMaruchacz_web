@@ -1279,3 +1279,9 @@ html .hero .hero-actions .cta .audio-play { align-self:last baseline; transform:
 /* Shift the shared quote and CTA container left by 5% of viewport width. */
 html .hero .hero-copy,html.intro-enabled .hero .hero-copy { translate:-5vw 0; }
 html .hero .hero-actions .hero-secondary { translate:5vw 0; }
+
+/* Explicit optical alignment and horizontal offset, without moving the arrow. */
+html .hero .hero-copy,html.intro-enabled .hero .hero-copy { translate:none; }
+html .hero .hero-copy .motto { translate:-5vw -30px; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-5vw -26px; }
+html .hero .hero-actions .hero-secondary { translate:none; }
