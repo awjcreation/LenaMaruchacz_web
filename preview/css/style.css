@@ -1177,7 +1177,7 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right
 
 /* Lift quote and CTA independently; match section navigation bottom inset. */
 html .hero .hero-copy { translate:none; }
-html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:0 -30px; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover {  }
 html .hero { position:relative; }
 html .hero .hero-actions .hero-secondary { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:44px; height:44px; min-height:44px; padding:0; margin:0; }
 html .hero .hero-actions .hero-secondary .hero-arrow { width:18px; height:12px; }
@@ -1188,9 +1188,9 @@ html.intro-enabled .hero .hero-copy { position:static; grid-template-rows:auto 4
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding-block:0; padding-inline:calc(clamp(7px,2vw,18px) + 4px); min-height:38px; }
 
 /* Enlarge quote typography by 15%, lift it 10px and align CTA bottoms. */
-html .hero .hero-copy .motto { font-size:clamp(19.55px,4.37vw,34.5px); translate:0 -40px; }
+html .hero .hero-copy .motto { font-size:clamp(19.55px,4.37vw,34.5px);  }
 @media(max-width:649px){ html .hero .hero-copy .motto { font-size:clamp(16.1px,4.83vw,26.45px); } }
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:end; translate:0 -40px; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:end;  }
 
 /* Approved illuminated audio capsule — preview only. */
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { box-sizing:border-box; border:1px solid #c4a47c; border-radius:999px; min-height:38px; padding:4px 5px 4px 10px; color:#d9bd94; background:radial-gradient(ellipse at 91% 50%,rgba(196,164,124,.20),transparent 48%),linear-gradient(145deg,#17130f,#080808 58%); box-shadow:inset 0 1px 3px rgba(245,222,182,.24),0 0 10px rgba(196,164,124,.13); }
@@ -1225,7 +1225,7 @@ html .hero .hero-actions .cta .audio-play { width:clamp(25.415px,4.8875vw,37.145
 @media(max-width:649px){html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(8.7975px,2.394875vw,12.7075px); padding-left:7.9925px; padding-right:5.06px; } html .hero .hero-actions .cta .cta-content { gap:4.8875px; } }
 
 /* Increase label and equalizer only; align their lower edges with author. */
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(11.24125px,3.0351375vw,16.861875px); padding-bottom:0; translate:0 -40px; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { font-size:clamp(11.24125px,3.0351375vw,16.861875px); padding-bottom:0;  }
 html .hero .hero-actions .cta .cta-content { align-items:end; }
 html .hero .hero-actions .cta .cta-label { line-height:1; align-self:end; }
 html .hero .hero-actions .cta .audio-bars { width:clamp(19.110125px,5.620625vw,35.972px); align-self:end; }
@@ -1244,8 +1244,8 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right
 @media(max-width:649px){html .hero .hero-copy .motto { margin-left:4.8vw; } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:4.8vw; }}
 
 /* Match visible outer edges of quotation mark and play disc. */
-html .hero .hero-copy .motto { --quote-size:clamp(19.55px,4.37vw,34.5px); --quote-offset:calc(var(--quote-size) * .9324 + 9px); margin-left:calc(clamp(20px,4vw,44px) + var(--quote-offset)); translate:0 -30px; }
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(20px,4vw,44px); padding-right:0; border-right-width:0; translate:0 -30px; }
+html .hero .hero-copy .motto { --quote-size:clamp(19.55px,4.37vw,34.5px); --quote-offset:calc(var(--quote-size) * .9324 + 9px); margin-left:calc(clamp(20px,4vw,44px) + var(--quote-offset));  }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:clamp(20px,4vw,44px); padding-right:0; border-right-width:0;  }
 @media(max-width:649px){html .hero .hero-copy .motto { --quote-size:clamp(16.1px,4.83vw,26.45px); --quote-offset:calc(var(--quote-size) * .7992 + 5px); margin-left:calc(4.8vw + var(--quote-offset)); } html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right:4.8vw; }}
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding:0; }
@@ -1282,13 +1282,13 @@ html .hero .hero-actions .hero-secondary { translate:5vw 0; }
 
 /* Explicit optical alignment and horizontal offset, without moving the arrow. */
 html .hero .hero-copy,html.intro-enabled .hero .hero-copy { translate:none; }
-html .hero .hero-copy .motto { translate:-5vw -30px; }
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-5vw -26px; }
+html .hero .hero-copy .motto {  }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover {  }
 html .hero .hero-actions .hero-secondary { translate:none; }
 
 /* Frameless luminous play triangle; shared text baseline and symmetric insets. */
-html .hero .hero-copy .motto { translate:0 -30px; align-self:last baseline; }
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:0 -30px; align-self:last baseline; align-items:last baseline; min-height:0; }
+html .hero .hero-copy .motto {  align-self:last baseline; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover {  align-self:last baseline; align-items:last baseline; min-height:0; }
 html .hero .hero-actions .cta .cta-content { display:inline-flex; align-items:last baseline; }
 html .hero .hero-actions .cta .cta-label { align-self:last baseline; }
 html .hero .hero-actions .cta .audio-bars { align-self:last baseline; }
@@ -1299,11 +1299,11 @@ html .hero .hero-actions .cta .audio-play svg { display:block; width:100%; heigh
 html .hero .hero-actions .cta .audio-play,html .hero .hero-actions .cta:hover .audio-play,html .hero .hero-actions .cta:focus-visible .audio-play { transform:translateY(.14em); }
 
 /* Shift quote and CTA together by 2% of viewport width; keep arrow centered. */
-html .hero .hero-copy .motto { translate:-2vw -30px; }
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-2vw -30px; }
+html .hero .hero-copy .motto {  }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover {  }
 
 /* Explicit relative positioning for the horizontal offset. */
-html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-1vw; right:auto; translate:0 5px; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-1vw; right:auto; translate:none; }
 
 /* Increase bottom spacing below menu social icons only. */
 html.intro-enabled .site-header #navigation:not([hidden]), .site-header #navigation { padding-bottom:8px; }
@@ -1334,3 +1334,11 @@ html.intro-enabled.intro-at-top .site-header .brand,html.intro-enabled.intro-at-
 html.intro-enabled.intro-at-top .site-header::before { opacity:1; transform:none; }
 html.intro-enabled .site-header:has(#navigation:not([hidden])) { transition:none; }
 @media(prefers-reduced-motion:reduce){html.intro-enabled .site-header,html.intro-enabled.intro-at-top .site-header{transition:none;}}
+
+/* Responsive hero footer: center the shared row in the upper 85% of the space below the photo. */
+html .hero .hero-copy,html.intro-enabled .hero .hero-copy { position:absolute; inset:auto 0 0; height:var(--hero-footer-height, 160px); margin:0 auto; padding:0; grid-template-rows:minmax(0,85%) 15%; row-gap:0; align-content:stretch; transform:none; translate:none; animation:none; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { top:0; translate:none; }
+html .hero .hero-copy .motto { align-self:center; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:center; }
+html .hero .hero-copy { align-items:center; }
+html .hero .hero-actions .hero-secondary { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); }
