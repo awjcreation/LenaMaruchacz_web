@@ -1369,7 +1369,7 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 @media(max-width:649px){html .hero-language,html.intro-enabled .site-header .language { font-size:clamp(13.2px,3.84vw,18px); }}
 
 /* Lift the entire quote block by 75% of its own height without affecting the CTA layout. */
-html .hero .hero-copy .motto { translate:0 -70%; scale:1.1; transform-origin:left bottom; }
+html .hero .hero-copy .motto { translate:0 -65%; scale:1.1; transform-origin:left bottom; }
 
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:var(--cta-x-offset,0px) var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
 
