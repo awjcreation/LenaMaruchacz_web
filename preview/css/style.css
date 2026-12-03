@@ -1267,3 +1267,11 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-inlin
 
 html .hero .hero-actions .cta .cta-content { gap:calc(clamp(4.8875px,1.27075vw,11.73px) + 1px); }
 @media(max-width:649px){html .hero .hero-actions .cta .cta-content { gap:5.8875px; }}
+
+/* Align last text baselines rather than the outer button boxes. */
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { align-self:last baseline; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { min-height:0; align-items:last baseline; }
+html .hero .hero-actions .cta .cta-content { align-items:last baseline; }
+html .hero .hero-actions .cta .cta-label { align-self:last baseline; }
+html .hero .hero-actions .cta .audio-bars { align-self:last baseline; }
+html .hero .hero-actions .cta .audio-play { align-self:last baseline; transform:translateY(calc((100% - 1em) / 2)); }
