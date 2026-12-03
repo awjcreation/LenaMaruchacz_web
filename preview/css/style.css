@@ -1297,7 +1297,7 @@ footer .rights { font-size:10.08px; color:inherit; }
 }
 
 /* About label navigates; right-hand summary arrow toggles submenu. */
-#navigation summary > .about-menu-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
+#navigation summary > .menu-section-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
 
 /* Editorial section titles — portrait and heading above full-width text. */
 main > section.section .section-title {
@@ -1451,3 +1451,6 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
   line-height:1.55;
   color:inherit;
 }
+
+/* Preserve proper names and work titles in the Portfolio submenu. */
+#navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:4px; }
