@@ -1303,7 +1303,7 @@ html .hero .hero-copy .motto { translate:-2vw -30px; }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { translate:-2vw -30px; }
 
 /* Explicit relative positioning for the horizontal offset. */
-html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-1vw; right:auto; translate:0 -5px; }
+html .hero .hero-copy .motto,html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { position:relative; left:-1vw; right:auto; translate:0 5px; }
 
 /* Increase bottom spacing below menu social icons only. */
 html.intro-enabled .site-header #navigation:not([hidden]), .site-header #navigation { padding-bottom:8px; }
