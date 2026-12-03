@@ -1133,7 +1133,7 @@ html.intro-enabled .site-header { position:fixed; top:0; left:0; right:0; width:
 
 
 
-main > section.section.fade-visible > .inner { animation:section-reveal 1.5s ease-out both; } @keyframes section-reveal { from { opacity:0; } to { opacity:1; } }
+
 
 /* Preview — minimalist concert composition D */
 .hero .hero-copy .motto { transform:none; top:0; text-align:left; white-space:normal; }
@@ -1143,3 +1143,9 @@ main > section.section.fade-visible > .inner { animation:section-reveal 1.5s eas
 .hero .hero-actions .hero-secondary .hero-arrow { width:20px; height:12px; }
 .hero .hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
 @media(max-width:649px){ html.intro-enabled .hero .hero-copy,.hero .hero-copy { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto; row-gap:12px; } .hero .hero-copy .motto { font-size:4.75vw; } .hero .hero-copy .motto-author { font-size:3.08vw; } .hero .hero-actions { display:contents; } .hero .hero-actions .cta { grid-row:2; grid-column:1; justify-self:start; margin-left:2.1vw; } .hero .hero-actions .hero-secondary { grid-row:3; grid-column:1; justify-self:center; } }
+
+/* Text-only reveal; never animate image containers. */
+@media(prefers-reduced-motion:no-preference){
+ html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity 1.2s ease-out; }
+ html.text-reveal-ready main > section.section.fade-visible .reveal-text,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
+}
