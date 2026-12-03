@@ -1367,7 +1367,7 @@ main > section.section .section-title {
 }
 .about .about-portrait {
  width:100%; height:auto; aspect-ratio:1157/1446; object-fit:cover;
- object-position:50% center; margin:0; grid-column:1; grid-row:1;
+ object-position:43% center; margin:0; grid-column:1; grid-row:1;
 }
 .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,54%); }
 .biography .biography-portrait { grid-column:2; grid-row:1; margin:0; max-width:none; aspect-ratio:1157/1446; object-fit:cover; }
