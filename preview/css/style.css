@@ -1264,3 +1264,6 @@ html .hero .hero-copy .motto::before { right:auto; left:0; }
 html .hero .hero-copy .motto::after { content:""; position:absolute; left:var(--quote-offset); top:0; bottom:0; width:1px; background:var(--gold); }
 html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-inline:0; padding:0; border:0; width:max-content; max-width:none; justify-self:end; }
 @media(max-width:649px){html .hero .hero-copy .motto { padding-left:calc(var(--quote-offset) + 1px + 2.5vw); }}
+
+html .hero .hero-actions .cta .cta-content { gap:calc(clamp(4.8875px,1.27075vw,11.73px) + 1px); }
+@media(max-width:649px){html .hero .hero-actions .cta .cta-content { gap:5.8875px; }}
