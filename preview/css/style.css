@@ -1358,18 +1358,18 @@ footer .rights { font-size:10.08px; color:inherit; }
 
 /* Editorial section titles — portrait and heading above full-width text. */
 main > section.section .section-title {
- position:relative; padding-bottom:5px; margin:0 0 20.4px;
+ position:relative; padding-bottom:1px; margin:0 0 20.4px;
  border-bottom:1px solid #b29872;
 }
 .about .inner,.biography .inner {
- display:grid; grid-template-columns:minmax(0,50%) minmax(0,1fr);
+ display:grid; grid-template-columns:minmax(0,60%) minmax(0,1fr);
  column-gap:0; row-gap:24px; align-items:end;
 }
 .about .about-portrait {
  width:100%; height:auto; aspect-ratio:3/4; object-fit:cover;
  object-position:50% center; margin:0; grid-column:1; grid-row:1;
 }
-.biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,45%); }
+.biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,54%); }
 .biography .biography-portrait { grid-column:2; grid-row:1; margin:0; max-width:none; }
 .about .inner > div,.biography .inner > div { display:contents; }
 main > section.about .section-title,main > section.biography .section-title {
@@ -1381,7 +1381,7 @@ main > section.about .section-title,main > section.biography .section-title {
  grid-column:1/-1; grid-row:2; margin:0;
 }
 @media(max-width:649px){
- .about .inner { grid-template-columns:minmax(0,47.5%) minmax(0,1fr); }
- .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,40%); }
+ .about .inner { grid-template-columns:minmax(0,57%) minmax(0,1fr); }
+ .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,48%); }
  .about .section-title,.biography .section-title { overflow-wrap:anywhere; }
 }
