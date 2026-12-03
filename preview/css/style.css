@@ -1310,3 +1310,7 @@ html.intro-enabled .site-header #navigation:not([hidden]), .site-header #navigat
 
 /* Menu transition owns the fade; prevent a second text fade. */
 html.menu-transition.text-reveal-ready main > section.section .reveal-text { transition:none; }
+
+/* Trial: thin ring around play icon, without changing its layout or baseline. */
+html .hero .hero-actions .cta .audio-play { position:relative; }
+html .hero .hero-actions .cta .audio-play::after { content:""; position:absolute; inset:-.32em; border:.75px solid var(--gold); border-radius:50%; pointer-events:none; }
