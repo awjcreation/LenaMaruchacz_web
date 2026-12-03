@@ -891,3 +891,13 @@ h1,h2,h3,.hero .motto,.site-header .brand,.site-header .brand-role,.portfolio-it
  .hero .hero-actions .hero-secondary { font-size:14.175px; }
  .hero-photo:after { background:linear-gradient(0deg,#080808 0%,rgba(8,8,8,.78) 12%,rgba(8,8,8,.32) 30%,transparent 55%); }
 }
+
+/* Variant D — minimalist concert hero */
+.hero .hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:20px; width:100%; }
+.hero .hero-actions .cta,.hero .hero-actions .cta:hover { background:none; border:0; border-bottom:1px solid var(--gold); border-radius:0; box-shadow:none; color:var(--gold); min-width:0; width:auto; padding:8px 0; text-transform:uppercase; letter-spacing:.14em; font-size:14px; }
+.hero .hero-actions .hero-secondary { align-self:center; font-size:0; min-height:44px; padding:0 12px; color:var(--gold); }
+.hero .hero-actions .hero-secondary .hero-arrow { width:20px; height:12px; }
+.hero .hero-actions .hero-secondary .hero-arrow path { d:path("M2 3 L10 10 L18 3"); }
+.hero .hero-actions .cta .play-icon { display:none; }
+.hero .hero-actions .cta::before { content:"♪"; font-size:21px; line-height:1; }
+.hero .motto,.hero .motto-author { text-align:left; }
