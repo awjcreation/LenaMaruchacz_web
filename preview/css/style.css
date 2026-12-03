@@ -1371,4 +1371,4 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 /* Lift the entire quote block by 75% of its own height without affecting the CTA layout. */
 html .hero .hero-copy .motto { translate:0 -75%; scale:1.1; transform-origin:left bottom; }
 
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:calc(-1vw - 10px); translate:0 var(--cta-mid-offset,0px); }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:calc(-1vw - 12px); translate:0 var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
