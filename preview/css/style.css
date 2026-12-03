@@ -1183,3 +1183,6 @@ html .hero .hero-actions .hero-secondary { position:absolute; bottom:12px; left:
 html .hero .hero-actions .hero-secondary .hero-arrow { width:18px; height:12px; }
 html .hero .hero-copy { position:static; grid-template-rows:auto 44px; }
 html.intro-enabled .hero .hero-copy { position:static; grid-template-rows:auto 44px; }
+
+/* Refine listening button padding; retain center alignment. */
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { padding-block:0; padding-inline:calc(clamp(7px,2vw,18px) + 4px); min-height:40px; }
