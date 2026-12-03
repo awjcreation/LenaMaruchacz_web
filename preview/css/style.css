@@ -1338,3 +1338,7 @@ html .hero .hero-actions .cta { color:var(--gold); }
   html .hero .hero-copy .motto::before { font-size:1.53em; }
   html .hero .hero-photo::before { background:linear-gradient(to bottom,#080808 0%,rgba(8,8,8,.88) 9%,rgba(22,16,12,.54) 23%,transparent 48%),linear-gradient(to right,rgba(8,8,8,.48),transparent 43%,transparent 86%,rgba(8,8,8,.15)),radial-gradient(ellipse at 60% 48%,transparent 28%,rgba(8,8,8,.12) 48%,rgba(8,8,8,.65) 85%,#080808 100%); }
 }
+
+/* Footer typography — match the quote attribution. */
+footer { font-size:11.2px; color:#a99c8a; }
+footer .rights { font-size:10.08px; color:inherit; }
