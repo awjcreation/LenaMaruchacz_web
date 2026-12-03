@@ -1275,3 +1275,7 @@ html .hero .hero-actions .cta .cta-content { align-items:last baseline; }
 html .hero .hero-actions .cta .cta-label { align-self:last baseline; }
 html .hero .hero-actions .cta .audio-bars { align-self:last baseline; }
 html .hero .hero-actions .cta .audio-play { align-self:last baseline; transform:translateY(calc((100% - 1em) / 2)); }
+
+/* Shift the shared quote and CTA container left by 5% of viewport width. */
+html .hero .hero-copy,html.intro-enabled .hero .hero-copy { translate:-5vw 0; }
+html .hero .hero-actions .hero-secondary { translate:5vw 0; }
