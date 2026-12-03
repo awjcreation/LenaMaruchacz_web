@@ -48,7 +48,7 @@ schedule();
  if(!blocks.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  blocks.forEach(function(el){el.classList.add('reveal-text');});
  document.documentElement.classList.add('text-reveal-ready');
- var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('text-visible');observer.unobserve(entry.target);}});},{rootMargin:'-74px 0px -8% 0px',threshold:0});
+ var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.target.classList.toggle('text-visible',entry.isIntersecting);});},{rootMargin:'-74px 0px -8% 0px',threshold:0});
  blocks.forEach(function(el){observer.observe(el);});
 })();
 
