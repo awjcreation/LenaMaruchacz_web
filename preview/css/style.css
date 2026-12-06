@@ -545,8 +545,8 @@ html { scroll-behavior:auto; }
 .hero .hero-actions .hero-secondary:hover { color:var(--gold); }
 
 /* Peer subsections of About: consistent heading spacing. */
-.biography h3,.competitions h3,.masterclasses h3 { margin:0 0 18px; }
-.biography p,.competitions p,.masterclasses p { margin:0; }
+.biography h3,.competitions h3,.scholarships h3,.masterclasses h3 { margin:0 0 18px; }
+.biography p,.competitions p,.scholarships p,.masterclasses p { margin:0; }
 
 /* Keep download usage note at the bottom of the section. */
 main > section.downloads { display:flex; flex-direction:column; }
@@ -611,7 +611,7 @@ body { background:var(--paper); color:var(--ink); }
 .hero .hero-actions .hero-secondary { color:var(--paper); }
 .section { border-bottom-color:#d8d4cd; }
 .section p { font-size:clamp(16px,1.3vw,18px); line-height:1.75; }
-.biography,.masterclasses { background:#eeebe5; }
+.biography,.scholarships,.masterclasses { background:#eeebe5; }
 .competitions { background:#242424; color:var(--paper); }
 .portfolio { background:#242424; color:var(--paper); }
 .contact,footer { background:#141414; color:var(--paper); }
@@ -682,8 +682,8 @@ body,.section p,.contact p.contact-intro,.contact p.contact-press,.portfolio-ite
 .hero .hero-actions .cta:hover { background:#e4cca4; }
 .hero .hero-actions .hero-secondary { color:#d4d4d4; }
 .competitions,.portfolio { background:#171614; color:#d4d4d4; }
-.about,.biography,.masterclasses,.downloads { color:#080808; }
-.about .rule,.biography .rule,.masterclasses .rule,.downloads .rule { background:var(--gold-on-light); }
+.about,.biography,.scholarships,.masterclasses,.downloads { color:#080808; }
+.about .rule,.biography .rule,.scholarships .rule,.masterclasses .rule,.downloads .rule { background:var(--gold-on-light); }
 .download-links button { border-color:var(--gold-on-light); color:#080808; }
 .back-to-top { border-image:none; border-color:var(--gold-on-light); color:var(--gold-on-light); }
 .back-to-top svg,.back-to-top svg path { stroke:currentColor; }
