@@ -34,6 +34,17 @@ function size(heroOnly){
 let menuClosing=null;
 function open(value){if(!nav||!button)return;if(menuClosing){menuClosing.cancel();menuClosing=null;if(!value){nav.hidden=true;button.setAttribute('aria-expanded','false');return;}}if(value){nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=false;button.setAttribute('aria-expanded','true');return;}button.setAttribute('aria-expanded','false');if(nav.hidden||reduced()||!header.animate){nav.hidden=true;return;}var a=header.animate([{transform:getComputedStyle(header).transform},{transform:'translateY(-100%)'}],{duration:timing.menuClose,easing:'ease-in',fill:'forwards'});menuClosing=a;a.finished.then(function(){if(menuClosing!==a)return;var title=document.querySelector('.hero h1');var atTop=window.scrollY<=8||(title&&title.getBoundingClientRect().top>8);header.style.transition='none';if(atTop)root.classList.add('intro-at-top');nav.hidden=true;menuClosing=null;header.getBoundingClientRect();a.cancel();header.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){header.style.removeProperty('transition');});});},function(){});}
 if(button&&nav){button.hidden=false;open(false);button.addEventListener('click',function(){open(nav.hidden||!!menuClosing);});}
+ // An outside click dismisses the menu without activating the covered page.
+ function dismissOutsideMenu(e){
+  if(!nav||nav.hidden||!header)return;
+  var target=e.target;
+  if(header.contains(target)||(target instanceof Element&&target.closest('.hero-menu-toggle')))return;
+  e.preventDefault();
+  e.stopPropagation();
+  if(!menuClosing)open(false);
+ }
+ document.addEventListener('click',dismissOutsideMenu,true);
+
 function clearTextAnimations(){textAnimations.forEach(function(a){a.cancel();});textAnimations=[];}
 function cancel(){clearTextAnimations();generation++;cancelAnimationFrame(frame);if(animation){animation.cancel();animation=null;}running=false;root.classList.remove('menu-transition');}
 function destination(target){if(!target||target.id==='main')return 0;return Math.max(0,Math.min(root.scrollHeight-viewport(),window.scrollY+target.getBoundingClientRect().top-inset()-(parseFloat(getComputedStyle(target).scrollMarginTop)||0)));}
