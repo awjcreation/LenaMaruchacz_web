@@ -1323,9 +1323,15 @@ main > section.about .section-title { font-size:clamp(37.8px,4.2vw,54.6px); line
 main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px); line-height:1.25; }
 .about .section-title { grid-column:2; padding-inline:0; text-align:right; }
 .biography .section-title { grid-column:1; padding-inline:0; text-align:left; }
-.about .inner > div > p,.biography .inner > div > p {
+.about .inner > div > p {
  grid-column:1/-1; grid-row:2; margin:0; align-self:center;
 }
+.biography .biography-copy {
+ grid-column:1/-1; grid-row:2; min-width:0; align-self:start;
+}
+.biography .biography-copy > p + p { margin-top:1em; }
+.biography .biography-copy a { color:inherit; text-decoration:underline; text-decoration-color:var(--gold-on-light); text-underline-offset:.18em; }
+.biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
 @media(max-width:649px){
  .about .inner { grid-template-columns:minmax(0,48%) minmax(0,1fr); }
  .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,48%); }
