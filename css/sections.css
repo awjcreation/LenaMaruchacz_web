@@ -18,8 +18,6 @@ main > section.section .section-title {
 main > section.about .section-title,main > section.biography .section-title {
  grid-row:1; align-self:end; margin:0 0 12px;
 }
-main > section.about .section-title { font-size:var(--heading-main); line-height:1.15; }
-main > section.biography .section-title { font-size:var(--heading-sub); line-height:1.25; }
 .about .section-title { grid-column:2; padding-inline:0; text-align:right; }
 .biography .section-title { grid-column:1; padding-inline:0; text-align:left; }
 .about .inner > div > .about-copy {
@@ -214,8 +212,10 @@ main > section.biography .section-title { font-size:var(--heading-sub); line-hei
 
 /* Editorial rhythm and semantic surfaces */
 main > section.section { padding-inline:var(--gutter) max(var(--gutter),calc(var(--section-nav-hit-width) + var(--section-nav-safe-right) + 4px)); }
-main > section.section h2.section-title { font-size:var(--heading-main); font-family:var(--display); font-weight:400; line-height:1.15; }
-main > section.section h3.section-title { font-size:var(--heading-sub); font-family:var(--display); font-weight:400; line-height:1.25; }
+/* Two shared heading levels, including the calendar's unruled subheading. */
+main > section.section :is(h2,h3) { font-family:var(--display); font-weight:400; }
+main > section.section h2 { font-size:var(--heading-main); line-height:1.15; }
+main > section.section h3 { font-size:var(--heading-sub); line-height:1.25; }
 main > section.section { --section-accent:var(--gold-on-light); --section-rule:var(--line-gold); }
 main > section:is(.competitions,.portfolio,.lm-calendar,.lm-archive,.contact) { --section-accent:var(--gold); --section-rule:var(--line-dark); }
 main > section:is(.about,.masterclasses) { background:var(--paper-alt); color:var(--ink); }
