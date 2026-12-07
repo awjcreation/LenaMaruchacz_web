@@ -22,6 +22,29 @@ function extractVideoId(href){
  if(long){const v=/(?:^|&)v=([\w-]{11})(?:&|$)/.exec(long[1]);return v?v[1]:null;}
  return null;
 }
+/* Hide only videos explicitly reported by YouTube as private or removed.
+ * Do not interpret embedding restrictions or temporary network errors as privacy. */
+const unavailableVideos=new Set(),unavailableCards=new Set();
+function pruneUnavailable(){
+ if(!unavailableVideos.size)return;
+ document.querySelectorAll("#about a.about-video-trigger,#portfolio a.recording,.lm-event .lm-links a[href]").forEach(a=>{
+  if(!unavailableVideos.has(extractVideoId(a.href)))return;
+  const card=a.closest(".portfolio-item"),portrait=a.closest(".about-film"),links=a.closest(".lm-links");
+  if(card){if(card.id)unavailableCards.add(card.id);card.remove();}
+  else if(portrait)portrait.remove();
+  else{a.remove();if(links&&!links.querySelector("a"))links.remove();}
+ });
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  if(!unavailableCards.has(a.getAttribute("href").slice(1)))return;
+  const links=a.closest(".lm-links");a.remove();if(links&&!links.querySelector("a"))links.remove();
+ });
+}
+let unavailableObserver=null;
+function hideUnavailable(id){
+ if(!id)return;
+ unavailableVideos.add(id);pruneUnavailable();
+ if(!unavailableObserver){unavailableObserver=new MutationObserver(pruneUnavailable);unavailableObserver.observe(document.body,{childList:true,subtree:true});}
+}
 function describe(link,lang,id){
  const p=presentation[lang],get=(node,selector)=>node?.querySelector(selector)?.textContent.trim()||"";
  if(id===portraitId)return {...p,music:false};
@@ -103,6 +126,7 @@ function configureCaptions(lang,token){
   }
   function check(e){if(!valid())return;apply(e.target);}
   player=new YT.Player(frame,{events:{
+   onError:e=>{if(valid()&&e.data===100&&trigger){const id=extractVideoId(trigger.href);dialog.querySelector('.site-video-footer a').removeAttribute('href');dialog.querySelector('.site-video-footer a').textContent='';hideUnavailable(id);}},
    onReady:check,
    onApiChange:check,
    onStateChange:e=>{if(e.data===1&&!started){started=true;check(e);[300,1000,2200].forEach(ms=>setTimeout(()=>{if(valid())check(e);},ms));setTimeout(()=>{done=true;},3000);}}
