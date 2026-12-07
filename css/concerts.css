@@ -57,7 +57,8 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 
 /* Hero: minimal concert drawer with a shared height in both states. */
 .hero .hero-concert-drawer {
-  --concert-rail-width:26px;
+  --concert-rail-width:20px;
+  --concert-hit-width:44px;
   --concert-tab-height:55px;
   --concert-banner-width:min(92vw,1180px);
   --concert-text-inset:clamp(17.5px,3vw,30px);
@@ -65,6 +66,12 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
   bottom:var(--concert-drawer-bottom,30%); z-index:5;
   box-sizing:border-box; width:var(--concert-rail-width); color:var(--gold);
   transition:width 300ms ease;
+}
+/* A transparent extension outside the clipped visual frame enlarges the touch target. */
+.hero .hero-concert-drawer::after {
+  content:""; position:absolute; z-index:1;
+  inset-block:-8px; inset-inline-end:calc(var(--concert-rail-width) - var(--concert-hit-width));
+  width:var(--concert-hit-width); background:transparent; cursor:pointer;
 }
 .hero .hero-concert-drawer[hidden] { display:none; }
 .hero .hero-concert-drawer.is-open { width:min(var(--concert-banner-width),calc(var(--concert-rail-width) + var(--concert-content-width,0px))); }

@@ -128,7 +128,7 @@ document.addEventListener("click",e=>{
   if(!e.defaultPrevented&&drawer.contains(e.target)){e.preventDefault();setHeroDrawer(drawer,true);}
   return;
  }
- if(e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,false);return;}
+ if(e.target===drawer||e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,false);return;}
  if(!drawer.contains(e.target)||e.target.closest(".hero-concert-details"))setHeroDrawer(drawer,false);
 });
 document.addEventListener("keydown",e=>{
