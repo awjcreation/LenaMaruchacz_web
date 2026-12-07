@@ -587,5 +587,239 @@
       ]
     },
     "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show"
+  },
+  {
+    "id": "pedro-brana-2026",
+    "date": "2026-11-18",
+    "time": "20:00",
+    "title": {
+      "pl": "Koncert poświęcony Pedro Brañi",
+      "en": "Tribute concert to Pedro Braña",
+      "fr": "Concert en hommage à Pedro Braña"
+    },
+    "place": {
+      "pl": "Sewilla, Hiszpania",
+      "en": "Seville, Spain",
+      "fr": "Séville, Espagne"
+    },
+    "venue": "Teatro Hogar Virgen de los Reyes",
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "dyrygent – José Vicente Ramón Segarra"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "conductor – José Vicente Ramón Segarra"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "direction – José Vicente Ramón Segarra"
+      ]
+    },
+    "url": "https://www.gentedepaz.es/disonancias-musicales-pedro-brana-la-partitura-oculta-del-maestro-asturiano/"
+  },
+  {
+    "id": "prezentacje-2026",
+    "date": "2026-10-25",
+    "time": "16:00",
+    "title": {
+      "pl": "Koncert z cyklu „PREZENTACJE”",
+      "en": "PREZENTACJE recital series",
+      "fr": "Concert du cycle « PREZENTACJE »"
+    },
+    "place": {
+      "pl": "Lusławice, Polska",
+      "en": "Lusławice, Poland",
+      "fr": "Lusławice, Pologne"
+    },
+    "venue": {
+      "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
+      "en": "Krzysztof Penderecki European Centre for Music",
+      "fr": "Centre européen de musique Krzysztof Penderecki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ]
+    },
+    "url": "https://rezerwacja.penderecki-center.pl/wydarzenie/362"
+  },
+  {
+    "id": "wieczor-laureatow-2026",
+    "date": "2026-10-23",
+    "title": {
+      "pl": "Wieczór Laureatów",
+      "en": "Laureates’ Evening",
+      "fr": "Soirée des lauréats"
+    },
+    "place": {
+      "pl": "Białystok, Polska",
+      "en": "Białystok, Poland",
+      "fr": "Białystok, Pologne"
+    },
+    "venue": {
+      "pl": "Sala Koncertowa ZSM, ul. Podleśna 2",
+      "en": "Music Schools Complex Concert Hall, Podleśna 2",
+      "fr": "Salle de concert du complexe des écoles de musique, Podleśna 2"
+    },
+    "repertoire": [
+      {
+        "composer": "François Borne",
+        "work": {
+          "pl": "Fantaisie brillante na temat Carmen na saksofon i orkiestrę",
+          "en": "Fantaisie brillante on themes from Carmen for saxophone and orchestra",
+          "fr": "Fantaisie brillante sur des thèmes de Carmen pour saxophone et orchestre"
+        }
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Opery i Filharmonii Podlaskiej",
+        "dyrygent – Alicja Pacześniak-Słota"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Podlasie Opera and Philharmonic Orchestra",
+        "conductor – Alicja Pacześniak-Słota"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre de l’Opéra et de la Philharmonie de Podlachie",
+        "direction – Alicja Pacześniak-Słota"
+      ]
+    },
+    "url": "https://www.oifp.eu/repertuar/wieczor-laureatow/"
+  },
+  {
+    "id": "barborka-2025",
+    "date": "2025-12-07",
+    "time": "18:30",
+    "title": {
+      "pl": "Galowy Koncert Barbórkowy",
+      "en": "St Barbara’s Day Gala Concert",
+      "fr": "Concert de gala de la Sainte-Barbe"
+    },
+    "place": {
+      "pl": "Konin, Polska",
+      "en": "Konin, Poland",
+      "fr": "Konin, Pologne"
+    },
+    "venue": {
+      "pl": "CKiS – Dom Kultury „Oskard”",
+      "en": "CKiS – Oskard Cultural Centre",
+      "fr": "CKiS – Centre culturel Oskard"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Dęta PAK KWB Konin",
+        "dyrygent – Mirosław Pacześny"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "PAK KWB Konin Wind Orchestra",
+        "conductor – Mirosław Pacześny"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre d’harmonie PAK KWB Konin",
+        "direction – Mirosław Pacześny"
+      ]
+    },
+    "url": "https://ckis-konin.bilety24.pl/wydarzenie/?id=142649"
+  },
+  {
+    "id": "zdolni-kameralnie-2025",
+    "date": "2025-10-20",
+    "time": "19:00",
+    "title": {
+      "pl": "Młodzi ZDOLNI Kameralnie",
+      "en": "Młodzi ZDOLNI Chamber Concert",
+      "fr": "Concert de musique de chambre « Młodzi ZDOLNI »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina",
+      "en": "Chopin University of Music Concert Hall",
+      "fr": "Salle de concert de l’Université de musique Frédéric-Chopin"
+    },
+    "repertoire": [
+      {
+        "composer": "Aldemaro Romero",
+        "work": "Saxophone Quartet"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "kwartet saksofonowy – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ],
+      "en": [
+        "saxophone quartet – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ],
+      "fr": [
+        "quatuor de saxophones – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ]
+    },
+    "url": "https://fundusz.org/aktualnosci/mlodzi-zdolni-kameralnie-w-uniwersytecie-muzycznym-fryderyka-chopina-20-pazdziernika-2025-roku-godz-19/",
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=SlJ-6qWpTCc",
+        {
+          "pl": "Transmisja całego koncertu",
+          "en": "Full concert broadcast",
+          "fr": "Diffusion intégrale du concert"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "andorra-saxfest-2027",
+    "date": "2027-03-20",
+    "endDate": "2027-03-27",
+    "title": {
+      "pl": "Andorra Sax Fest – XIII Międzynarodowy Konkurs Saksofonowy",
+      "en": "Andorra Sax Fest – XIII International Saxophone Competition",
+      "fr": "Andorra Sax Fest – XIIIe Concours international de saxophone"
+    },
+    "place": {
+      "pl": "Andora",
+      "en": "Andorra",
+      "fr": "Andorre"
+    },
+    "kicker": {
+      "pl": "20–27 marca 2027 · I runda: 21–23 marca",
+      "en": "20–27 March 2027 · Round 1: 21–23 March",
+      "fr": "20–27 mars 2027 · 1er tour : 21–23 mars"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz"
+      ]
+    },
+    "url": "https://www.andorrasaxfest.com/competition"
   }
 ]
