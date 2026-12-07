@@ -30,18 +30,29 @@ return {upcoming:up.length?up.map(e=>card(e,true)).join(""):'<p class="lm-empty"
 function portfolioInfo(e,lang){
  const get=v=>typeof v==="string"?v:v?.[lang]||"",locale={pl:"pl-PL",en:"en-GB",fr:"fr-FR"}[lang]||"pl-PL";
  const d=e.date||"",parts=d.split("-").map(Number),date=d.length===4?d:d.length>=7?new Intl.DateTimeFormat(locale,{year:"numeric",month:"long",...(parts[2]?{day:"numeric"}:{}),timeZone:"UTC"}).format(new Date(Date.UTC(parts[0],parts[1]-1,parts[2]||1))):"";
- const context=e.context?get(e.context):e.id==="diploma-recital-2026"||e.id==="zdolni-2025"?get(e.title):"";
+ const context=e.context?get(e.context):get(e.title),kicker=get(e.kicker);
  const venue=[get(e.venue),get(e.place).split(",")[0]].filter(Boolean).join(", ");
- const place=[get(e.kicker),context,venue].filter(Boolean).join(" · ");
+ const place=[kicker,context,venue].filter(Boolean).join(" · ");
  const raw=e.credits?.[lang],credits=Array.isArray(raw)?raw:typeof raw==="string"?raw.split(/\s*;\s*/):[];
- return {date,place,credits};
+ return {date,place,credits,context,kicker,venue,url:get(e.url),urlLabel:get(e.urlLabel)};
 }
 function syncPortfolio(records,lang){
  const byId=new Map(records.map(e=>[e.id,e]));
  document.querySelectorAll("#portfolio .portfolio-item[data-event-id]").forEach(card=>{
   const event=byId.get(card.dataset.eventId);if(!event)return;
   const info=portfolioInfo(event,lang),date=card.querySelector(".concert-date"),place=card.querySelector(".concert-place"),performance=card.querySelector(".performance");
-  if(date)date.textContent=info.date;if(place)place.textContent=info.place;if(!performance)return;
+  if(date)date.textContent=info.date;
+  if(place){
+   const url=/^https:\/\/[^\s]+$/.test(info.url)?info.url:"",link=place.querySelector("a.concert-event-title");
+   if(place.textContent!==info.place||(url&&info.context?(!link||link.getAttribute("href")!==url||link.title!==info.urlLabel):!!link)){
+    const nodes=[];
+    if(info.kicker)nodes.push(document.createTextNode(info.kicker));
+    if(info.context){if(url){const a=document.createElement("a");a.className="concert-event-title";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.title=info.urlLabel;a.textContent=info.context;nodes.push(a);}else nodes.push(document.createTextNode(info.context));}
+    if(info.venue)nodes.push(document.createTextNode(info.venue));
+    place.replaceChildren(...nodes.flatMap((n,i)=>i?[document.createTextNode(" · "),n]:[n]));
+   }
+  }
+  if(!performance)return;
   const old=Array.from(performance.querySelectorAll(".concert-credit"));
   if(old.map(x=>x.textContent.trim()).join("\n")===info.credits.join("\n"))return;
   old.forEach(x=>x.remove());info.credits.forEach(c=>{const span=document.createElement("span");span.className="concert-credit";const split=c.indexOf(" – ");let name=c;if(split>=0){const role=document.createElement("span");role.className="concert-role";role.textContent=c.slice(0,split);span.append(role,document.createTextNode(" – "));name=c.slice(split+3);}name.split("Lena Maruchacz").forEach((s,i)=>{if(i){const strong=document.createElement("strong");strong.className="lm-artist";strong.textContent="Lena Maruchacz";span.append(strong);}span.append(document.createTextNode(s));});performance.append(span);});
