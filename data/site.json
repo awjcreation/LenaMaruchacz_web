@@ -1,5 +1,10 @@
 {
-  "email": "hello@lenamaruchacz.com",
+  "email": "contact@lenamaruchacz.com",
+  "emailByLanguage": {
+    "pl": "kontakt@lenamaruchacz.com",
+    "en": "contact@lenamaruchacz.com",
+    "fr": "bonjour@lenamaruchacz.com"
+  },
   "recordings": [
     {
       "composer": "André Waignein",
