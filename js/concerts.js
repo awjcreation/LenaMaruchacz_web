@@ -60,10 +60,59 @@ function syncPortfolio(records,lang){
   old.forEach(x=>x.remove());info.credits.forEach(c=>{const span=document.createElement("span");span.className="concert-credit";const split=c.indexOf(" – ");let name=c;if(split>=0){const role=document.createElement("span");role.className="concert-role";role.textContent=c.slice(0,split);span.append(role,document.createTextNode(" – "));name=c.slice(split+3);}name.split("Lena Maruchacz").forEach((s,i)=>{if(i){const strong=document.createElement("strong");strong.className="lm-artist";strong.textContent="Lena Maruchacz";span.append(strong);}span.append(document.createTextNode(s));});performance.append(span);});
  });
 }
+
+/* Same event source and expiry rule as the calendar. */
+const heroWords={pl:["Najbliższy występ","Pełne kalendarium"],en:["Next performance","Full calendar"],fr:["Prochain concert","Calendrier complet"]};
+function setHeroDrawer(drawer,open){
+ if(!drawer)return;
+ drawer.classList.toggle("is-open",open);
+ const button=drawer.querySelector(".hero-concert-toggle"),panel=drawer.querySelector(".hero-concert-panel");
+ if(button)button.setAttribute("aria-expanded",String(open));
+ if(panel)panel.inert=!open;
+}
+function nextHeroEvent(events,today){
+ return events.filter(e=>e&&/^[a-z0-9-]+$/.test(e.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
+}
+function heroDate(event,lang){
+ const locale={pl:"pl-PL",en:"en-GB",fr:"fr-FR"}[lang]||"pl-PL",format=new Intl.DateTimeFormat(locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),start=new Date(event.date+"T12:00:00Z");
+ if(!event.endDate||event.endDate===event.date)return format.format(start);
+ const end=new Date(event.endDate+"T12:00:00Z");
+ if(event.date.slice(0,7)===event.endDate.slice(0,7)){
+  return format.formatToParts(end).map(p=>p.type==="day"?Number(event.date.slice(8))+"–"+Number(event.endDate.slice(8)):p.value).join("");
+ }
+ return typeof format.formatRange==="function"?format.formatRange(start,end):format.format(start)+" – "+format.format(end);
+}
+function syncHeroDrawer(events,lang,today){
+ const drawer=document.querySelector(".hero-concert-drawer");if(!drawer)return;
+ const event=nextHeroEvent(events,today);
+ if(!event){setHeroDrawer(drawer,false);drawer.hidden=true;return;}
+ const w=heroWords[lang]||heroWords.pl,get=v=>typeof v==="string"?v:v?.[lang]||"";
+ const button=drawer.querySelector(".hero-concert-toggle"),heading=drawer.querySelector(".hero-concert-heading"),details=drawer.querySelector(".hero-concert-details"),all=drawer.querySelector(".hero-concert-all");
+ drawer.setAttribute("aria-label",w[0]);button.setAttribute("aria-label",w[0]);heading.textContent=w[0];
+ const arrow=document.createElement("span");arrow.textContent="→";arrow.setAttribute("aria-hidden","true");all.replaceChildren(document.createTextNode(w[1]+" "),arrow);
+ let name=get(event.title),subtitle="";
+ if(event.id==="andorra-saxfest-2027"){name="Andorra Sax Fest";subtitle="XIII Solo Competition 2027";}
+ const nodes=[],add=(cls,value,tag="span")=>{if(!value)return;const el=document.createElement(tag);el.className=cls;el.textContent=value;nodes.push(el);return el;};
+ add("hero-concert-date",heroDate(event,lang),"time").dateTime=event.date;
+ add("hero-concert-name",name);add("hero-concert-subtitle",subtitle);
+ add("hero-concert-place",[get(event.venue),get(event.place)].filter(Boolean).join(" · "));
+ details.replaceChildren(...nodes);
+ setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;
+}
+document.addEventListener("click",e=>{
+ const drawer=document.querySelector(".hero-concert-drawer");if(!drawer||drawer.hidden)return;
+ if(e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,!drawer.classList.contains("is-open"));return;}
+ if(!drawer.contains(e.target)||e.target.closest(".hero-concert-all"))setHeroDrawer(drawer,false);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;const drawer=document.querySelector(".hero-concert-drawer.is-open");
+ if(drawer){setHeroDrawer(drawer,false);drawer.querySelector(".hero-concert-toggle")?.focus({preventScroll:true});}
+});
+
 let records=null,currentLang=null,currentDay=null;
 function localDay(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function openHash(){const id=location.hash.slice(1);if(!id.startsWith("event-"))return;const el=document.getElementById(id);if(el){const group=el.closest("details");if(group&&!group.open)group.open=true;}}
-function refresh(force){if(!records)return;const lang=document.documentElement.lang,day=localDay();if(!force&&lang===currentLang&&day===currentDay)return;const u=document.getElementById("concert-upcoming-list"),a=document.getElementById("concert-archive-list");if(!u||!a)return;const old=new Map(Array.from(a.querySelectorAll("details[data-year]"),x=>[x.dataset.year,x.open]));const html=render(records,lang,dict,day);if(u.innerHTML!==html.upcoming)u.innerHTML=html.upcoming;if(a.innerHTML!==html.archive){a.innerHTML=html.archive;a.querySelectorAll("details[data-year]").forEach(x=>{if(old.has(x.dataset.year))x.open=old.get(x.dataset.year);});}syncPortfolio(records,lang);currentLang=lang;currentDay=day;openHash();}
+function refresh(force){if(!records)return;const lang=document.documentElement.lang,day=localDay();if(!force&&lang===currentLang&&day===currentDay)return;const u=document.getElementById("concert-upcoming-list"),a=document.getElementById("concert-archive-list");if(!u||!a)return;const old=new Map(Array.from(a.querySelectorAll("details[data-year]"),x=>[x.dataset.year,x.open]));const html=render(records,lang,dict,day);if(u.innerHTML!==html.upcoming)u.innerHTML=html.upcoming;if(a.innerHTML!==html.archive){a.innerHTML=html.archive;a.querySelectorAll("details[data-year]").forEach(x=>{if(old.has(x.dataset.year))x.open=old.get(x.dataset.year);});}syncPortfolio(records,lang);syncHeroDrawer(records,lang,day);currentLang=lang;currentDay=day;openHash();}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#event-"]');if(!a)return;const target=document.getElementById(a.hash.slice(1));const group=target&&target.closest("details");if(group)group.open=true;},true);
 window.addEventListener("hashchange",openHash);window.addEventListener("lena-refresh-reveal",()=>refresh(true));document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false);});
 openHash();

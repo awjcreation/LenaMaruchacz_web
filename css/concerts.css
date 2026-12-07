@@ -54,3 +54,45 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 :is(.lm-calendar,.lm-archive) .lm-date .lm-date-main { font-family:var(--display); font-size:clamp(17px,2.8vw,28px); line-height:1.15; }
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month .lm-date-main { font-size:clamp(14px,2.2vw,23px); }
 
+
+/* Hero: independent overlay, no changes to hero geometry. */
+.hero .hero-concert-drawer {
+  --concert-tab-width:clamp(58px,8vw,66px);
+  position:absolute; inset-inline-start:0; top:clamp(0px,28%,calc(100% - 46px)); z-index:5;
+  display:flex; align-items:flex-start; max-width:100%;
+  color:var(--gold); transform:translateX(calc(-100% + var(--concert-tab-width)));
+  transition:transform 300ms ease;
+}
+.hero .hero-concert-drawer[hidden] { display:none; }
+.hero .hero-concert-drawer.is-open { transform:translateX(0); }
+.hero .hero-concert-panel {
+  box-sizing:border-box; width:min(248px,calc(100vw - var(--concert-tab-width) - 12px));
+  max-height:min(45vh,320px); overflow:auto;
+  padding:13px 15px 14px; border:1px solid var(--line-gold); border-inline-start:0;
+  border-radius:0 0 10px 0; background:rgba(8,8,8,.95); color:var(--paper);
+  font:400 12px/1.45 var(--ui); visibility:hidden; transition:visibility 0s linear 300ms;
+}
+.hero .hero-concert-drawer.is-open .hero-concert-panel { visibility:visible; transition-delay:0s; }
+.hero .hero-concert-toggle {
+  box-sizing:border-box; display:flex; flex:none; align-items:center; justify-content:center;
+  gap:6px; width:var(--concert-tab-width); min-height:46px; padding:0 8px;
+  border:1px solid var(--gold); border-inline-start:0; border-radius:0 16px 16px 0;
+  background:rgba(8,8,8,.87); color:var(--gold); cursor:pointer;
+}
+.hero .hero-concert-toggle:focus-visible { outline-offset:-4px; }
+.hero .hero-concert-icon { width:21px; height:21px; flex:none; }
+.hero .hero-concert-chevron { width:9px; height:14px; flex:none; transition:transform 300ms ease; }
+.hero .hero-concert-drawer.is-open .hero-concert-chevron { transform:rotate(180deg); }
+.hero .hero-concert-heading { display:block; color:var(--gold); font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:.12em; padding-bottom:8px; border-bottom:1px solid var(--line-dark); }
+.hero .hero-concert-details { display:grid; gap:4px; padding-block:9px; }
+.hero .hero-concert-date { color:var(--gold); font:400 18px/1.25 var(--display); }
+.hero .hero-concert-name { color:var(--paper); font:400 20px/1.15 var(--display); overflow-wrap:anywhere; }
+.hero .hero-concert-subtitle, .hero .hero-concert-place { color:var(--muted-dark); font-size:12px; }
+.hero .hero-concert-all { display:block; border-top:1px solid var(--line-dark); padding-top:9px; color:var(--gold); text-decoration:none; font-size:12px; }
+.hero .hero-concert-all:is(:hover,:focus-visible) { text-decoration:underline; }
+@media (min-width:650px) {
+  .hero .hero-concert-drawer { top:34%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .hero-concert-drawer,.hero .hero-concert-panel,.hero .hero-concert-chevron { transition:none; }
+}
