@@ -245,8 +245,9 @@ main > section.section .editorial-entry { display:grid; gap:5px; margin:0; min-w
 .editorial-film-meta,.editorial-film-duration { color:var(--gold-on-light); font:400 var(--meta-size)/1.45 var(--ui); }
 .editorial-film:hover .editorial-film-title,.editorial-film:focus-visible .editorial-film-title { text-decoration:underline; text-underline-offset:.18em; }
 .biography .biography-copy { max-width:76ch; width:100%; margin-inline:auto; }
-.portfolio .portfolio-item .portfolio-event-link { margin:0; font:400 var(--meta-size)/1.5 var(--ui); }
-.portfolio-event-link a { color:var(--gold); text-decoration:underline; text-underline-offset:.18em; }
+.portfolio .recording-caption .concert-event-title { text-decoration:none; }
+.portfolio .recording-caption .concert-event-title::after { content:" ↗"; color:var(--gold); font:normal .65em var(--ui); }
+.portfolio .recording-caption .concert-event-title:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.18em; }
 .legacy-anchor { display:block; height:0; }
 #navigation .subnav a { text-transform:none; }
 @media(min-width:650px){ .editorial-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,5vw,64px); } }
