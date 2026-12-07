@@ -89,7 +89,11 @@ function positionHeroDrawer(){
  if(!drawer||drawer.hidden||!quote||!drawer.offsetParent)return;
  const parent=drawer.offsetParent.getBoundingClientRect(),label=quote.getBoundingClientRect(),details=drawer.querySelector(".hero-concert-details");
  if(details){const width=Math.ceil(details.getBoundingClientRect().width)+"px";if(drawer.style.getPropertyValue("--concert-content-width")!==width)drawer.style.setProperty("--concert-content-width",width);}
- const bottom=Math.max(0,parent.bottom-label.top+57);
+ // The normal gap is measured from the quote top. Scale the drawer's
+ // bottom distance as well as the quote's bottom distance.
+ const hero=drawer.closest(".hero"),ratio=hero?parseFloat(getComputedStyle(hero).getPropertyValue("--hero-viewport-ratio"))||1:1;
+ const gap=(label.height+57)*ratio-label.height;
+ const bottom=Math.max(0,parent.bottom-label.top+gap);
  drawer.style.setProperty("--concert-drawer-bottom",bottom+"px");
 }
 let drawerLayoutFrame=0;
@@ -98,6 +102,7 @@ function scheduleHeroDrawer(){
 }
 window.addEventListener("resize",scheduleHeroDrawer,{passive:true});
 window.addEventListener("lena-layout-change",scheduleHeroDrawer);
+window.addEventListener("lena-hero-position-change",positionHeroDrawer);
 window.addEventListener("lena-refresh-reveal",scheduleHeroDrawer);
 if("ResizeObserver" in window){
  const drawerObserver=new ResizeObserver(scheduleHeroDrawer);

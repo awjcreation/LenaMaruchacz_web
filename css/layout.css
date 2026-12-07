@@ -1252,10 +1252,10 @@ html .hero-language .hamburger,html.intro-enabled .site-header .hamburger { tran
 @media(max-width:649px){html .hero-language,html.intro-enabled .site-header .language { font-size:clamp(11.88px,3.456vw,16.2px); }}
 
 /* Hero quote position: offset relative to its own height. */
-html .hero { --hero-content-lift:20px; }
-html .hero .hero-copy .motto { translate:0 calc(-60% - var(--hero-content-lift)); scale:1.1; transform-origin:left bottom; }
+html .hero { --hero-content-lift:13px; }
+html .hero .hero-copy .motto { translate:0 calc(-60% - var(--hero-content-lift) + var(--hero-quote-shift,0px)); scale:1.1; transform-origin:left bottom; }
 
-html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:var(--cta-x-offset,0px) var(--cta-mid-offset,0px); scale:1.1; transform-origin:center; }
+html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { left:0; right:auto; translate:var(--cta-x-offset,0px) calc(var(--cta-mid-offset,0px) + var(--hero-cta-shift,0px)); scale:1.1; transform-origin:center; }
 
 /* Artist role: crisp champagne gold. */
 html .hero .hero-role,html.intro-enabled .site-header .brand-role { color:var(--gold); background-image:none; background-clip:border-box; -webkit-background-clip:border-box; -webkit-text-fill-color:currentColor; text-shadow:none; }
