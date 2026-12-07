@@ -111,6 +111,16 @@
         "composer": "Jacques Ibert",
         "work": "Concertino da camera"
       }
+    ],
+    "sources": [
+      {
+        "url": "https://sinfoniaiuventus.pl/aktualnosci/nowa-miodowa-sinfonia-iuventus-pierwszy-koncert-w-sezonie-2025-2026",
+        "label": {
+          "pl": "Informacja orkiestry",
+          "en": "Orchestra announcement",
+          "fr": "Annonce de l’orchestre"
+        }
+      }
     ]
   },
   {
@@ -443,6 +453,16 @@
         "https://www.youtube.com/watch?v=dlDB3QvBgIc",
         "YouTube"
       ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.polskieradio.pl/79/985/artykul/3663315%2Cwielki-final-mlodego-muzyka-roku-2026",
+        "label": {
+          "pl": "Program / zapowiedź",
+          "en": "Programme / announcement",
+          "fr": "Programme / annonce"
+        }
+      }
     ]
   },
   {
@@ -821,5 +841,61 @@
       ]
     },
     "url": "https://www.andorrasaxfest.com/competition"
+  },
+  {
+    "id": "olsztyn-2026",
+    "date": "2026-08-28",
+    "title": {
+      "pl": "Ta da da damm! – Koncert symfoniczny na zakończenie lata",
+      "en": "Ta da da damm! – End-of-summer symphonic concert",
+      "fr": "Ta da da damm! – Concert symphonique de fin d’été"
+    },
+    "place": {
+      "pl": "Olsztyn, Polska",
+      "en": "Olsztyn, Poland",
+      "fr": "Olsztyn, Pologne"
+    },
+    "venue": {
+      "pl": "Filharmonia Warmińsko-Mazurska",
+      "en": "Warmian-Masurian Philharmonic",
+      "fr": "Philharmonie de Varmie-Mazurie"
+    },
+    "url": "https://filharmonia.olsztyn.pl/koncerty/ta-da-da-dam/",
+    "sources": [
+      {
+        "url": "https://olsztyn.tvp.pl/95098161/wyjatkowy-koncert-filharmonia-warminsko-mazurska-pozegnala-lato",
+        "label": {
+          "pl": "Relacja",
+          "en": "Report",
+          "fr": "Compte rendu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "canarias-final-2026",
+    "date": "2026-07-09",
+    "title": {
+      "pl": "Finał Canarias International Saxophone Competition",
+      "en": "Canarias International Saxophone Competition final",
+      "fr": "Finale du Canarias International Saxophone Competition"
+    },
+    "place": {
+      "pl": "Agüimes, Hiszpania",
+      "en": "Agüimes, Spain",
+      "fr": "Agüimes, Espagne"
+    },
+    "credits": {
+      "pl": [
+        "Orquesta Sinfónica de Las Palmas"
+      ],
+      "en": [
+        "Orquesta Sinfónica de Las Palmas"
+      ],
+      "fr": [
+        "Orquesta Sinfónica de Las Palmas"
+      ]
+    },
+    "url": "https://canariasaxfest.es/"
   }
 ]

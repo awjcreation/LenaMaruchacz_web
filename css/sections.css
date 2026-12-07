@@ -1,0 +1,252 @@
+/* Editorial section titles — portrait and heading above full-width text. */
+main > section.section .section-title {
+ position:relative; padding-bottom:1px; margin:0 0 20.4px;
+ border-bottom:1px solid var(--line-gold);
+}
+.about .inner,.biography .inner {
+ display:grid; grid-template-columns:minmax(0,54%) minmax(0,1fr);
+ column-gap:0; row-gap:30px; align-items:end;
+ grid-template-rows:auto minmax(min-content,1fr); flex:1 0 auto;
+}
+.about .about-portrait {
+ width:100%; height:auto; aspect-ratio:1157/1446; object-fit:cover;
+ object-position:43% center; margin:0; grid-column:1; grid-row:1;
+}
+.biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,54%); }
+.biography .biography-portrait { grid-column:2; grid-row:1; margin:0; max-width:none; aspect-ratio:1157/1446; object-fit:cover; }
+.about .inner > div,.biography .inner > div { display:contents; }
+main > section.about .section-title,main > section.biography .section-title {
+ grid-row:1; align-self:end; margin:0 0 12px;
+}
+main > section.about .section-title { font-size:var(--heading-main); line-height:1.15; }
+main > section.biography .section-title { font-size:var(--heading-sub); line-height:1.25; }
+.about .section-title { grid-column:2; padding-inline:0; text-align:right; }
+.biography .section-title { grid-column:1; padding-inline:0; text-align:left; }
+.about .inner > div > .about-copy {
+ grid-column:1/-1; grid-row:2; min-width:0; align-self:center;
+ display:grid; grid-template-columns:minmax(0,1fr); gap:1em;
+}
+/* Biography — editorial rhythm, authentic concert photograph and premiere. */
+.biography .biography-copy {
+ grid-column:1/-1; grid-row:2; min-width:0; align-self:start;
+ display:grid; gap:1em; 
+}
+.biography .biography-copy > p:not(.biography-personal),.biography .biography-premiere > p {
+ font-family:var(--ui); font-size:var(--body-size); line-height:1.55;
+ font-weight:400; text-align:left; -webkit-hyphens:none; hyphens:none;
+ overflow-wrap:break-word;
+}
+.biography .biography-copy .biography-education > span { display:block; }
+.biography .biography-copy .biography-education > span + span { margin-top:5px; }
+.biography .biography-copy a { color:var(--gold-on-light); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.18em; }
+.biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
+
+.biography .biography-copy .biography-personal {
+ margin:2px 0 -1.5px auto; padding:0 0 0 clamp(9px,calc(2vw - 5px),17px);
+ max-width:calc(30.6ch - 5px); border-inline-start:1.3px solid var(--line-gold);
+ text-align:right; font-family:var(--display); font-size:clamp(15px,1.25vw,17px); font-style:normal;
+ font-weight:400; line-height:1.5; color:var(--ink);
+}
+.biography .biography-concert {
+ width:100%; min-width:0; margin:0 0 calc(8px - .2em);
+}
+.biography .biography-concert img {
+ display:block; width:100%; height:auto; border:0; border-radius:0;
+}
+.biography .biography-concert figcaption {
+ margin:9px 0 0; text-align:right; color:var(--gold-on-light);
+}
+.biography .biography-concert figcaption p {
+ font-size:var(--meta-size); line-height:1.4;
+}
+.biography .biography-copy .biography-concert figcaption a { text-decoration:none; }
+.biography .biography-copy .biography-concert figcaption a:hover,.biography .biography-copy .biography-concert figcaption a:focus-visible { text-decoration:underline; }
+.biography .biography-concert .biography-caption-date { font-size:.9em; }
+.biography .biography-ornament {
+ display:flex; align-items:center; justify-content:center;
+ gap:8px; width:94px; margin:14px auto; color:var(--line-gold);
+}
+.biography .biography-ornament::before,.biography .biography-ornament::after {
+ content:""; flex:1; height:1px; background:currentColor;
+}
+.biography .biography-ornament span {
+ width:6px; height:6px; flex:none; background:currentColor; transform:rotate(45deg);
+}
+.biography .biography-premiere { display:grid; gap:1em; min-width:0; }
+.biography .biography-premiere-heading { display:grid; gap:5px; }
+.biography .biography-premiere-heading .biography-kicker {
+ font-size:12px; font-weight:500; letter-spacing:.12em;
+ text-transform:uppercase; color:var(--gold-on-light); line-height:1.45;
+}
+.biography .biography-premiere-heading .biography-work-title {
+ font-family:var(--display); font-size:clamp(26px,3.8vw,40px);
+ font-weight:400; font-style:italic; line-height:1.2;
+}
+.biography .biography-premiere-heading .biography-composer {
+ font-size:13px; font-weight:500; letter-spacing:.1em;
+ text-transform:uppercase; color:var(--gold-on-light); line-height:1.45;
+}
+.biography .biography-related { display:grid; gap:10px; text-align:center; }
+.biography .biography-related p { font-size:15px; line-height:1.5; color:var(--gold-on-light); }
+.biography .biography-related a { display:inline-block; padding:5px 0; text-decoration:underline; text-decoration-color:var(--gold-on-light); }
+@media(max-width:649px){
+ .about .inner { grid-template-columns:minmax(0,48%) minmax(0,1fr); }
+ .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,48%); }
+ .about .section-title,.biography .section-title { overflow-wrap:anywhere; }
+}
+
+/* Keep the complete mobile hero composition centered in the available height. */
+.hero-stage { display:contents; }
+@media(max-width:649px){
+ html.intro-enabled .hero { display:flex; flex-direction:column; justify-content:center; padding:0; }
+ html.intro-enabled .hero-stage { display:block; position:relative; flex:none; width:100%; height:100svh; min-height:calc(131.579vw + 130px); }
+ html.intro-enabled .hero { --hero-extra: max(0px, calc(var(--settled-viewport,100svh) - max(100svh,calc(131.579vw + 130px)))); }
+ html.intro-enabled .hero-stage .hero-language { top:calc(var(--hero-extra) * -.5); }
+ html.intro-enabled .hero-stage .hero-actions .hero-secondary { bottom:calc(12px - var(--hero-extra) * .5); }
+}
+
+/* Portfolio introduction — shared across PL, EN and FR. */
+.portfolio .portfolio-intro {
+  margin:0 0 .7em;
+}
+
+
+/* Portfolio — editorial concert programme, shared by PL, EN and FR. */
+.portfolio .portfolio-item .concert-index {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 16px;
+  font-family:var(--ui);
+  font-size:clamp(10.5px,1.3vw,13px);
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:.06em;
+  color:var(--gold-muted);
+}
+.portfolio .concert-index .concert-line {
+  flex:1 1 16px;
+  min-width:8px;
+  height:1px;
+  background:var(--line-dark);
+}
+.portfolio .concert-index .concert-date {
+  flex:none;
+  white-space:nowrap;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+.portfolio .portfolio-item .recording-caption {
+  display:block;
+  margin:0;
+  padding:0 0 15px;
+  font-family:var(--display);
+  font-weight:400;
+  line-height:1.2;
+}
+.portfolio .recording-caption .concert-composer,
+.portfolio .recording-caption .concert-work,
+.portfolio .recording-caption .concert-year {
+  display:block;
+}
+.portfolio .recording-caption .concert-composer {
+  font-size:clamp(19px,2.1vw,25px);
+  color:var(--gold);
+  margin-bottom:5px;
+}
+.portfolio .recording-caption .concert-work {
+  font-size:var(--heading-entry);
+  font-style:italic;
+  color:#f4f0e9;
+  overflow-wrap:break-word;
+}
+.portfolio .recording-caption .concert-year {
+  font-family:var(--ui);
+  font-size:12px;
+  font-weight:450;
+  color:#a99c8a;
+  margin-top:7px;
+}
+.portfolio .recording .play {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:rgba(17,17,16,.68);
+  color:#f0d39d;
+  font-size:16px;
+}
+.portfolio .recording:hover .play,
+.portfolio .recording:focus-visible .play {
+  background:var(--wine);
+  border-color:#f0d39d;
+}
+.portfolio .portfolio-item .performance {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:18px 0 15px;
+  padding-left:13px;
+  border-left:1px solid var(--line-gold);
+  font-family:var(--ui);
+  font-size:var(--detail-size);
+  font-weight:450;
+  line-height:1.45;
+  color:var(--concert-paper);
+  overflow-wrap:break-word;
+}
+.portfolio .performance .concert-place { color:var(--gold); }
+.portfolio .performance .concert-credit { color:inherit; }
+.portfolio .performance .concert-role { color:var(--gold-muted); }
+.portfolio .portfolio-item .work-description {
+  margin:0;
+  font-family:var(--ui);
+  font-size:15.84px;
+  font-weight:450;
+  line-height:1.55;
+  color:inherit;
+}
+
+/* Preserve proper names and work titles in the Portfolio submenu. */
+#navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:2px; }
+#navigation .portfolio-subnav em { font-style:italic; }
+
+/* Editorial rhythm and semantic surfaces */
+main > section.section { padding-inline:var(--gutter); }
+main > section.section h2.section-title { font-size:var(--heading-main); font-family:var(--display); font-weight:400; line-height:1.15; }
+main > section.section h3.section-title { font-size:var(--heading-sub); font-family:var(--display); font-weight:400; line-height:1.25; }
+main > section.section { --section-accent:var(--gold-on-light); --section-rule:var(--line-gold); }
+main > section:is(.competitions,.portfolio,.lm-calendar,.lm-archive,.contact) { --section-accent:var(--gold); --section-rule:var(--line-dark); }
+main > section:is(.about,.masterclasses) { background:var(--paper-alt); color:var(--ink); }
+main > section:is(.biography,.scholarships,.downloads) { background:var(--paper); color:var(--ink); }
+main > section:is(.competitions,.portfolio) { background:var(--wine); color:var(--concert-paper); }
+main > section.section p:not([class]),.about .about-copy > p:first-child,.downloads .inner > div > p:first-of-type,.contact p.contact-intro,.contact p.contact-press { font-family:var(--ui); font-size:var(--body-size); line-height:1.55; font-weight:400; }
+main > section.section .section-title { border-bottom-color:var(--section-rule); }
+.editorial-list { display:grid; gap:var(--entry-gap); }
+main > section.section .editorial-entry { display:grid; gap:5px; margin:0; min-width:0; font:400 var(--detail-size)/1.5 var(--ui); }
+.editorial-entry .entry-kicker { color:var(--section-accent); font:500 var(--meta-size)/1.4 var(--ui); letter-spacing:.075em; text-transform:uppercase; }
+.editorial-entry .entry-title { font:400 var(--heading-entry)/1.25 var(--display); color:inherit; overflow-wrap:anywhere; }
+.editorial-entry .entry-meta { color:var(--section-accent); font:400 var(--meta-size)/1.45 var(--ui); overflow-wrap:anywhere; }
+.editorial-entry .entry-detail { font:400 var(--detail-size)/1.55 var(--ui); }
+.editorial-entry a { color:inherit; text-decoration:none; text-underline-offset:.18em; }
+.editorial-entry a:hover,.editorial-entry a:focus-visible { text-decoration:underline; }
+.about .about-copy .about-film { margin:0; }
+.editorial-film { display:flex; align-items:center; gap:14px; padding-block:8px; color:inherit; text-decoration:none; }
+.editorial-film-icon { flex:0 0 44px; width:44px; height:44px; border:1px solid var(--gold-on-light); border-radius:50%; display:grid; place-items:center; background:var(--wine); color:var(--gold); }
+.editorial-film-icon svg { width:21px; height:21px; }
+.editorial-film-copy { display:grid; min-width:0; gap:3px; }
+.editorial-film-title { font:400 var(--heading-entry)/1.2 var(--display); }
+.editorial-film-meta,.editorial-film-duration { color:var(--gold-on-light); font:400 var(--meta-size)/1.45 var(--ui); }
+.editorial-film:hover .editorial-film-title,.editorial-film:focus-visible .editorial-film-title { text-decoration:underline; text-underline-offset:.18em; }
+.biography .biography-copy { max-width:76ch; width:100%; margin-inline:auto; }
+.portfolio .portfolio-item .portfolio-event-link { margin:0; font:400 var(--meta-size)/1.5 var(--ui); }
+.portfolio-event-link a { color:var(--gold); text-decoration:underline; text-underline-offset:.18em; }
+.legacy-anchor { display:block; height:0; }
+#navigation .subnav a { text-transform:none; }
+@media(min-width:650px){ .editorial-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,5vw,64px); } }
