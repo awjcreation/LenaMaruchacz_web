@@ -279,9 +279,9 @@
   {
     "id": "heide-tour",
     "title": {
-      "pl": "Trasa koncertowa w Niemczech – gala Rotary Club",
-      "en": "Concert tour in Germany – Rotary Club gala",
-      "fr": "Tournée en Allemagne – gala du Rotary Club"
+      "pl": "Koncert charytatywny Inner Wheel Club Dithmarschen i Rotary Club Heide",
+      "en": "Benefit concert of Inner Wheel Club Dithmarschen and Rotary Club Heide",
+      "fr": "Concert caritatif de l’Inner Wheel Club Dithmarschen et du Rotary Club Heide"
     },
     "place": {
       "pl": "Heide, Niemcy",
@@ -301,7 +301,15 @@
         "saxophone – Lena Maruchacz",
         "piano – Przemysław Mrozik"
       ]
-    }
+    },
+    "date": "2025-02-25",
+    "venue": "Alte Druckerei",
+    "kicker": {
+      "pl": "Data występu do potwierdzenia",
+      "en": "Performance date to be confirmed",
+      "fr": "Date de la prestation à confirmer"
+    },
+    "url": "https://dithmarscher-musikschule.de/veranstaltungen/detail/benefizkonzert-des-inner-wheel-club-dithmarschen-und-des-rotary-club-heide"
   },
   {
     "id": "conference",
@@ -320,7 +328,19 @@
       "fr": [
         "Lena Maruchacz"
       ]
-    }
+    },
+    "date": "2024-10-25",
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Muzeum Historii Polski",
+      "en": "Polish History Museum",
+      "fr": "Musée de l’histoire de la Pologne"
+    },
+    "url": "https://www.gov.pl/web/cea/konferencja-dodajmy-uczniom-skrzydel-program"
   },
   {
     "id": "medical",
@@ -424,5 +444,148 @@
         "YouTube"
       ]
     ]
+  },
+  {
+    "id": "education-day-2024",
+    "date": "2024-10-14",
+    "title": {
+      "pl": "Uroczystość z okazji Dnia Edukacji Narodowej",
+      "en": "National Education Day ceremony",
+      "fr": "Cérémonie de la Journée nationale de l’éducation"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "repertoire": [
+      {
+        "composer": "Krzysztof Herdzin",
+        "work": "Bajkowe opowieści · VII–VIII"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon altowy – Lena Maruchacz",
+        "fortepian – Przemysław Mrozik"
+      ],
+      "en": [
+        "alto saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ],
+      "fr": [
+        "saxophone alto – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ]
+    },
+    "url": "https://www.gov.pl/web/zpsm1warszawa/dzien-edukacji-narodowej-14-pazdziernika"
+  },
+  {
+    "id": "young-virtuosi-2025",
+    "date": "2025-01-26",
+    "title": {
+      "pl": "Koncert z cyklu „Młodzi Wirtuozi”",
+      "en": "Młodzi Wirtuozi concert series",
+      "fr": "Concert du cycle « Młodzi Wirtuozi »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Pałac na Wyspie, Łazienki Królewskie",
+      "en": "Palace on the Isle, Royal Łazienki",
+      "fr": "Palais sur l’île, parc royal Łazienki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon sopranowy – Lena Maruchacz",
+        "saksofon altowy – Maja Banicka",
+        "saksofon tenorowy – Patryk Sudewicz",
+        "saksofon barytonowy – Dominik Mucha"
+      ],
+      "en": [
+        "soprano saxophone – Lena Maruchacz",
+        "alto saxophone – Maja Banicka",
+        "tenor saxophone – Patryk Sudewicz",
+        "baritone saxophone – Dominik Mucha"
+      ],
+      "fr": [
+        "saxophone soprano – Lena Maruchacz",
+        "saxophone alto – Maja Banicka",
+        "saxophone ténor – Patryk Sudewicz",
+        "saxophone baryton – Dominik Mucha"
+      ]
+    },
+    "url": "https://fundusz.org/aktualnosci/mlodzi-wirtuozi-w-lazienkach-krolewskich-w-warszawie-26-stycznia-2025-godz-12-00/"
+  },
+  {
+    "id": "benefit-piotr-2025",
+    "date": "2025-11-14",
+    "title": {
+      "pl": "Koncert charytatywny „Nowa Miodowa dla Piotra”",
+      "en": "Benefit concert “Nowa Miodowa dla Piotra”",
+      "fr": "Concert caritatif « Nowa Miodowa dla Piotra »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "repertoire": [
+      {
+        "composer": "Jacques Ibert",
+        "work": "Concertino da camera · II (Larghetto – Animato molto)"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-dla-piotra-koncert-charytatywny-spolecznosci-zpsm-nr-1"
+  },
+  {
+    "id": "edu-virtuoso-2026",
+    "date": "2026-05-10",
+    "title": {
+      "pl": "Edu Virtuoso VII – instrumentalne talent show",
+      "en": "Edu Virtuoso VII – Musical Talent Show",
+      "fr": "Edu Virtuoso VII – concours de talents instrumentaux"
+    },
+    "place": {
+      "pl": "Szczecin, Polska",
+      "en": "Szczecin, Poland",
+      "fr": "Szczecin, Pologne"
+    },
+    "venue": {
+      "pl": "Filharmonia im. Mieczysława Karłowicza w Szczecinie",
+      "en": "Mieczysław Karłowicz Philharmonic in Szczecin",
+      "fr": "Philharmonie Mieczysław Karłowicz de Szczecin"
+    },
+    "credits": {
+      "pl": [
+        "gość specjalny – Lena Maruchacz"
+      ],
+      "en": [
+        "special guest – Lena Maruchacz"
+      ],
+      "fr": [
+        "invitée spéciale – Lena Maruchacz"
+      ]
+    },
+    "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show"
   }
 ]
