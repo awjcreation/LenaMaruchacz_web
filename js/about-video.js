@@ -4,9 +4,9 @@
 const root=document.documentElement;
 const videoId="_SHBarVYakY";
 const words={
- pl:{title:"Filmowy portret – Lena Maruchacz",close:"Zamknij film",external:"Otwórz w YouTube"},
- en:{title:"Film portrait – Lena Maruchacz",close:"Close video",external:"Open on YouTube"},
- fr:{title:"Portrait filmé – Lena Maruchacz",close:"Fermer la vidéo",external:"Ouvrir sur YouTube"}
+ pl:{title:"Saksofonowa perfekcja | Lena Maruchacz – finalistka konkursu Młody Muzyk Roku 2026",close:"Zamknij film",external:"Otwórz w YouTube"},
+ en:{title:"Saxophone perfection | Lena Maruchacz – finalist of the Young Musician of the Year 2026 competition",close:"Close video",external:"Open on YouTube"},
+ fr:{title:"La perfection au saxophone | Lena Maruchacz – finaliste du concours Jeune Musicien de l’année 2026",close:"Fermer la vidéo",external:"Ouvrir sur YouTube"}
 };
 let dialog=null,frame=null,trigger=null,activeLang=null,player=null,apiPromise=null,session=0,orientationLocked=false,orientationPending=false;
 function language(){const l=(root.lang||"pl").toLowerCase().split("-")[0];return words[l]?l:"pl";}
@@ -55,15 +55,6 @@ function configureCaptions(lang,token){
   let done=false,started=false,attempts=0,applying=false;
   const valid=()=>token===session&&dialog.open;
   const read=(p,k)=>{try{return p.getOption("captions",k);}catch(_){return null;}};
-  function title(p){
-   try{
-    const t=typeof p.getVideoData==="function"&&p.getVideoData().title;
-    if(valid()&&typeof t==="string"&&t.trim()){
-     dialog.querySelector("#about-video-heading").textContent=t;
-     dialog.setAttribute("aria-label",t);frame.title=t;
-    }
-   }catch(_){}
-  }
   function apply(p){
    if(!valid()||done||applying||attempts>=5)return;
    applying=true;
@@ -83,7 +74,7 @@ function configureCaptions(lang,token){
     }
    }catch(_){}finally{applying=false;}
   }
-  function check(e){if(!valid())return;title(e.target);apply(e.target);}
+  function check(e){if(!valid())return;apply(e.target);}
   player=new YT.Player(frame,{events:{
    onReady:check,
    onApiChange:check,
@@ -136,7 +127,7 @@ function open(link){
  if(!dialog)dialog=create();
  if(dialog.open)return;
  const lang=language(),w=words[lang];trigger=link;activeLang=lang;const token=++session;
- dialog.querySelector("h2").textContent="";dialog.setAttribute("aria-label",w.title);
+ dialog.querySelector("h2").textContent=w.title;dialog.setAttribute("aria-label",w.title);
  dialog.querySelector(".about-video-close").setAttribute("aria-label",w.close);
  dialog.querySelector(".about-video-status").textContent="";
  dialog.querySelector(".about-video-footer a").textContent=w.external+" ↗";
