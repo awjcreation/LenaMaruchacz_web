@@ -30,21 +30,66 @@ function getAPI(){
  }).catch(e=>{apiPromise=null;throw e;});
  return apiPromise;
 }
+/* YouTube exposes track selection on some players, but it is not a
+ * guaranteed public API. Always retain native CC controls and URL preferences. */
+function chooseCaption(lang,tracks,translations){
+ const code=t=>String(t&&t.languageCode||"").toLowerCase().split("-")[0];
+ const all=Array.isArray(tracks)?tracks.filter(t=>code(t)):[];
+ const translated=Array.isArray(translations)?translations:[];
+ const preferred=all.find(t=>code(t)===lang);
+ if(preferred)return {languageCode:preferred.languageCode,...(preferred.kind?{kind:preferred.kind}:{})};
+ const source=all.find(t=>code(t)==="pl")||all[0];
+ const trans=translated.find(t=>code(t)===lang);
+ if(source&&trans&&source.isTranslatable!==false)return {languageCode:source.languageCode,...(source.kind?{kind:source.kind}:{}),translationLanguage:{languageCode:trans.languageCode}};
+ if(lang==="fr"){
+  const en=all.find(t=>code(t)==="en");
+  if(en)return {languageCode:en.languageCode,...(en.kind?{kind:en.kind}:{})};
+  const enTrans=translated.find(t=>code(t)==="en");
+  if(source&&enTrans&&source.isTranslatable!==false)return {languageCode:source.languageCode,...(source.kind?{kind:source.kind}:{}),translationLanguage:{languageCode:enTrans.languageCode}};
+ }
+ return null;
+}
 function configureCaptions(lang,token){
- // Best effort: YouTube does not document a force-off policy.
- if(lang!=="pl")return;
  getAPI().then(YT=>{
   if(token!==session||!dialog.open||!frame)return;
-  let applied=false,started=false;
-  function off(e,initial){
-   if(applied||token!==session||!dialog.open)return;
-   try{const p=e.target;if(typeof p.unloadModule!=="function")return;
-    if(!initial&&typeof p.getOptions==="function"&&!p.getOptions().includes("captions"))return;
-    applied=true;p.unloadModule("captions");
-   }catch(_){applied=false;}
+  let done=false,started=false,attempts=0,applying=false;
+  const valid=()=>token===session&&dialog.open;
+  const read=(p,k)=>{try{return p.getOption("captions",k);}catch(_){return null;}};
+  function title(p){
+   try{
+    const t=typeof p.getVideoData==="function"&&p.getVideoData().title;
+    if(valid()&&typeof t==="string"&&t.trim()){
+     dialog.querySelector("#about-video-heading").textContent=t;
+     dialog.setAttribute("aria-label",t);frame.title=t;
+    }
+   }catch(_){}
   }
-  player=new YT.Player(frame,{events:{onReady:e=>off(e,false),onApiChange:e=>{if(!started)off(e,false);},onStateChange:e=>{if(e.data===1&&!started){off(e,true);started=true;}}}});
- }).catch(()=>{});
+  function apply(p){
+   if(!valid()||done||applying||attempts>=5)return;
+   applying=true;
+   try{
+    const modules=typeof p.getOptions==="function"?p.getOptions():[];
+    if(!Array.isArray(modules)||!modules.includes("captions"))return;
+    attempts++;
+    if(lang==="pl"){
+     // Empty track plus a best-effort unload clears remembered captions.
+     if(typeof p.setOption==="function")try{p.setOption("captions","track",{});}catch(_){}
+     if(typeof p.unloadModule==="function")try{p.unloadModule("captions");}catch(_){}
+     done=true;return;
+    }
+    const selected=chooseCaption(lang,read(p,"tracklist"),read(p,"translationLanguages"));
+    if(selected&&typeof p.setOption==="function"){
+     p.setOption("captions","track",selected);done=true;
+    }
+   }catch(_){}finally{applying=false;}
+  }
+  function check(e){if(!valid())return;title(e.target);apply(e.target);}
+  player=new YT.Player(frame,{events:{
+   onReady:check,
+   onApiChange:check,
+   onStateChange:e=>{if(e.data===1&&!started){started=true;check(e);[300,1000,2200].forEach(ms=>setTimeout(()=>{if(valid())check(e);},ms));setTimeout(()=>{done=true;},3000);}}
+  }});
+ }).catch(()=>{/* Native YouTube player stays usable. */});
 }
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
 function fullInside(){const f=fullscreenElement();return !!(dialog&&f&&dialog.contains(f));}
@@ -79,7 +124,7 @@ function endPlayback(){
 }
 function create(){
  const d=document.createElement("dialog");
- d.className="about-video-dialog";d.setAttribute("aria-labelledby","about-video-heading");
+ d.className="about-video-dialog";d.setAttribute("aria-label",words[language()].title);
  d.innerHTML='<div class="about-video-shell"><div class="about-video-bar"><h2 id="about-video-heading"></h2><button class="about-video-full" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="about-video-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="about-video-player"></div><div class="about-video-footer"><span class="about-video-status" role="status"></span><a href="https://youtu.be/_SHBarVYakY" target="_blank" rel="noopener noreferrer"></a></div></div>';
  d.querySelector(".about-video-close").addEventListener("click",()=>d.close());
  d.querySelector(".about-video-full").addEventListener("click",toggleFullscreen);
@@ -91,7 +136,7 @@ function open(link){
  if(!dialog)dialog=create();
  if(dialog.open)return;
  const lang=language(),w=words[lang];trigger=link;activeLang=lang;const token=++session;
- dialog.querySelector("h2").textContent=w.title;
+ dialog.querySelector("h2").textContent="";dialog.setAttribute("aria-label",w.title);
  dialog.querySelector(".about-video-close").setAttribute("aria-label",w.close);
  dialog.querySelector(".about-video-status").textContent="";
  dialog.querySelector(".about-video-footer a").textContent=w.external+" ↗";

@@ -1543,7 +1543,8 @@ html.about-video-open { overflow:hidden; }
 }
 .about-video-dialog::backdrop { background:rgba(0,0,0,.82); }
 .about-video-dialog .about-video-bar { display:flex; align-items:center; justify-content:flex-end; gap:4px; padding:10px 12px; }
-.about-video-dialog .about-video-bar h2 { flex:1; min-width:0; margin:0; font-family:var(--display); font-size:clamp(16px,2.1vw,22px); line-height:1.25; font-weight:400; }
+.about-video-dialog .about-video-bar h2 { flex:1; min-width:0; margin:0; font-family:var(--display); font-size:clamp(16px,2.1vw,22px); line-height:1.25; font-weight:400; overflow-wrap:anywhere; }
+.about-video-dialog .about-video-bar h2:empty { display:none; }
 .about-video-dialog :is(.about-video-close,.about-video-full) { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:8px; border:0; background:transparent; color:#d8b98e; cursor:pointer; }
 .about-video-dialog :is(.about-video-close,.about-video-full) svg { width:24px; height:24px; }
 .about-video-dialog .about-video-player { width:100%; aspect-ratio:16/9; background:#000; }
