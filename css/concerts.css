@@ -4,10 +4,11 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 .lm-calendar .lm-empty { margin:0; padding:24px 0; border-block:1px solid var(--line-dark); }
 /* A compact date rail leaves the event title the majority of the line. */
 :is(.lm-calendar,.lm-archive) .lm-event { min-width:0; }
-:is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date) { display:grid; grid-template-columns:minmax(0, min(25%, 120px)) minmax(0,1fr); column-gap:clamp(10px,2.4vw,22px); align-items:stretch; }
+:is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date) { display:grid; grid-template-columns:minmax(0,clamp(48px,16.25%,78px)) minmax(0,1fr); column-gap:clamp(8px,2vw,18px); align-items:stretch; }
+:is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date-range), :is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date-cross-month) { grid-template-columns:minmax(0,clamp(64px,19%,92px)) minmax(0,1fr); }
 .lm-calendar .lm-upcoming { padding:24px 0; }
 .lm-calendar .lm-upcoming + .lm-upcoming { border-block-start:1px solid var(--line-dark); }
-:is(.lm-calendar,.lm-archive) .lm-date { display:flex; flex-direction:column; align-items:flex-start; gap:5px; border-inline-end:1px solid var(--line-dark); padding-inline-end:clamp(5px,1.3vw,10px); color:var(--gold); min-width:0; }
+:is(.lm-calendar,.lm-archive) .lm-date { display:flex; flex-direction:column; align-items:flex-start; gap:3.75px; border-inline-end:1px solid var(--line-dark); padding-inline-end:clamp(5px,1.3vw,10px); color:var(--gold); min-width:0; }
 :is(.lm-calendar,.lm-archive) .lm-date > span:first-child { font-family:var(--display); font-size:clamp(22px,3.8vw,38px); line-height:1.08; overflow-wrap:normal; }
 :is(.lm-calendar,.lm-archive) .lm-date time { font-size:clamp(10px,2.5vw,13px); line-height:1.3; text-transform:uppercase; overflow-wrap:normal; }
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-range > span:first-child { font-size:clamp(19px,3.2vw,32px); }
@@ -16,19 +17,20 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 .lm-calendar .lm-title .lm-title-sub { display:block; font-size:.78em; line-height:1.3; margin-top:3px; }
 .lm-calendar .lm-event-body > .lm-kicker { text-transform:none; letter-spacing:normal; font-size:var(--meta-size); font-weight:400; margin-top:3px; }
 @media (max-width:360px) {
-  :is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date) { grid-template-columns:minmax(0,27%) minmax(0,1fr); column-gap:9px; }
   :is(.lm-calendar,.lm-archive) .lm-date > span:first-child { font-size:21px; }
   :is(.lm-calendar,.lm-archive) .lm-date.lm-date-range > span:first-child { font-size:18px; }
   :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month > span:first-child { font-size:14px; }
 }
 .lm-calendar .lm-hour { font-size:13px; color:var(--concert-paper); }
-:is(.lm-calendar,.lm-archive) .lm-event-body { min-width:0; display:grid; gap:5px; overflow-wrap:anywhere; }
-:is(.lm-calendar,.lm-archive) .lm-meta { font-size:var(--meta-size); line-height:1.45; color:var(--gold); }
-:is(.lm-calendar,.lm-archive) .lm-title { font-family:var(--display); font-size:var(--heading-entry); font-weight:400; line-height:1.3; color:var(--paper); margin:0; }
-:is(.lm-calendar,.lm-archive) .lm-venue { font-size:16px; }
-:is(.lm-calendar,.lm-archive) .lm-credits { display:grid; gap:2px; margin-block:5px 0; padding-inline-start:12px; border-inline-start:1px solid var(--gold); font-size:var(--detail-size); line-height:1.45; color:var(--concert-paper); }
-:is(.lm-calendar,.lm-archive) .lm-links { display:flex; flex-wrap:wrap; gap:5px 14px; margin-top:6px; font-size:var(--meta-size); line-height:1.5; }
+:is(.lm-calendar,.lm-archive) .lm-event-body { min-width:0; display:grid; gap:3px; overflow-wrap:anywhere; }
+:is(.lm-calendar,.lm-archive) .lm-meta { font-size:calc(var(--meta-size) * .95); line-height:1.4; color:var(--gold); }
+:is(.lm-calendar,.lm-archive) .lm-title { font-family:var(--display); font-size:calc(var(--heading-entry) * .9); font-weight:400; line-height:1.25; color:var(--paper); margin:0; }
+:is(.lm-calendar,.lm-archive) .lm-venue { margin-top:2.25px; font-size:13.5px; font-weight:500; line-height:1.45; }
+:is(.lm-calendar,.lm-archive) .lm-credits { display:grid; gap:1.5px; margin-block:3.75px 0; padding-inline-start:9px; border-inline-start:1px solid var(--gold); font-size:calc(var(--detail-size) * .9); line-height:1.305; color:var(--concert-paper); }
+:is(.lm-calendar,.lm-archive) .lm-links { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:4.5px; font-size:var(--meta-size); line-height:1.4; }
 :is(.lm-calendar,.lm-archive) .lm-links a { color:var(--gold); text-decoration:none; }
+main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
+.lm-archive .lm-year:first-child > summary { padding-top:9.6px; }
 .lm-archive .lm-year + .lm-year { border-block-start:1px solid var(--line-dark); }
 .lm-archive .lm-year:last-child { border-block-end:1px solid var(--line-dark); }
 .lm-archive .lm-year > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; list-style:none; cursor:pointer; font:400 clamp(22px,3vw,32px)/1.25 var(--display); color:var(--gold); }
@@ -39,22 +41,20 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 .lm-archive .lm-year-events > .lm-event + .lm-event { border-block-start:1px solid var(--line-dark); padding-block-start:calc(var(--entry-gap) / 2); margin-block-start:calc(var(--entry-gap) / 2); }
 .portfolio .lm-backlink { display:inline-block; margin-top:12px; color:var(--gold); font-size:14px; text-underline-offset:4px; text-decoration:underline; }
 :is(.lm-calendar,.lm-archive) .lm-kicker { margin-top:4px; font-size:11px; font-weight:500; line-height:1.45; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
-:is(.lm-calendar,.lm-archive) .lm-title.lm-work-title { font-style:italic; font-size:var(--heading-entry); }
+:is(.lm-calendar,.lm-archive) .lm-title.lm-work-title { font-style:italic; }
 :is(.lm-calendar,.lm-archive) .lm-composer { font-size:13px; font-weight:500; color:var(--gold); }
-:is(.lm-calendar,.lm-archive) .lm-repertoire { display:grid; gap:3px; font-size:14px; line-height:1.45; }
-.lm-archive .lm-event-body { gap:3px; }
-.lm-archive .lm-venue { margin-top:3px; font-size:15px; font-weight:500; }
+:is(.lm-calendar,.lm-archive) .lm-repertoire { display:grid; gap:2.25px; font-size:calc(var(--detail-size) * .9); line-height:1.4; }
 
 /* Consistent artist emphasis in performance credits. */
 :is(.lm-calendar,.lm-archive) .lm-credits .lm-artist, .portfolio .concert-credit .lm-artist { font-weight:600; color:inherit; }
 
-:is(.lm-calendar,.lm-archive) .lm-context { font-size:var(--detail-size); line-height:1.45; color:var(--concert-paper); }
+:is(.lm-calendar,.lm-archive) .lm-context { font-size:calc(var(--detail-size) * .9); line-height:1.4; color:var(--concert-paper); }
 
 :is(.lm-calendar,.lm-archive) .lm-date .lm-date-main { font-family:var(--display); font-size:clamp(17px,2.8vw,28px); line-height:1.15; }
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month .lm-date-main { font-size:clamp(14px,2.2vw,23px); }
 
 /* Archive: stack the year beneath the month without widening the date rail. */
-.lm-archive .lm-date-month-year { display:inline-grid; grid-template-columns:max-content; row-gap:2px; max-inline-size:100%; align-self:flex-start; font-size:clamp(10px,2.5vw,13px); }
+.lm-archive .lm-date-month-year { display:inline-grid; grid-template-columns:max-content; row-gap:1.5px; max-inline-size:100%; align-self:flex-start; font-size:clamp(10px,2.5vw,13px); }
 .lm-archive .lm-date-year { container-type:inline-size; min-inline-size:0; inline-size:100%; line-height:1.15; }
-.lm-archive .lm-date-year > span { display:block; font-size:.62em; font-size:min(.82em,38cqi); font-variant-numeric:tabular-nums; letter-spacing:0; white-space:nowrap; }
-.lm-archive .lm-date-year-range > span { font-size:.45em; font-size:min(.82em,16cqi); }
+.lm-archive .lm-date-year > span { display:block; font-size:.66em; font-size:min(.95em,39cqi); font-variant-numeric:tabular-nums; letter-spacing:0; white-space:nowrap; }
+.lm-archive .lm-date-year-range > span { font-size:.45em; font-size:min(.95em,16cqi); }
