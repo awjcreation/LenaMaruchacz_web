@@ -1,0 +1,141 @@
+{
+  "policy": "Use the original name unless an official institution or organizer publishes a localized equivalent for the target language. Translate descriptive text, not the proper name. If no equivalent is verified, use the original.",
+  "verifiedEnglish": [
+    {
+      "name": {
+        "pl": "Polska Orkiestra Sinfonia Iuventus im. Jerzego Semkowa",
+        "en": "Jerzy Semkow Polish Sinfonia Iuventus Orchestra",
+        "fr": "Polska Orkiestra Sinfonia Iuventus im. Jerzego Semkowa"
+      },
+      "source": "https://sinfoniaiuventus.pl/en/about-us/misson"
+    },
+    {
+      "name": {
+        "pl": "Orkiestra Polskiego Radia w Warszawie",
+        "en": "Polish Radio Orchestra in Warsaw",
+        "fr": "Orkiestra Polskiego Radia w Warszawie"
+      },
+      "source": "https://www.polskieradio.pl/79/1250%2CPolish-Radio-Symphony-Orchestra"
+    },
+    {
+      "name": {
+        "pl": "Orkiestra Filharmonii Warmińsko-Mazurskiej",
+        "en": "Feliks Nowowiejski Warmian-Masurian Philharmonic Orchestra in Olsztyn",
+        "fr": "Orkiestra Filharmonii Warmińsko-Mazurskiej"
+      },
+      "source": "https://old3.filharmonia.olsztyn.pl/orkiestra/orkiestra/"
+    },
+    {
+      "name": {
+        "pl": "Orkiestra Opery i Filharmonii Podlaskiej",
+        "en": "Podlasie Opera and Philharmonic Orchestra",
+        "fr": "Orkiestra Opery i Filharmonii Podlaskiej"
+      },
+      "source": "https://www.oifp.eu/overview/?lang=en"
+    },
+    {
+      "name": {
+        "pl": "Orkiestra Filharmonii w Szczecinie",
+        "en": "Szczecin Philharmonic Symphony Orchestra",
+        "fr": "Orkiestra Filharmonii w Szczecinie"
+      },
+      "source": "https://filharmonia.szczecin.pl/en"
+    },
+    {
+      "name": {
+        "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
+        "en": "Krzysztof Penderecki European Centre for Music",
+        "fr": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego"
+      },
+      "source": "https://penderecki-center.pl/en/about"
+    },
+    {
+      "name": {
+        "pl": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego",
+        "en": "Witold Lutosławski Concert Studio of Polish Radio",
+        "fr": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego"
+      },
+      "source": "https://www2.polskieradio.pl/studio/lutoslawski_en.aspx"
+    },
+    {
+      "name": {
+        "pl": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina",
+        "en": "UMFC Concert Hall",
+        "fr": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina"
+      },
+      "source": "https://chopin.edu.pl/event-details/1599_opening-ceremony-for-the-20262027-academic-year"
+    },
+    {
+      "name": {
+        "pl": "Łazienki Królewskie",
+        "en": "Royal Łazienki",
+        "fr": "Łazienki Królewskie"
+      },
+      "source": "https://www.lazienki-krolewskie.pl/en"
+    },
+    {
+      "name": {
+        "pl": "Pałac na Wyspie, Łazienki Królewskie",
+        "en": "Palace on the Isle, Royal Łazienki",
+        "fr": "Pałac na Wyspie, Łazienki Królewskie"
+      },
+      "source": "https://www.lazienki-krolewskie.pl/en/architektura/palac-na-wyspie"
+    },
+    {
+      "name": {
+        "pl": "Filharmonia im. Mieczysława Karłowicza w Szczecinie",
+        "en": "Mieczysław Karłowicz Philharmonic in Szczecin",
+        "fr": "Filharmonia im. Mieczysława Karłowicza w Szczecinie"
+      },
+      "source": "https://filharmonia.szczecin.pl/events/1430-Sight-seeing_the_Philharmonic_in_the_new_season"
+    },
+    {
+      "name": {
+        "pl": "VII Międzynarodowy Konkurs Instrumentów Dętych i Smyczkowych FINALIS",
+        "en": "VII International Competition for Wind and String Instruments FINALIS 2025",
+        "fr": "VII Międzynarodowy Konkurs Instrumentów Dętych i Smyczkowych FINALIS"
+      },
+      "source": "https://promusica.org.pl/en/vii-miedzynarodowy-konkurs-instrumentow-detych-i-smyczkowych-finalis-2025/"
+    },
+    {
+      "name": {
+        "pl": "V Międzynarodowy Konkurs Muzyki Kameralnej KraCamera",
+        "en": "5th Edition of the International Chamber Music Competition KraCamera",
+        "fr": "V Międzynarodowy Konkurs Muzyki Kameralnej KraCamera"
+      },
+      "source": "https://www.fwsm.pl/en/competition/kracamera-2025/kracamera-2025"
+    },
+    {
+      "name": {
+        "pl": "Zimowa Akademia Muzyki",
+        "en": "Winter Music Academy",
+        "fr": "Zimowa Akademia Muzyki"
+      },
+      "source": "https://penderecki-center.pl/en/programs"
+    },
+    {
+      "name": {
+        "pl": "Edu Virtuoso VII – instrumentalne talent show",
+        "en": "Edu Virtuoso VII – Musical Talent Show",
+        "fr": "Edu Virtuoso VII – instrumentalne talent show"
+      },
+      "source": "https://filharmonia.szczecin.pl/events/2436-Edu_Virtuoso_VII__Musical_Talent_Show"
+    },
+    {
+      "name": {
+        "pl": "Warszawski Uniwersytet Medyczny",
+        "en": "Medical University of Warsaw",
+        "fr": "Warszawski Uniwersytet Medyczny"
+      },
+      "source": "https://www.wum.edu.pl/en"
+    },
+    {
+      "name": {
+        "pl": "Muzeum Historii Polski",
+        "en": "Polish History Museum",
+        "fr": "Muzeum Historii Polski"
+      },
+      "source": "https://muzhp.pl/en"
+    }
+  ]
+}
