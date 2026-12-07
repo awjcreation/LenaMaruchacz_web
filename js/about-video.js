@@ -1,8 +1,8 @@
-/* Portrait film: language-aware, on-demand YouTube dialog. */
+/* Shared, language-aware YouTube lightbox for every recording. */
 (function(){
 "use strict";
 const root=document.documentElement;
-const videoId="_SHBarVYakY";
+const portraitId="_SHBarVYakY";
 const words={
  pl:{title:"Saksofonowa perfekcja | Lena Maruchacz – finalistka konkursu Młody Muzyk Roku 2026",close:"Zamknij film",external:"Otwórz w YouTube"},
  en:{title:"Saxophone perfection | Lena Maruchacz – finalist of the Young Musician of the Year 2026 competition",close:"Close video",external:"Open on YouTube"},
@@ -10,10 +10,37 @@ const words={
 };
 let dialog=null,frame=null,trigger=null,activeLang=null,player=null,apiPromise=null,session=0,orientationLocked=false,orientationPending=false;
 function language(){const l=(root.lang||"pl").toLowerCase().split("-")[0];return words[l]?l:"pl";}
-function playerURL(lang){
- const p={autoplay:"1",playsinline:"1",hl:lang,rel:"0",fs:"1",enablejsapi:"1",origin:location.origin,cc_load_policy:lang==="pl"?"3":"1"};
- if(lang!=="pl")p.cc_lang_pref=lang;
- return "https://www.youtube-nocookie.com/embed/"+videoId+"?"+Object.entries(p).map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
+const presentation={
+ pl:{category:"PORTRET",portfolio:"PORTFOLIO",archive:"ARCHIWUM",kicker:"Młody Muzyk Roku 2026",title:"Saksofonowa perfekcja",subtitle:"Lena Maruchacz – finalistka konkursu",source:"Centrum Edukacji Artystycznej · 2:29"},
+ en:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVE",kicker:"Young Musician of the Year 2026",title:"Saxophone perfection",subtitle:"Lena Maruchacz – finalist of the competition",source:"Centrum Edukacji Artystycznej · 2:29"},
+ fr:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVES",kicker:"Jeune Musicien de l’année 2026",title:"La perfection au saxophone",subtitle:"Lena Maruchacz – finaliste du concours",source:"Centrum Edukacji Artystycznej · 2:29"}
+};
+function extractVideoId(href){
+ const short=/^https:\/\/(?:www\.)?youtu\.be\/([\w-]{11})(?:[?#\/]|$)/i.exec(href);
+ const long=/^https:\/\/(?:www\.|m\.)?youtube\.com\/watch\?([^#]*)/i.exec(href);
+ if(short)return short[1];
+ if(long){const v=/(?:^|&)v=([\w-]{11})(?:&|$)/.exec(long[1]);return v?v[1]:null;}
+ return null;
+}
+function describe(link,lang,id){
+ const p=presentation[lang],get=(node,selector)=>node?.querySelector(selector)?.textContent.trim()||"";
+ if(id===portraitId)return {...p,music:false};
+ const card=link.closest(".portfolio-item");
+ if(card){
+  const credits=Array.from(card.querySelectorAll(".concert-credit"));
+  const ensemble=credits.find(n=>/^(orkiestra|orchestra|orchestre)$/i.test(get(n,".concert-role")));
+  const selected=[credits[0],ensemble||credits[1]].filter(Boolean).filter((n,i,a)=>a.indexOf(n)===i);
+  const names=selected.map(n=>n.textContent.trim().replace(/^.*?\s+[–—]\s+/,""));
+  return {category:p.portfolio,kicker:get(card,".concert-composer"),title:get(card,".concert-work")||link.textContent.trim(),subtitle:names.join(" · "),source:[get(card,".concert-date"),get(card,".concert-place")].filter(Boolean).join(" · "),music:true};
+ }
+ const event=link.closest(".lm-event");
+ const detail=(link.getAttribute("aria-label")||"").split(" · ").slice(1).join(" · ");
+ return {category:p.archive,kicker:get(event,".lm-composer"),title:detail||get(event,".lm-title")||link.textContent.trim(),subtitle:get(event,".lm-title")===detail?"":get(event,".lm-title"),source:[get(event,".lm-meta"),get(event,".lm-venue")].filter(Boolean).join(" · "),music:true};
+}
+function playerURL(id,lang,captions){
+ const p={autoplay:"1",playsinline:"1",hl:lang,rel:"0",fs:"1",enablejsapi:"1",origin:location.origin,cc_load_policy:captions==="pl"?"3":"1"};
+ if(captions!=="pl")p.cc_lang_pref=captions;
+ return "https://www.youtube-nocookie.com/embed/"+id+"?"+Object.entries(p).map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
 }
 const fullWords={pl:["Pełny ekran","Wyjdź z pełnego ekranu","Użyj przycisku pełnego ekranu w odtwarzaczu YouTube."],en:["Full screen","Exit full screen","Use the fullscreen button in the YouTube player."],fr:["Plein écran","Quitter le plein écran","Utilisez le bouton plein écran du lecteur YouTube."]};
 function getAPI(){
@@ -92,16 +119,17 @@ function tryLandscape(){
 }
 function syncFullscreen(){
  if(!dialog)return;
- const full=fullInside(),w=fullWords[activeLang||language()],b=dialog.querySelector(".about-video-full");
+ const full=fullInside(),w=fullWords[activeLang||language()],b=dialog.querySelector(".site-video-full");
  b.setAttribute("aria-label",w[full?1:0]);b.title=w[full?1:0];b.setAttribute("aria-pressed",String(full));
+ b.querySelector("path").setAttribute("d",full?"M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5":"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5");
  if(full)tryLandscape();else unlockOrientation();
 }
 async function toggleFullscreen(){
- const w=fullWords[activeLang||language()],status=dialog.querySelector(".about-video-status");
+ const w=fullWords[activeLang||language()],status=dialog.querySelector(".site-video-status");
  status.textContent="";
  try{
   if(fullInside()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document);return;}
-  const s=dialog.querySelector(".about-video-shell"),request=s.requestFullscreen||s.webkitRequestFullscreen;
+  const s=dialog.querySelector(".site-video-shell"),request=s.requestFullscreen||s.webkitRequestFullscreen;
   if(!request)throw new Error("Fullscreen unavailable");
   await request.call(s);syncFullscreen();
  }catch(_){status.textContent=w[2];}
@@ -115,30 +143,33 @@ function endPlayback(){
 }
 function create(){
  const d=document.createElement("dialog");
- d.className="about-video-dialog";d.setAttribute("aria-label",words[language()].title);
- d.innerHTML='<div class="about-video-shell"><div class="about-video-bar"><h2 id="about-video-heading"></h2><button class="about-video-full" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="about-video-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="about-video-player"></div><div class="about-video-footer"><span class="about-video-status" role="status"></span><a href="https://youtu.be/_SHBarVYakY" target="_blank" rel="noopener noreferrer"></a></div></div>';
- d.querySelector(".about-video-close").addEventListener("click",()=>d.close());
- d.querySelector(".about-video-full").addEventListener("click",toggleFullscreen);
+ d.className="site-video-dialog";d.setAttribute("aria-label",words[language()].title);
+ d.innerHTML='<div class="site-video-shell"><div class="site-video-bar"><span class="site-video-category"></span><button class="site-video-full" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="site-video-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="site-video-player"></div><div class="site-video-meta"><div class="site-video-kicker"></div><h2 class="site-video-title"></h2><div class="site-video-subtitle"></div><div class="site-video-source"></div></div><div class="site-video-footer"><span class="site-video-status" role="status"></span><a target="_blank" rel="noopener noreferrer"></a></div></div>';
+ d.querySelector(".site-video-close").addEventListener("click",()=>d.close());
+ d.querySelector(".site-video-full").addEventListener("click",toggleFullscreen);
  d.addEventListener("click",e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});
- d.addEventListener("close",()=>{if(d.open)return;endPlayback();root.classList.remove("about-video-open");const previous=trigger;trigger=null;activeLang=null;if(previous&&previous.isConnected)previous.focus({preventScroll:true});});
+ d.addEventListener("close",()=>{if(d.open)return;endPlayback();root.classList.remove("site-video-open");const previous=trigger;trigger=null;activeLang=null;if(previous&&previous.isConnected)previous.focus({preventScroll:true});});
  document.body.appendChild(d);return d;
 }
-function open(link){
+function open(link,id){
  if(!dialog)dialog=create();
  if(dialog.open)return;
- const lang=language(),w=words[lang];trigger=link;activeLang=lang;const token=++session;
- dialog.querySelector("h2").textContent=w.title;dialog.setAttribute("aria-label",w.title);
- dialog.querySelector(".about-video-close").setAttribute("aria-label",w.close);
- dialog.querySelector(".about-video-status").textContent="";
- dialog.querySelector(".about-video-footer a").textContent=w.external+" ↗";
- frame=document.createElement("iframe");frame.title=w.title;frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";frame.src=playerURL(lang);
- dialog.querySelector(".about-video-player").replaceChildren(frame);
- try{dialog.showModal();root.classList.add("about-video-open");syncFullscreen();configureCaptions(lang,token);}catch(e){frame.remove();frame=null;trigger=null;activeLang=null;window.location.assign(link.href);}
+ const lang=language(),w=words[lang],info=describe(link,lang,id),captions=info.music?"pl":lang;trigger=link;activeLang=lang;const token=++session;
+ ["category","kicker","title","subtitle","source"].forEach(k=>{dialog.querySelector(".site-video-"+k).textContent=info[k]||"";});
+ dialog.querySelector(".site-video-title").classList.toggle("is-music",info.music);
+ dialog.setAttribute("aria-label",[info.kicker,info.title,info.subtitle].filter(Boolean).join(" – "));
+ dialog.querySelector(".site-video-close").setAttribute("aria-label",w.close);
+ dialog.querySelector(".site-video-status").textContent="";
+ const external=dialog.querySelector(".site-video-footer a");external.href=link.href;external.textContent=w.external+" ↗";
+ frame=document.createElement("iframe");frame.title=info.title;frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";frame.src=playerURL(id,lang,captions);
+ dialog.querySelector(".site-video-player").replaceChildren(frame);
+ try{dialog.showModal();root.classList.add("site-video-open");syncFullscreen();configureCaptions(captions,token);}catch(e){frame.remove();frame=null;trigger=null;activeLang=null;window.location.assign(link.href);}
 }
 document.addEventListener("click",e=>{
- const a=e.target.closest("#about a.about-video-trigger");
+ const a=e.target.closest("#about a.about-video-trigger,#portfolio a.recording,#concert-archive .lm-links a[aria-label],#concert-upcoming-list .lm-links a[aria-label]");
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!window.HTMLDialogElement||typeof HTMLDialogElement.prototype.showModal!=="function")return;
- e.preventDefault();open(a);
+ const id=extractVideoId(a.href);if(!id)return;
+ e.preventDefault();open(a,id);
 });
 document.addEventListener("fullscreenchange",syncFullscreen);
 document.addEventListener("webkitfullscreenchange",syncFullscreen);
