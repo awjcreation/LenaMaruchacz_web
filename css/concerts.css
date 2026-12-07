@@ -33,3 +33,5 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 
 /* Consistent artist emphasis in performance credits. */
 :is(.lm-calendar,.lm-archive) .lm-credits .lm-artist, .portfolio .concert-credit .lm-artist { font-weight:600; color:inherit; }
+
+:is(.lm-calendar,.lm-archive) .lm-context { font-size:var(--detail-size); line-height:1.45; color:var(--concert-paper); }

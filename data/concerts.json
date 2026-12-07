@@ -45,7 +45,12 @@
         "recording-lrKtxJTXiU8",
         "Lubowicz – The Power of Life"
       ]
-    ]
+    ],
+    "context": {
+      "pl": "Koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego",
+      "en": "Zenon Brzewski Secondary Music School graduation concert",
+      "fr": "Concert de fin d’études de l’École secondaire de musique Zenon Brzewski"
+    }
   },
   {
     "id": "scholarship-2026",
@@ -160,7 +165,12 @@
         "decruck-sonate",
         "Decruck – Sonate en ut dièse"
       ]
-    ]
+    ],
+    "context": {
+      "pl": "Koncert stypendystów Funduszu ZDOLNI w ramach cyklu „Młodzi ZDOLNI”",
+      "en": "Concert by ZDOLNI Fund scholarship recipients in the “Młodzi ZDOLNI” series",
+      "fr": "Concert des boursiers du fonds ZDOLNI dans le cadre du cycle « Młodzi ZDOLNI »"
+    }
   },
   {
     "id": "mokotonalia-2025",
@@ -384,7 +394,11 @@
       "en": "Warsaw, Poland",
       "fr": "Varsovie, Pologne"
     },
-    "venue": "Nowa Miodowa",
+    "venue": {
+      "pl": "sala koncertowa Nowa Miodowa",
+      "en": "Nowa Miodowa Concert Hall",
+      "fr": "salle de concert Nowa Miodowa"
+    },
     "repertoire": [
       {
         "composer": "André Waignein",
