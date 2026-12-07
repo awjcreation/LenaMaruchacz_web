@@ -1,11 +1,11 @@
 /* Editorial section titles — portrait and heading above full-width text. */
 main > section.section .section-title {
- position:relative; padding-bottom:1px; margin:0 0 20.4px;
+ position:relative; padding-bottom:1px; margin:0 0 30px;
  border-bottom:1px solid var(--line-gold);
 }
 .about .inner,.biography .inner {
  display:grid; grid-template-columns:minmax(0,54%) minmax(0,1fr);
- column-gap:0; row-gap:30px; align-items:end;
+ column-gap:0; row-gap:40px; align-items:end;
  grid-template-rows:auto minmax(min-content,1fr); flex:1 0 auto;
 }
 .about .about-portrait {

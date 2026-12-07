@@ -30,8 +30,9 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 :is(.lm-calendar,.lm-archive) .lm-credits { display:grid; gap:1.5px; margin-block:3.75px 0; padding-inline-start:9px; border-inline-start:1px solid var(--gold); font-size:calc(var(--detail-size) * .9); line-height:1.305; color:var(--concert-paper); }
 :is(.lm-calendar,.lm-archive) .lm-links { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:4.5px; font-size:var(--meta-size); line-height:1.4; }
 :is(.lm-calendar,.lm-archive) .lm-links a { color:var(--gold); text-decoration:none; }
-main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
-.lm-archive .lm-year:first-child > summary { padding-top:9.6px; }
+/* The archive shares the standard section-title margin; do not add a second top gap. */
+.lm-archive .lm-year:first-child > summary { padding-top:0; }
+.lm-calendar .lm-content > h3:not(.section-title) { margin-bottom:10px; }
 .lm-archive .lm-year + .lm-year { border-block-start:1px solid var(--line-dark); }
 .lm-archive .lm-year:last-child { border-block-end:1px solid var(--line-dark); }
 .lm-archive .lm-year > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; list-style:none; cursor:pointer; font:400 clamp(22px,3vw,32px)/1.25 var(--display); color:var(--gold); }
