@@ -220,14 +220,15 @@ main > section.section { --section-accent:var(--gold-on-light); --section-rule:v
 main > section:is(.competitions,.portfolio,.lm-calendar,.lm-archive,.contact) { --section-accent:var(--gold); --section-rule:var(--line-dark); }
 main > section:is(.about,.masterclasses) { background:var(--paper-alt); color:var(--ink); }
 main > section:is(.biography,.scholarships,.downloads) { background:var(--paper); color:var(--ink); }
+main > section:is(.masterclasses,.scholarships) { --entry-meta-color:#705337; }
 main > section:is(.competitions,.portfolio) { background:var(--wine); color:var(--concert-paper); }
 main > section.section p:not([class]),.about .about-copy > p:first-child,.downloads .inner > div > p:first-of-type,.contact p.contact-intro,.contact p.contact-press { font-family:var(--ui); font-size:var(--body-size); line-height:1.55; font-weight:400; }
 main > section.section .section-title { border-bottom-color:var(--section-rule); }
 .editorial-list { display:grid; gap:var(--entry-gap); }
-main > section.section .editorial-entry { display:grid; gap:5px; margin:0; min-width:0; font:400 var(--detail-size)/1.5 var(--ui); }
-.editorial-entry .entry-kicker { color:var(--section-accent); font:500 var(--meta-size)/1.4 var(--ui); letter-spacing:.075em; text-transform:uppercase; }
-.editorial-entry .entry-title { font:400 var(--heading-entry)/1.25 var(--display); color:inherit; overflow-wrap:anywhere; }
-.editorial-entry .entry-meta { color:var(--section-accent); font:400 var(--meta-size)/1.45 var(--ui); overflow-wrap:anywhere; }
+main > section.section .editorial-entry { display:grid; gap:2px; margin:0; min-width:0; font:400 var(--detail-size)/1.5 var(--ui); }
+.editorial-entry .entry-kicker { margin-bottom:3px; color:var(--section-accent); font:500 var(--meta-size)/1.4 var(--ui); letter-spacing:.075em; text-transform:uppercase; }
+.editorial-entry .entry-title { font:400 calc(var(--heading-entry) * .92)/1.25 var(--display); color:inherit; overflow-wrap:anywhere; }
+.editorial-entry .entry-meta { color:var(--entry-meta-color,var(--section-accent)); font:400 var(--meta-size)/1.45 var(--ui); overflow-wrap:anywhere; }
 .editorial-entry .entry-detail { font:400 var(--detail-size)/1.55 var(--ui); }
 .editorial-entry a { color:inherit; text-decoration:none; text-underline-offset:.18em; }
 .editorial-entry a:hover,.editorial-entry a:focus-visible { text-decoration:underline; }
