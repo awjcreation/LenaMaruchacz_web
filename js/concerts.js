@@ -116,7 +116,7 @@ function syncHeroDrawer(events,lang,today){
  add("hero-concert-date",heroDate(event,lang),"time").dateTime=event.date;
  add("hero-concert-name",name);
  add("hero-concert-meta",[subtitle,get(event.venue),get(event.place)].filter(Boolean).join(" · "));
- details.replaceChildren(heading,...nodes);
+ details.replaceChildren(...nodes);
  setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;positionHeroDrawer();scheduleHeroDrawer();
 }
 document.addEventListener("click",e=>{
