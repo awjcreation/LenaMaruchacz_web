@@ -57,7 +57,7 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 
 /* Hero: horizontal concert drawer, flush with the left edge. */
 .hero .hero-concert-drawer {
-  --concert-tab-width:76px;
+  --concert-tab-width:62px;
   --concert-tab-height:44px;
   --concert-banner-width:min(92vw,1180px);
   position:absolute; inset-inline-start:0;
@@ -108,11 +108,11 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
   border:0; background:transparent; color:var(--gold); cursor:pointer; text-decoration:none;
 }
 .hero .hero-concert-all:focus-visible,.hero .hero-concert-toggle:focus-visible { outline-offset:-4px; }
-.hero .hero-concert-icon { display:block; width:21px; height:21px; }
-.hero .hero-concert-chevron { display:block; width:9px; height:15px; transition:transform 300ms ease; }
+.hero .hero-concert-icon { display:block; width:24px; height:24px; }
+.hero .hero-concert-chevron { display:block; width:11px; height:18px; transition:transform 300ms ease; }
 .hero .hero-concert-drawer.is-open .hero-concert-chevron { transform:rotate(180deg); }
 @media (min-width:650px) {
-  .hero .hero-concert-drawer { --concert-tab-width:88px; }
+  .hero .hero-concert-drawer { --concert-tab-width:68px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .hero .hero-concert-drawer,.hero .hero-concert-heading,.hero .hero-concert-chevron { transition:none; }
