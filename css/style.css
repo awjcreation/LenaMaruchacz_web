@@ -1532,31 +1532,37 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 #navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:2px; }
 #navigation .portfolio-subnav em { font-style:italic; }
 
-/* Film portrait — native modal, separate from the About grid. */
-html.about-video-open { overflow:hidden; }
-.about-video-dialog {
+/* Unified film player — shared by portrait, portfolio and concert archive. */
+html.site-video-open { overflow:hidden; }
+.site-video-dialog {
  box-sizing:border-box; position:fixed; inset:0; margin:auto; padding:0;
- width:min(920px,calc(100vw - 24px),calc((100dvh - 120px) * 1.7778)); min-width:min(280px,calc(100vw - 24px));
- max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); overflow:auto;
- border:1px solid #b29872; border-radius:0; background:#141311; color:#f4f0e9;
+ width:min(920px,calc(100vw - 24px),max(320px,calc((100dvh - 200px) * 1.7778)));
+ min-width:min(280px,calc(100vw - 24px)); max-width:calc(100vw - 24px);
+ max-height:calc(100dvh - 24px); overflow:auto;
+ border:1px solid rgba(178,152,114,.72); border-radius:0; background:#141311; color:#f4f0e9;
  font-family:var(--ui); box-shadow:0 12px 48px rgba(0,0,0,.4);
 }
-.about-video-dialog::backdrop { background:rgba(0,0,0,.82); }
-.about-video-dialog .about-video-bar { display:flex; align-items:center; justify-content:flex-end; gap:4px; padding:10px 12px; }
-.about-video-dialog .about-video-bar h2 { flex:1; min-width:0; margin:0; font-family:var(--display); font-size:clamp(16px,2.1vw,22px); line-height:1.25; font-weight:400; overflow-wrap:anywhere; }
-.about-video-dialog .about-video-bar h2:empty { display:none; }
-.about-video-dialog :is(.about-video-close,.about-video-full) { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:8px; border:0; background:transparent; color:#d8b98e; cursor:pointer; }
-.about-video-dialog :is(.about-video-close,.about-video-full) svg { width:24px; height:24px; }
-.about-video-dialog .about-video-player { width:100%; aspect-ratio:16/9; background:#000; }
-.about-video-dialog .about-video-player iframe { display:block; width:100%; height:100%; border:0; }
-.about-video-dialog .about-video-footer { padding:9px 12px; text-align:right; font-size:13px; }
-.about-video-dialog .about-video-footer a { color:#d8b98e; text-decoration:underline; text-underline-offset:.18em; }
-.about-video-dialog :is(button,a):focus-visible { outline:2px solid #d8b98e; outline-offset:2px; }
-
-/* Fullscreen applies to the shell, not the dialog. */
-.about-video-dialog .about-video-shell:fullscreen { display:grid; grid-template-rows:auto minmax(0,1fr) auto; width:100%; height:100%; background:#000; }
-.about-video-dialog .about-video-shell:-webkit-full-screen { display:grid; grid-template-rows:auto minmax(0,1fr) auto; width:100%; height:100%; background:#000; }
-.about-video-dialog .about-video-shell:fullscreen .about-video-player { aspect-ratio:auto; min-height:0; }
-.about-video-dialog .about-video-shell:-webkit-full-screen .about-video-player { aspect-ratio:auto; min-height:0; }
-.about-video-dialog .about-video-status { display:block; font-size:12px; color:#d8b98e; }
-.about-video-dialog .about-video-status:empty { display:none; }
+.site-video-dialog::backdrop { background:rgba(0,0,0,.88); }
+.site-video-dialog .site-video-bar { display:flex; align-items:center; gap:0; padding:0 8px 0 14px; }
+.site-video-dialog .site-video-category { flex:1; min-width:0; color:#d8b98e; font-size:clamp(10px,1.3vw,12px); letter-spacing:.12em; font-weight:500; line-height:1.3; }
+.site-video-dialog :is(.site-video-close,.site-video-full) { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:10px; border:0; background:transparent; color:#d8b98e; cursor:pointer; }
+.site-video-dialog :is(.site-video-close,.site-video-full) svg { width:20px; height:20px; }
+.site-video-dialog .site-video-player { width:100%; aspect-ratio:16/9; background:#000; }
+.site-video-dialog .site-video-player iframe { display:block; width:100%; height:100%; border:0; }
+.site-video-dialog .site-video-meta { display:grid; gap:4px; padding:14px 14px 12px; }
+.site-video-dialog .site-video-kicker { color:#d8b98e; font-size:clamp(12px,1.5vw,15px); line-height:1.35; }
+.site-video-dialog .site-video-title { margin:0; font-family:var(--display); font-size:clamp(21px,3vw,32px); line-height:1.2; font-weight:400; overflow-wrap:anywhere; }
+.site-video-dialog .site-video-title.is-music { font-style:italic; }
+.site-video-dialog .site-video-subtitle { color:#e0d9ce; font-size:clamp(12px,1.6vw,15px); line-height:1.4; overflow-wrap:anywhere; }
+.site-video-dialog .site-video-source { color:#b5aa9a; font-size:clamp(11px,1.3vw,13px); line-height:1.4; overflow-wrap:anywhere; }
+.site-video-dialog :is(.site-video-kicker,.site-video-subtitle,.site-video-source,.site-video-status):empty { display:none; }
+.site-video-dialog .site-video-footer { margin:0 14px; padding:8px 0 10px; border-top:1px solid rgba(178,152,114,.28); text-align:right; font-size:12px; line-height:1.4; }
+.site-video-dialog .site-video-footer a { color:#d8b98e; text-decoration:underline; text-underline-offset:.18em; }
+.site-video-dialog .site-video-status { display:block; color:#d8b98e; }
+.site-video-dialog :is(button,a):focus-visible { outline:2px solid #d8b98e; outline-offset:2px; }
+/* Native fullscreen: film only, with a small exit control; no new iframe. */
+.site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) { position:relative; display:grid; grid-template-rows:minmax(0,1fr); width:100%; height:100%; background:#000; }
+.site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) .site-video-player { aspect-ratio:auto; min-height:0; height:100%; }
+.site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) :is(.site-video-category,.site-video-close,.site-video-meta,.site-video-footer) { display:none; }
+.site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) .site-video-bar { position:absolute; z-index:2; top:env(safe-area-inset-top,0px); right:env(safe-area-inset-right,0px); padding:0; }
+.site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) .site-video-full { background:rgba(0,0,0,.55); }
