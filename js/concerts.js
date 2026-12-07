@@ -82,13 +82,13 @@ function heroDate(event,lang){
  }
  return typeof format.formatRange==="function"?format.formatRange(start,end):format.format(start)+" – "+format.format(end);
 }
-/* Position relative to the actual artist identity, not viewport height. */
+/* Anchor both drawer states above the motto, never move the original hero. */
 function positionHeroDrawer(){
- const drawer=document.querySelector(".hero-concert-drawer"),identity=document.querySelector(".hero .hero-identity");
- if(!drawer||drawer.hidden||!identity||!drawer.offsetParent)return;
- const parent=drawer.offsetParent.getBoundingClientRect(),label=identity.getBoundingClientRect();
- const top=Math.max(0,Math.min(label.bottom-parent.top+14,parent.height-46));
- drawer.style.setProperty("--concert-drawer-position",top+"px");
+ const drawer=document.querySelector(".hero-concert-drawer"),quote=document.querySelector(".hero .motto");
+ if(!drawer||drawer.hidden||!quote||!drawer.offsetParent)return;
+ const parent=drawer.offsetParent.getBoundingClientRect(),label=quote.getBoundingClientRect();
+ const bottom=Math.max(0,parent.bottom-label.top+12);
+ drawer.style.setProperty("--concert-drawer-bottom",bottom+"px");
 }
 let drawerLayoutFrame=0;
 function scheduleHeroDrawer(){
@@ -99,8 +99,8 @@ window.addEventListener("lena-layout-change",scheduleHeroDrawer);
 window.addEventListener("lena-refresh-reveal",scheduleHeroDrawer);
 if("ResizeObserver" in window){
  const drawerObserver=new ResizeObserver(scheduleHeroDrawer);
- const identity=document.querySelector(".hero .hero-identity"),hero=document.querySelector(".hero");
- if(identity)drawerObserver.observe(identity);if(hero)drawerObserver.observe(hero);
+ const quote=document.querySelector(".hero .motto"),hero=document.querySelector(".hero");
+ if(quote)drawerObserver.observe(quote);if(hero)drawerObserver.observe(hero);
 }
 if(document.fonts)document.fonts.ready.then(scheduleHeroDrawer);
 function syncHeroDrawer(events,lang,today){
@@ -115,10 +115,10 @@ function syncHeroDrawer(events,lang,today){
  if(event.id==="andorra-saxfest-2027"){name="Andorra Sax Fest";subtitle="XIII Solo Competition 2027";}
  const nodes=[],add=(cls,value,tag="span")=>{if(!value)return;const el=document.createElement(tag);el.className=cls;el.textContent=value;nodes.push(el);return el;};
  add("hero-concert-date",heroDate(event,lang),"time").dateTime=event.date;
- add("hero-concert-name",name);add("hero-concert-subtitle",subtitle);
- add("hero-concert-place",[get(event.venue),get(event.place)].filter(Boolean).join(" · "));
+ add("hero-concert-name",name);
+ add("hero-concert-meta",[subtitle,get(event.venue),get(event.place)].filter(Boolean).join(" · "));
  details.replaceChildren(...nodes);
- setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;scheduleHeroDrawer();
+ setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;positionHeroDrawer();scheduleHeroDrawer();
 }
 document.addEventListener("click",e=>{
  const drawer=document.querySelector(".hero-concert-drawer");if(!drawer||drawer.hidden)return;
