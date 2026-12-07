@@ -7,8 +7,8 @@ const d=dict[lang]||dict.pl, get=v=>typeof v==="string"?v:(v&&v[lang])||"", esc=
 function dateRail(e,up){
  const a=e.date||"",b=e.endDate||"",p=a.split("-").map(Number);
  if(!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(a))return "";
- const month=(s,withYear)=>{const q=s.split("-").map(Number);return new Intl.DateTimeFormat(locale,{month:"short",...(withYear?{year:"numeric"}:{}),timeZone:"UTC"}).format(new Date(Date.UTC(q[0],q[1]-1,1)));};
- const shortDay=s=>new Intl.DateTimeFormat(locale,{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
+ const month=(s,withYear)=>{const q=s.split("-").map(Number);if(lang==="pl"&&s.length===10&&q[1]===5)return "maja"+(withYear?" "+q[0]:"");return new Intl.DateTimeFormat(locale,{month:"short",...(withYear?{year:"numeric"}:{}),timeZone:"UTC"}).format(new Date(Date.UTC(q[0],q[1]-1,1)));};
+ const shortDay=s=>lang==="pl"&&s.slice(5,7)==="05"?Number(s.slice(8))+" maja":new Intl.DateTimeFormat(locale,{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
  const range=a.length===10&&/^\d{4}-\d{2}-\d{2}$/.test(b)&&a!==b,cross=range&&a.slice(0,7)!==b.slice(0,7);
  const main=a.length===4?a:a.length===7?month(a,false):range?(cross?shortDay(a)+" – "+shortDay(b):p[2]+"–"+Number(b.slice(8))):String(p[2]);
  const sub=a.length===10?(cross?(up?(a.slice(0,4)===b.slice(0,4)?a.slice(0,4):a.slice(0,4)+"–"+b.slice(0,4)):""):month(a,up)):a.length===7&&up?a.slice(0,4):"";
