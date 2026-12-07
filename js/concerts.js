@@ -62,7 +62,7 @@ function syncPortfolio(records,lang){
 }
 
 /* Same event source and expiry rule as the calendar. */
-const heroWords={pl:["Najbliższy występ","Pełne kalendarium"],en:["Next performance","Full calendar"],fr:["Prochain concert","Calendrier complet"]};
+const heroWords={pl:["Najbliższy występ","Kalendarium"],en:["Next performance","Calendar"],fr:["Prochain concert","Calendrier"]};
 function setHeroDrawer(drawer,open){
  if(!drawer)return;
  drawer.classList.toggle("is-open",open);
