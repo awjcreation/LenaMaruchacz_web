@@ -1,7 +1,9 @@
-LENA MARUCHACZ — CONTEMPORARY CLASSICAL EDITORIAL
+LENA MARUCHACZ — MODERN CLASSICAL
 
-Edytuj content/pl i content/en (UTF-8) oraz data/site.json. Uruchom python build.py (Python 3), aby wygenerować index.html, en.html i lena-maruchacz.vcf. Publikuj na GitHub Pages z katalogu głównego main. Nie edytuj wygenerowanych plików ręcznie.
-
-CSS: css/style.css; po zmianie stylów zaktualizuj parametr v w build.py i wygeneruj strony. JS: js/main.js. Zdjęcia pozostają w assets. W3.CSS i Google Fonts są zasobami zewnętrznymi.
-
-Dane kontaktowe i social media są wspólne dla obu języków. Pusty telefon jest wyświetlany jako +48 XXX XXX XXX, bez aktywnego linku. Adres e-mail wymaga potwierdzenia. Konkursy i kursy wymagają rzeczywistych danych. Zweryfikuj linki, prawa do zdjęć i działanie w przeglądarkach przed publikacją.
+Jedyna aktualna wersja: gałąź main, katalog główny.
+PL: index.html; FR: fr.html; EN: en.html.
+CSS: css/style.css; JS: js/main.js i js/downloads.js; zdjęcia: assets/.
+Katalog preview zawiera tylko przekierowania zachowujące dawne adresy.
+GitHub Pages: wybierz gałąź main i katalog / (root).
+Edytuj aktualne pliki HTML bezpośrednio; dawny generator build.py nie odtwarza obecnej wersji i został wycofany. Katalogi content/ oraz data/ pozostają materiałem referencyjnym z poprzedniej struktury, nie są źródłem generowania aktualnych stron.
+Po zmianie CSS lub JS zaktualizuj parametr wersji w trzech stronach. Sprawdź spójność CSS oraz wszystkie wersje językowe.
