@@ -50,6 +50,11 @@
       "pl": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego",
       "en": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego",
       "fr": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego"
+    },
+    "urlLabel": {
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
     }
   },
   {
@@ -71,6 +76,11 @@
       "fr": [
         "Lena Maruchacz"
       ]
+    },
+    "urlLabel": {
+      "pl": "Relacja z wydarzenia",
+      "en": "Event report",
+      "fr": "Compte rendu de l’événement"
     }
   },
   {
@@ -126,7 +136,12 @@
           "fr": "Annonce de l’orchestre"
         }
       }
-    ]
+    ],
+    "urlLabel": {
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
+    }
   },
   {
     "id": "zdolni-2025",
@@ -294,6 +309,11 @@
       "fr": [
         "Lena Maruchacz"
       ]
+    },
+    "urlLabel": {
+      "pl": "Relacja z wydarzenia",
+      "en": "Event report",
+      "fr": "Compte rendu de l’événement"
     }
   },
   {
@@ -329,7 +349,12 @@
       "en": "Performance date to be confirmed",
       "fr": "Date de la prestation à confirmer"
     },
-    "url": "https://dithmarscher-musikschule.de/veranstaltungen/detail/benefizkonzert-des-inner-wheel-club-dithmarschen-und-des-rotary-club-heide"
+    "url": "https://dithmarscher-musikschule.de/veranstaltungen/detail/benefizkonzert-des-inner-wheel-club-dithmarschen-und-des-rotary-club-heide",
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "conference",
@@ -360,7 +385,12 @@
       "en": "Polish History Museum",
       "fr": "Muzeum Historii Polski"
     },
-    "url": "https://www.gov.pl/web/cea/konferencja-dodajmy-uczniom-skrzydel-program"
+    "url": "https://www.gov.pl/web/cea/konferencja-dodajmy-uczniom-skrzydel-program",
+    "urlLabel": {
+      "pl": "Program konferencji",
+      "en": "Conference programme",
+      "fr": "Programme de la conférence"
+    }
   },
   {
     "id": "medical",
@@ -477,7 +507,12 @@
           "fr": "Programme / annonce"
         }
       }
-    ]
+    ],
+    "urlLabel": {
+      "pl": "Relacja z wydarzenia",
+      "en": "Event report",
+      "fr": "Compte rendu de l’événement"
+    }
   },
   {
     "id": "education-day-2024",
@@ -513,7 +548,12 @@
         "piano – Przemysław Mrozik"
       ]
     },
-    "url": "https://www.gov.pl/web/zpsm1warszawa/dzien-edukacji-narodowej-14-pazdziernika"
+    "url": "https://www.gov.pl/web/zpsm1warszawa/dzien-edukacji-narodowej-14-pazdziernika",
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "young-virtuosi-2025",
@@ -553,7 +593,12 @@
         "saxophone baryton – Dominik Mucha"
       ]
     },
-    "url": "https://fundusz.org/aktualnosci/mlodzi-wirtuozi-w-lazienkach-krolewskich-w-warszawie-26-stycznia-2025-godz-12-00/"
+    "url": "https://fundusz.org/aktualnosci/mlodzi-wirtuozi-w-lazienkach-krolewskich-w-warszawie-26-stycznia-2025-godz-12-00/",
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "benefit-piotr-2025",
@@ -589,7 +634,12 @@
         "piano – Kamil Borkowski"
       ]
     },
-    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-dla-piotra-koncert-charytatywny-spolecznosci-zpsm-nr-1"
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-dla-piotra-koncert-charytatywny-spolecznosci-zpsm-nr-1",
+    "urlLabel": {
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
+    }
   },
   {
     "id": "edu-virtuoso-2026",
@@ -620,7 +670,12 @@
         "invitée spéciale – Lena Maruchacz"
       ]
     },
-    "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show"
+    "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show",
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "pedro-brana-2026",
@@ -654,7 +709,12 @@
         "direction – José Vicente Ramón Segarra"
       ]
     },
-    "url": "https://www.gentedepaz.es/disonancias-musicales-pedro-brana-la-partitura-oculta-del-maestro-asturiano/"
+    "url": "https://www.gentedepaz.es/disonancias-musicales-pedro-brana-la-partitura-oculta-del-maestro-asturiano/",
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "prezentacje-2026",
@@ -689,7 +749,23 @@
         "marimba – Natan Supeł"
       ]
     },
-    "url": "https://rezerwacja.penderecki-center.pl/wydarzenie/362"
+    "referenceSources": [
+      {
+        "url": "https://rezerwacja.penderecki-center.pl/wydarzenie/362",
+        "kind": "reservation",
+        "note": "Original organizer reservation page identifies the performers and date. Retained as documentation only, not a public event link."
+      },
+      {
+        "url": "https://www.it.tarnow.pl/wydarzenia/kategoria/koncert/dzie%C5%84/2026-10-25/",
+        "kind": "announcement",
+        "note": "Indexed search content identifies both performers and the date; direct page access could not be verified on 2026-12-07."
+      },
+      {
+        "url": "https://tarnow.net.pl/articles/s/i/578197",
+        "kind": "announcement",
+        "note": "Indexed local press listing names both performers; direct access could not be verified on 2026-12-07."
+      }
+    ]
   },
   {
     "id": "wieczor-laureatow-2026",
@@ -736,7 +812,12 @@
         "direction – Alicja Pacześniak-Słota"
       ]
     },
-    "url": "https://www.oifp.eu/repertuar/wieczor-laureatow/"
+    "url": "https://www.oifp.eu/repertuar/wieczor-laureatow/",
+    "urlLabel": {
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
+    }
   },
   {
     "id": "barborka-2025",
@@ -774,7 +855,19 @@
         "direction – Mirosław Pacześny"
       ]
     },
-    "url": "https://ckis-konin.bilety24.pl/wydarzenie/?id=142649"
+    "url": "https://www.lm.pl/aktualnosci/weekendowy-rozklad-jazdy-zobacz-co-bedzie-sie-dzialo-131",
+    "referenceSources": [
+      {
+        "url": "https://ckis-konin.bilety24.pl/wydarzenie/?id=142649",
+        "kind": "ticketing",
+        "note": "Original ticketing page contains performer names and event programme. Retained as documentation only."
+      }
+    ],
+    "urlLabel": {
+      "pl": "Zapowiedź w lokalnych mediach",
+      "en": "Local press announcement",
+      "fr": "Annonce dans la presse locale"
+    }
   },
   {
     "id": "zdolni-kameralnie-2025",
@@ -822,7 +915,12 @@
           "fr": "Diffusion intégrale du concert"
         }
       ]
-    ]
+    ],
+    "urlLabel": {
+      "pl": "Zapowiedź wydarzenia",
+      "en": "Event announcement",
+      "fr": "Annonce de l’événement"
+    }
   },
   {
     "id": "andorra-saxfest-2027",
@@ -854,7 +952,12 @@
         "saxophone – Lena Maruchacz"
       ]
     },
-    "url": "https://www.andorrasaxfest.com/competition"
+    "url": "https://www.andorrasaxfest.com/competition",
+    "urlLabel": {
+      "pl": "Informacje o konkursie",
+      "en": "Competition information",
+      "fr": "Informations sur le concours"
+    }
   },
   {
     "id": "olsztyn-2026",
@@ -914,7 +1017,12 @@
           "fr": "Fantaisie brillante sur des thèmes de Carmen pour saxophone et orchestre"
         }
       }
-    ]
+    ],
+    "urlLabel": {
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
+    }
   },
   {
     "id": "canarias-final-2026",
@@ -943,6 +1051,11 @@
         "Orquesta Sinfónica de Las Palmas de Gran Canaria"
       ]
     },
-    "url": "https://canariasaxfest.es/"
+    "url": "https://canariasaxfest.es/",
+    "urlLabel": {
+      "pl": "Program festiwalu",
+      "en": "Festival programme",
+      "fr": "Programme du festival"
+    }
   }
 ]
