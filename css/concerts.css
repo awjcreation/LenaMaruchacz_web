@@ -87,7 +87,7 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
   box-sizing:border-box; width:100%; min-height:var(--concert-tab-height);
   display:flex; align-items:stretch; overflow:hidden;
   border:0; border-radius:0 var(--edge-rail-radius) var(--edge-rail-radius) 0;
-  background:var(--edge-rail-bg); box-shadow:inset 2px 0 0 var(--gold); font:400 19.5px/1.35 var(--ui);
+  background:var(--edge-rail-bg); box-shadow:inset 1.25px 0 0 var(--gold); font:400 19.5px/1.35 var(--ui);
 }
 .hero .hero-concert-panel {
   flex:1 1 0; min-width:0; overflow:hidden; color:var(--paper);
