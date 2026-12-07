@@ -118,7 +118,7 @@ function syncHeroDrawer(events,lang,today){
  add("hero-concert-date",heroDate(event,lang),"time").dateTime=event.date;
  add("hero-concert-name",name);
  add("hero-concert-meta",[subtitle,get(event.venue),get(event.place)].filter(Boolean).join(" · "));
- details.replaceChildren(...nodes);
+ details.replaceChildren(heading,...nodes);
  details.setAttribute("href","#concerts");details.title=w[1];
  setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;positionHeroDrawer();scheduleHeroDrawer();
 }

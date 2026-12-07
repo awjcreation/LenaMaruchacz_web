@@ -57,7 +57,7 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 
 /* Hero: minimal concert drawer with a shared height in both states. */
 .hero .hero-concert-drawer {
-  --concert-rail-width:30px;
+  --concert-rail-width:26px;
   --concert-tab-height:55px;
   --concert-banner-width:min(92vw,1180px);
   --concert-text-inset:clamp(17.5px,3vw,30px);
@@ -68,15 +68,10 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 }
 .hero .hero-concert-drawer[hidden] { display:none; }
 .hero .hero-concert-drawer.is-open { width:min(var(--concert-banner-width),calc(var(--concert-rail-width) + var(--concert-content-width,0px))); }
-.hero .hero-concert-caption {
-  position:absolute; inset-inline-start:var(--concert-text-inset); bottom:calc(100% + 3.75px);
-  color:var(--gold); text-shadow:0 1px 5px #080808,0 1px 2px #080808;
-  opacity:0; visibility:hidden; pointer-events:none; transition:opacity 180ms ease,visibility 0s linear 180ms;
-}
-.hero .hero-concert-drawer.is-open .hero-concert-caption { opacity:1; visibility:visible; transition-delay:120ms,0s; }
 .hero .hero-concert-heading {
-  margin:0; font:500 clamp(11.25px,2.6875vw,15px)/1.3 var(--ui);
-  text-transform:uppercase; letter-spacing:.075em; white-space:nowrap;
+  margin:0 0 2px; color:var(--gold);
+  font:500 clamp(11.25px,2.6875vw,15px)/1.3 var(--ui);
+  text-transform:uppercase; letter-spacing:.075em; overflow-wrap:anywhere;
 }
 .hero .hero-concert-inner {
   box-sizing:border-box; width:100%; min-height:var(--concert-tab-height);
@@ -114,5 +109,5 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 .hero .hero-concert-chevron { display:block; width:13.75px; height:22.5px; transition:transform 300ms ease; }
 .hero .hero-concert-drawer.is-open .hero-concert-chevron { transform:rotate(180deg); }
 @media (prefers-reduced-motion:reduce) {
-  .hero .hero-concert-drawer,.hero .hero-concert-caption,.hero .hero-concert-chevron { transition:none; }
+  .hero .hero-concert-drawer,.hero .hero-concert-chevron { transition:none; }
 }
