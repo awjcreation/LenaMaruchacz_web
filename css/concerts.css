@@ -30,3 +30,6 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 :is(.lm-calendar,.lm-archive) .lm-repertoire { display:grid; gap:3px; font-size:14px; line-height:1.45; }
 .lm-archive .lm-event-body { gap:3px; }
 .lm-archive .lm-venue { margin-top:3px; font-size:15px; font-weight:500; }
+
+/* Consistent artist emphasis in performance credits. */
+:is(.lm-calendar,.lm-archive) .lm-credits .lm-artist, .portfolio .concert-credit .lm-artist { font-weight:600; color:inherit; }

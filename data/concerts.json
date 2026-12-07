@@ -11,18 +11,21 @@
     "venue": "Nowa Miodowa",
     "credits": {
       "pl": [
+        "saksofon – Lena Maruchacz",
         "altówka – Ewa Lubowicz",
         "fortepian – Michał Korzeń",
         "Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego",
         "dyrygent – Maksym Dondalski"
       ],
       "en": [
+        "saxophone – Lena Maruchacz",
         "viola – Ewa Lubowicz",
         "piano – Michał Korzeń",
         "Zenon Brzewski Warsaw String Orchestra",
         "conductor – Maksym Dondalski"
       ],
       "fr": [
+        "saxophone – Lena Maruchacz",
         "alto – Ewa Lubowicz",
         "piano – Michał Korzeń",
         "Orchestre à cordes Zenon Brzewski de Varsovie",
@@ -46,7 +49,18 @@
       "en": "Ministerial scholarship award ceremony",
       "fr": "Remise des bourses ministérielles"
     },
-    "url": "https://redakcja.www.gov.pl/web/kultura/wreczylismy-stypendia-ministra-kultury-i-dziedzictwa-narodowego-dyplomantom-szkol-artystycznych"
+    "url": "https://redakcja.www.gov.pl/web/kultura/wreczylismy-stypendia-ministra-kultury-i-dziedzictwa-narodowego-dyplomantom-szkol-artystycznych",
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
   },
   {
     "id": "iuventus-2025",
@@ -63,9 +77,21 @@
     },
     "venue": "Nowa Miodowa",
     "credits": {
-      "pl": "dyrygent – Wojciech Rodek",
-      "en": "conductor – Wojciech Rodek",
-      "fr": "direction – Wojciech Rodek"
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "orkiestra – Sinfonia Iuventus",
+        "dyrygent – Wojciech Rodek"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "orchestra – Sinfonia Iuventus",
+        "conductor – Wojciech Rodek"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "orchestre – Sinfonia Iuventus",
+        "direction – Wojciech Rodek"
+      ]
     },
     "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-sinfonia-iuventus-21-11-25",
     "recordings": [
@@ -100,9 +126,18 @@
       "fr": "Parc royal Łazienki"
     },
     "credits": {
-      "pl": "fortepian – Kamil Borkowski",
-      "en": "piano – Kamil Borkowski",
-      "fr": "piano – Kamil Borkowski"
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
     },
     "recordings": [
       [
@@ -118,6 +153,17 @@
       "pl": "Festiwal Mokotonalia",
       "en": "Mokotonalia Festival",
       "fr": "Festival Mokotonalia"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
     }
   },
   {
@@ -134,9 +180,18 @@
       "fr": "Przeworsk, Pologne"
     },
     "credits": {
-      "pl": "fortepian – Kamil Borkowski (utwór Maurice)",
-      "en": "piano – Kamil Borkowski (Maurice work)",
-      "fr": "piano – Kamil Borkowski (œuvre de Maurice)"
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski (utwór Maurice)"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski (Maurice work)"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski (œuvre de Maurice)"
+      ]
     },
     "recordings": [
       [
@@ -168,9 +223,18 @@
       "fr": "Centre européen de musique Krzysztof Penderecki"
     },
     "credits": {
-      "pl": "fortepian – Agnieszka Kopacka-Aleksandrowicz",
-      "en": "piano – Agnieszka Kopacka-Aleksandrowicz",
-      "fr": "piano – Agnieszka Kopacka-Aleksandrowicz"
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Agnieszka Kopacka-Aleksandrowicz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Agnieszka Kopacka-Aleksandrowicz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Agnieszka Kopacka-Aleksandrowicz"
+      ]
     },
     "recordings": [
       [
@@ -193,7 +257,18 @@
       "en": "Medical University of Warsaw",
       "fr": "Université de médecine de Varsovie"
     },
-    "url": "https://www.wum.edu.pl/medycyna-artystow-na-naszej-uczelni"
+    "url": "https://www.wum.edu.pl/medycyna-artystow-na-naszej-uczelni",
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
   },
   {
     "id": "heide-tour",
@@ -208,9 +283,18 @@
       "fr": "Heide, Allemagne"
     },
     "credits": {
-      "pl": "fortepian – Przemysław Mrozik",
-      "en": "piano – Przemysław Mrozik",
-      "fr": "piano – Przemysław Mrozik"
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Przemysław Mrozik"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ]
     }
   },
   {
@@ -219,6 +303,17 @@
       "pl": "Otwarcie konferencji MKiDN „Dodajmy uczniom skrzydeł”",
       "en": "Opening of the Ministry of Culture conference “Dodajmy uczniom skrzydeł”",
       "fr": "Ouverture de la conférence ministérielle « Dodajmy uczniom skrzydeł »"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
     }
   },
   {
@@ -227,6 +322,17 @@
       "pl": "Koncert dla instytutu medycznego w MSWiA",
       "en": "Concert for a medical institute within the Ministry of the Interior and Administration",
       "fr": "Concert pour un institut médical du ministère de l’Intérieur et de l’Administration"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
     }
   }
 ]
