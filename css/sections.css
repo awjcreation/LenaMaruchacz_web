@@ -213,7 +213,7 @@ main > section.biography .section-title { font-size:var(--heading-sub); line-hei
 #navigation .portfolio-subnav em { font-style:italic; }
 
 /* Editorial rhythm and semantic surfaces */
-main > section.section { padding-inline:var(--gutter); }
+main > section.section { padding-inline:var(--gutter) max(var(--gutter),calc(var(--section-nav-hit-width) + var(--section-nav-safe-right) + 4px)); }
 main > section.section h2.section-title { font-size:var(--heading-main); font-family:var(--display); font-weight:400; line-height:1.15; }
 main > section.section h3.section-title { font-size:var(--heading-sub); font-family:var(--display); font-weight:400; line-height:1.25; }
 main > section.section { --section-accent:var(--gold-on-light); --section-rule:var(--line-gold); }

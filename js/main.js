@@ -146,7 +146,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
  }
  window.addEventListener('resize',realResize);
  // Fixed section navigation: follow the visible viewport without resizing content.
- var sectionNav=document.querySelector('.section-nav'),sectionNavFrame=0,heroCtaBottom=null;
+ var sectionNav=document.querySelector('.section-nav'),sectionNavFrame=0,heroPlayCenter=null;
  var navButtons=sectionNav?Array.from(sectionNav.querySelectorAll('button[data-section-action]')):[];
  function currentSectionIndex(){
   var v=window.visualViewport,edge=inset()+(v&&Math.abs(v.scale-1)<.01?v.offsetTop:0);
@@ -154,26 +154,37 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
   return index<0?sections.length-1:index;
  }
  function scheduleSectionNav(){if(sectionNav&&!sectionNavFrame)sectionNavFrame=requestAnimationFrame(updateSectionNav);}
+ function sectionNavGeometry(visible,topInset,bottomLimit,playCenter){
+  var room=visible-topInset-bottomLimit;
+  if(room<128)return null;
+  // The single down chevron's path center is 0.375px below its 18px SVG center.
+  var desired=Number.isFinite(playCenter)?playCenter-.375:visible-bottomLimit-66;
+  var height=Math.max(32,Math.min(44,room/4,(desired-topInset)/2.5,(visible-bottomLimit-desired)/1.5));
+  var bottom=Math.max(bottomLimit,Math.min(visible-topInset-4*height,visible-desired-1.5*height));
+  return {bottom:bottom,height:height,center:visible-bottom-1.5*height+.375};
+ }
  function updateSectionNav(){
   sectionNavFrame=0;
   if(!sectionNav)return;
   var v=window.visualViewport,zoomed=v&&Math.abs(v.scale-1)>=.01,index=currentSectionIndex();
   var visible=v&&!zoomed?v.height:viewport();
   var offset=v&&!zoomed?Math.max(0,viewport()-v.height-v.offsetTop):0;
-  // At the hero, use the CTA's cached resting position; do not chase it during scroll.
-  var heroBottom=index===0&&heroCtaBottom!==null&&heroCtaBottom>=inset()+144?Math.max(0,visible-heroCtaBottom):0;
-  var navBottom=heroBottom?offset+heroBottom:0;
+  // The hero play icon defines one viewport-relative position for every section.
+  var safeBottom=parseFloat(getComputedStyle(root).getPropertyValue('--section-nav-safe-bottom'))||0;
+  var geometry=sectionNavGeometry(visible,inset()+8,safeBottom+12,heroPlayCenter);
+  var hidden=!!zoomed||!geometry;
+  if(sectionNav.hidden!==hidden)sectionNav.hidden=hidden;
+  if(hidden)return;
   function navStyle(name,value){if(sectionNav.style.getPropertyValue(name)!==value)sectionNav.style.setProperty(name,value);}
   navStyle('--section-nav-offset',offset+'px');
-  navStyle('--section-nav-hero-bottom',navBottom+'px');
-  navStyle('--section-nav-available',Math.max(0,visible-inset()-Math.max(24,heroBottom+12))+'px');
-  sectionNav.hidden=zoomed||visible-inset()<132;
-  if(sectionNav.hidden)return;
+  navStyle('--section-nav-bottom',geometry.bottom+'px');
+  navStyle('--section-nav-target',geometry.height+'px');
   navButtons.forEach(function(b){
    var action=b.dataset.sectionAction;
-   b.disabled=(action==='home'||action==='previous')?index===0:index===sections.length-1;
+   var disabled=(action==='home'||action==='previous')?index===0:index===sections.length-1;
+   if(b.disabled!==disabled)b.disabled=disabled;
   });
-  var bounds=sectionNav.getBoundingClientRect(),middle=bounds.top+bounds.height/2;
+  var middle=(v&&!zoomed?v.offsetTop:0)+visible-geometry.bottom-2*geometry.height;
   var behind=sections.find(function(s){var r=s.getBoundingClientRect();return r.top<=middle&&r.bottom>middle;});
   sectionNav.classList.toggle('on-light',!!(behind&&behind.matches('.about,.biography,.masterclasses,.scholarships,.downloads')));
  }
@@ -192,7 +203,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
  window.addEventListener('pageshow',scheduleSectionNav);
  window.addEventListener('lena-layout-change',scheduleSectionNav);
  window.addEventListener('lena-hero-position-change',function(e){
-  if(e.detail&&Number.isFinite(e.detail.ctaBottom)){heroCtaBottom=e.detail.ctaBottom;scheduleSectionNav();}
+  if(e.detail&&Number.isFinite(e.detail.playCenter)){heroPlayCenter=e.detail.playCenter;scheduleSectionNav();}
  });
  window.addEventListener('lena-refresh-reveal',scheduleSectionNav);
  if(window.visualViewport){window.visualViewport.addEventListener('resize',scheduleSectionNav,{passive:true});window.visualViewport.addEventListener('scroll',scheduleSectionNav,{passive:true});}
@@ -306,7 +317,7 @@ scheduleSectionNav();
   var ratio=staged?currentHeight/normalHeight:1;
   var stageOffset=staged?h.top-hr.top:0;
   hero.style.setProperty('--hero-viewport-ratio',String(ratio));
-  var ctaBottom=null;
+  var ctaBottom=null,playCenter=null;
   if(m&&c){
    c.style.marginTop=Math.max(0,m.offsetHeight-c.offsetHeight)+'px';
    c.style.setProperty('--cta-mid-offset','0px');c.style.setProperty('--cta-x-offset','0px');
@@ -323,12 +334,18 @@ scheduleSectionNav();
    var visualBottom=Math.max(barBox.bottom,labelBox.bottom,pr.bottom,ringBottom);
    var availableGap=hr.top+currentHeight-12-authorBox.bottom-(visualBottom-visualTop);
    var gap=Math.max(0,Math.min(27*ratio,availableGap));
-   c.style.setProperty('--cta-x-offset',(authorBox.left-barBox.left)+'px');
+   // Keep the entire CTA out of the navigation hit strip on narrow screens.
+   var rootStyle=getComputedStyle(document.documentElement);
+   var navSpace=(parseFloat(rootStyle.getPropertyValue('--section-nav-hit-width'))||56)+(parseFloat(rootStyle.getPropertyValue('--section-nav-safe-right'))||0)+4;
+   var visualRight=Math.max(b.right,labelBox.right,barBox.right,pr.right-(ring?(parseFloat(ring.right)||0)*1.1:0));
+   var xOffset=Math.min(authorBox.left-barBox.left,hr.right-navSpace-visualRight);
+   c.style.setProperty('--cta-x-offset',xOffset+'px');
    var ctaOffset=authorBox.bottom+gap-visualTop;
    c.style.setProperty('--cta-mid-offset',ctaOffset+'px');
    ctaBottom=visualBottom+ctaOffset-hr.top;
+   playCenter=pr.top+pr.height/2+ctaOffset-hr.top;
   }
-  window.dispatchEvent(new CustomEvent('lena-hero-position-change',{detail:{ctaBottom:ctaBottom}}));
+  window.dispatchEvent(new CustomEvent('lena-hero-position-change',{detail:{ctaBottom:ctaBottom,playCenter:playCenter}}));
  }
  if('ResizeObserver'in window){var ro=new ResizeObserver(schedule);ro.observe(hero);var stage=hero.querySelector('.hero-stage');if(stage)ro.observe(stage);ro.observe(photo);var motto=copy.querySelector('.motto');if(motto)ro.observe(motto);ro.observe(reference);}
  window.addEventListener('resize',schedule,{passive:true});

@@ -60,7 +60,7 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
   --concert-rail-width:20px;
   --concert-hit-width:44px;
   --concert-tab-height:71.5px;
-  --concert-banner-width:min(92vw,1180px);
+  --concert-banner-width:min(92vw,1180px,calc(100vw - var(--section-nav-hit-width) - var(--section-nav-safe-right) - var(--concert-hit-width) + var(--concert-rail-width) - 4px));
   --concert-text-inset:clamp(17.5px,3vw,30px);
   position:absolute; inset-inline-start:0;
   bottom:var(--concert-drawer-bottom,30%); z-index:5;
