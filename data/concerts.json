@@ -1,0 +1,208 @@
+[
+  {
+    "id": "power-of-life",
+    "date": "2026-02-06",
+    "title": {
+      "pl": "Prawykonanie – The Power of Life",
+      "en": "World premiere – The Power of Life",
+      "fr": "Création mondiale – The Power of Life"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "credits": {
+      "pl": "Dawid Lubowicz • altówka – Ewa Lubowicz; fortepian – Michał Korzeń; Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego; dyrygent – Maksym Dondalski",
+      "en": "Dawid Lubowicz • viola – Ewa Lubowicz; piano – Michał Korzeń; Zenon Brzewski Warsaw String Orchestra; conductor – Maksym Dondalski",
+      "fr": "Dawid Lubowicz • alto – Ewa Lubowicz ; piano – Michał Korzeń ; Orchestre à cordes Zenon Brzewski de Varsovie ; direction – Maksym Dondalski"
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/koncert-dyplomantow-osm-ii-st-im-zenona-brzewskiego-2026"
+  },
+  {
+    "id": "scholarship-2026",
+    "date": "2026",
+    "title": {
+      "pl": "Uroczystość wręczenia stypendiów MKiDN",
+      "en": "Ministerial scholarship award ceremony",
+      "fr": "Remise des bourses ministérielles"
+    },
+    "url": "https://redakcja.www.gov.pl/web/kultura/wreczylismy-stypendia-ministra-kultury-i-dziedzictwa-narodowego-dyplomantom-szkol-artystycznych"
+  },
+  {
+    "id": "iuventus-2025",
+    "date": "2025-11-21",
+    "title": {
+      "pl": "Koncert z Sinfonią Iuventus",
+      "en": "Concert with Sinfonia Iuventus",
+      "fr": "Concert avec Sinfonia Iuventus"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "credits": {
+      "pl": "Jacques Ibert – Concertino da camera; dyrygent – Wojciech Rodek",
+      "en": "Jacques Ibert – Concertino da camera; conductor – Wojciech Rodek",
+      "fr": "Jacques Ibert – Concertino da camera ; direction – Wojciech Rodek"
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-sinfonia-iuventus-21-11-25",
+    "recordings": [
+      [
+        "ibert-concertino",
+        "Ibert – Concertino da camera"
+      ]
+    ]
+  },
+  {
+    "id": "zdolni-2025",
+    "date": "2025-05",
+    "title": {
+      "pl": "Koncert z cyklu „Młodzi ZDOLNI”",
+      "en": "Młodzi ZDOLNI concert series",
+      "fr": "Concert du cycle « Młodzi ZDOLNI »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Łazienki Królewskie",
+      "en": "Royal Łazienki Park",
+      "fr": "Parc royal Łazienki"
+    },
+    "credits": {
+      "pl": "fortepian – Kamil Borkowski",
+      "en": "piano – Kamil Borkowski",
+      "fr": "piano – Kamil Borkowski"
+    },
+    "recordings": [
+      [
+        "decruck-sonate",
+        "Decruck – Sonate en ut dièse"
+      ]
+    ]
+  },
+  {
+    "id": "mokotonalia-2025",
+    "date": "2025",
+    "title": {
+      "pl": "Festiwal Mokotonalia",
+      "en": "Mokotonalia Festival",
+      "fr": "Festival Mokotonalia"
+    }
+  },
+  {
+    "id": "przeworsk-2024",
+    "date": "2024-12-04",
+    "title": {
+      "pl": "Międzynarodowy Festiwal Saksofonowy",
+      "en": "International Saxophone Festival",
+      "fr": "Festival international de saxophone"
+    },
+    "place": {
+      "pl": "Przeworsk, Polska",
+      "en": "Przeworsk, Poland",
+      "fr": "Przeworsk, Pologne"
+    },
+    "credits": {
+      "pl": "fortepian – Kamil Borkowski (utwór Maurice)",
+      "en": "piano – Kamil Borkowski (Maurice work)",
+      "fr": "piano – Kamil Borkowski (œuvre de Maurice)"
+    },
+    "recordings": [
+      [
+        "maurice-tableaux",
+        "Maurice – Tableaux de Provence"
+      ],
+      [
+        "salleras-caprice",
+        "Salleras – Caprice No. 3"
+      ]
+    ]
+  },
+  {
+    "id": "luslawice-2024",
+    "date": "2024-02-09",
+    "title": {
+      "pl": "Zimowa Akademia Muzyki",
+      "en": "Winter Music Academy",
+      "fr": "Académie d’hiver de musique"
+    },
+    "place": {
+      "pl": "Lusławice, Polska",
+      "en": "Lusławice, Poland",
+      "fr": "Lusławice, Pologne"
+    },
+    "venue": {
+      "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
+      "en": "Krzysztof Penderecki European Centre for Music",
+      "fr": "Centre européen de musique Krzysztof Penderecki"
+    },
+    "credits": {
+      "pl": "fortepian – Agnieszka Kopacka-Aleksandrowicz",
+      "en": "piano – Agnieszka Kopacka-Aleksandrowicz",
+      "fr": "piano – Agnieszka Kopacka-Aleksandrowicz"
+    },
+    "recordings": [
+      [
+        "creston-sonata",
+        "Creston – Sonata, op. 19"
+      ]
+    ]
+  },
+  {
+    "id": "isps-2023",
+    "date": "2023",
+    "title": "International Symposium on Performance Science 2023",
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Warszawski Uniwersytet Medyczny",
+      "en": "Medical University of Warsaw",
+      "fr": "Université de médecine de Varsovie"
+    },
+    "url": "https://www.wum.edu.pl/medycyna-artystow-na-naszej-uczelni"
+  },
+  {
+    "id": "heide-tour",
+    "title": {
+      "pl": "Trasa koncertowa w Niemczech – gala Rotary Club",
+      "en": "Concert tour in Germany – Rotary Club gala",
+      "fr": "Tournée en Allemagne – gala du Rotary Club"
+    },
+    "place": {
+      "pl": "Heide, Niemcy",
+      "en": "Heide, Germany",
+      "fr": "Heide, Allemagne"
+    },
+    "credits": {
+      "pl": "fortepian – Przemysław Mrozik",
+      "en": "piano – Przemysław Mrozik",
+      "fr": "piano – Przemysław Mrozik"
+    }
+  },
+  {
+    "id": "conference",
+    "title": {
+      "pl": "Otwarcie konferencji MKiDN „Dodajmy uczniom skrzydeł”",
+      "en": "Opening of the Ministry of Culture conference “Dodajmy uczniom skrzydeł”",
+      "fr": "Ouverture de la conférence ministérielle « Dodajmy uczniom skrzydeł »"
+    }
+  },
+  {
+    "id": "medical",
+    "title": {
+      "pl": "Koncert dla instytutu medycznego w MSWiA",
+      "en": "Concert for a medical institute within the Ministry of the Interior and Administration",
+      "fr": "Concert pour un institut médical du ministère de l’Intérieur et de l’Administration"
+    }
+  }
+]
