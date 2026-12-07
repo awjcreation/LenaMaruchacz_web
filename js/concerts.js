@@ -66,9 +66,15 @@ const heroWords={pl:["Najbliższy występ","Pełne kalendarium","Rozwiń zapowie
 function setHeroDrawer(drawer,open){
  if(!drawer)return;
  drawer.classList.toggle("is-open",open);
- const button=drawer.querySelector(".hero-concert-toggle"),panel=drawer.querySelector(".hero-concert-panel");
- if(button){button.setAttribute("aria-expanded",String(open));const w=heroWords[document.documentElement.lang]||heroWords.pl;button.setAttribute("aria-label",w[open?3:2]);}
+ const button=drawer.querySelector(".hero-concert-toggle"),panel=drawer.querySelector(".hero-concert-panel"),calendar=drawer.querySelector(".hero-concert-all");
+ const w=heroWords[document.documentElement.lang]||heroWords.pl;
+ if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",w[open?3:2]);}
  if(panel)panel.inert=!open;
+ // Only the expanded calendar icon is an independent navigation link.
+ if(calendar){
+  if(open){calendar.setAttribute("href","#concerts");calendar.setAttribute("aria-label",w[1]);calendar.title=w[1];calendar.removeAttribute("aria-hidden");calendar.removeAttribute("tabindex");}
+  else{["href","aria-label","title"].forEach(attr=>calendar.removeAttribute(attr));calendar.setAttribute("aria-hidden","true");calendar.setAttribute("tabindex","-1");}
+ }
 }
 function nextHeroEvent(events,today){
  return events.filter(e=>e&&/^[a-z0-9-]+$/.test(e.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
@@ -109,8 +115,8 @@ function syncHeroDrawer(events,lang,today){
  const event=nextHeroEvent(events,today);
  if(!event){setHeroDrawer(drawer,false);drawer.hidden=true;return;}
  const w=heroWords[lang]||heroWords.pl,get=v=>typeof v==="string"?v:v?.[lang]||"";
- const button=drawer.querySelector(".hero-concert-toggle"),heading=drawer.querySelector(".hero-concert-heading"),details=drawer.querySelector(".hero-concert-details"),all=drawer.querySelector(".hero-concert-all");
- drawer.setAttribute("aria-label",w[0]);heading.textContent=w[0];all.setAttribute("aria-label",w[1]);all.title=w[1];
+ const heading=drawer.querySelector(".hero-concert-heading"),details=drawer.querySelector(".hero-concert-details");
+ drawer.setAttribute("aria-label",w[0]);heading.textContent=w[0];
  let name=get(event.title),subtitle="";
  if(event.id==="andorra-saxfest-2027"){name="Andorra Sax Fest";subtitle="XIII Solo Competition 2027";}
  const nodes=[],add=(cls,value,tag="span")=>{if(!value)return;const el=document.createElement(tag);el.className=cls;el.textContent=value;nodes.push(el);return el;};
@@ -129,7 +135,11 @@ function syncHeroDrawer(events,lang,today){
 }
 document.addEventListener("click",e=>{
  const drawer=document.querySelector(".hero-concert-drawer");if(!drawer||drawer.hidden)return;
- if(e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,!drawer.classList.contains("is-open"));return;}
+ if(!drawer.classList.contains("is-open")){
+  if(!e.defaultPrevented&&drawer.contains(e.target)){e.preventDefault();setHeroDrawer(drawer,true);}
+  return;
+ }
+ if(e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,false);return;}
  if(!drawer.contains(e.target)||e.target.closest(".hero-concert-all"))setHeroDrawer(drawer,false);
 });
 document.addEventListener("keydown",e=>{
