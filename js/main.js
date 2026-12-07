@@ -302,16 +302,18 @@ scheduleSectionNav();
    c.style.marginTop=Math.max(0,m.offsetHeight-c.offsetHeight)+'px';
    c.style.setProperty('--cta-mid-offset','0px');c.style.setProperty('--cta-x-offset','0px');
    {
-    // Preserve the approved CTA composition without the former central arrow.
+    // Center the CTA independently of the quote and lower it by 25px where space allows.
     var q=m.getBoundingClientRect(),b=c.getBoundingClientRect(),footerAnchor=copy.getBoundingClientRect().bottom-56;
-    var line=parseFloat(getComputedStyle(m,'::after').left)||0;
-    var play=c.querySelector('.audio-play'),ring=play&&getComputedStyle(play,'::after'),pr=play&&play.getBoundingClientRect();
+    var bars=c.querySelector('.audio-bars'),play=c.querySelector('.audio-play'),ring=play&&getComputedStyle(play,'::after'),pr=play&&play.getBoundingClientRect();
+    var left=bars?bars.getBoundingClientRect().left:b.left;
     var edge=pr&&ring?Math.max(b.right,pr.right-(parseFloat(ring.right)||0)*1.1-pr.width*.0666667):b.right;
-    var inset=q.left+line*1.1-h.left;
-    c.style.setProperty('--cta-x-offset',(h.right-inset-edge)+'px');
+    c.style.setProperty('--cta-x-offset',((hr.left+hr.right-left-edge)/2)+'px');
     var lift=parseFloat(getComputedStyle(hero).getPropertyValue('--hero-content-lift'))||0;
     var extra=staged?Math.max(0,hr.height-h.height)/2:0;
-    c.style.setProperty('--cta-mid-offset',((q.bottom+footerAnchor-extra)/2-(b.top+b.bottom)/2-lift/2)+'px');
+    var baseOffset=(q.bottom+footerAnchor-extra)/2-(b.top+b.bottom)/2-lift/2;
+    var visualBottom=pr&&ring?Math.max(b.bottom,pr.bottom-(parseFloat(ring.bottom)||0)*1.1):b.bottom;
+    var drop=Math.max(0,Math.min(25,h.bottom-12-visualBottom-baseOffset));
+    c.style.setProperty('--cta-mid-offset',(baseOffset+drop)+'px');
    }
    var quoteBottom=m.getBoundingClientRect().bottom-h.top,ctaBottom=c.getBoundingClientRect().bottom-h.top;
    hero.style.setProperty('--hero-quote-shift',proportionalShift(quoteBottom,stageOffset,ratio)+'px');
