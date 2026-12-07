@@ -78,9 +78,9 @@
       ]
     },
     "urlLabel": {
-      "pl": "Relacja z wydarzenia",
-      "en": "Event report",
-      "fr": "Compte rendu de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -131,9 +131,9 @@
       {
         "url": "https://sinfoniaiuventus.pl/aktualnosci/nowa-miodowa-sinfonia-iuventus-pierwszy-koncert-w-sezonie-2025-2026",
         "label": {
-          "pl": "Informacja orkiestry",
-          "en": "Orchestra announcement",
-          "fr": "Annonce de l’orchestre"
+          "pl": "Strona wydarzenia",
+          "en": "Event page",
+          "fr": "Page de l’événement"
         }
       }
     ],
@@ -311,9 +311,9 @@
       ]
     },
     "urlLabel": {
-      "pl": "Relacja z wydarzenia",
-      "en": "Event report",
-      "fr": "Compte rendu de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -351,9 +351,9 @@
     },
     "url": "https://dithmarscher-musikschule.de/veranstaltungen/detail/benefizkonzert-des-inner-wheel-club-dithmarschen-und-des-rotary-club-heide",
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -502,16 +502,16 @@
       {
         "url": "https://www.polskieradio.pl/79/985/artykul/3663315%2Cwielki-final-mlodego-muzyka-roku-2026",
         "label": {
-          "pl": "Program / zapowiedź",
-          "en": "Programme / announcement",
-          "fr": "Programme / annonce"
+          "pl": "Strona wydarzenia",
+          "en": "Event page",
+          "fr": "Page de l’événement"
         }
       }
     ],
     "urlLabel": {
-      "pl": "Relacja z wydarzenia",
-      "en": "Event report",
-      "fr": "Compte rendu de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -550,9 +550,9 @@
     },
     "url": "https://www.gov.pl/web/zpsm1warszawa/dzien-edukacji-narodowej-14-pazdziernika",
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Program części artystycznej",
+      "en": "Musical programme",
+      "fr": "Programme de la partie musicale"
     }
   },
   {
@@ -595,9 +595,9 @@
     },
     "url": "https://fundusz.org/aktualnosci/mlodzi-wirtuozi-w-lazienkach-krolewskich-w-warszawie-26-stycznia-2025-godz-12-00/",
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -672,9 +672,9 @@
     },
     "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show",
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -711,9 +711,9 @@
     },
     "url": "https://www.gentedepaz.es/disonancias-musicales-pedro-brana-la-partitura-oculta-del-maestro-asturiano/",
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -864,9 +864,9 @@
       }
     ],
     "urlLabel": {
-      "pl": "Zapowiedź w lokalnych mediach",
-      "en": "Local press announcement",
-      "fr": "Annonce dans la presse locale"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -917,9 +917,9 @@
       ]
     ],
     "urlLabel": {
-      "pl": "O wydarzeniu",
-      "en": "About the event",
-      "fr": "À propos de l’événement"
+      "pl": "Program koncertu",
+      "en": "Concert programme",
+      "fr": "Programme du concert"
     }
   },
   {
@@ -954,9 +954,9 @@
     },
     "url": "https://www.andorrasaxfest.com/competition",
     "urlLabel": {
-      "pl": "Informacje o konkursie",
-      "en": "Competition information",
-      "fr": "Informations sur le concours"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   },
   {
@@ -982,9 +982,9 @@
       {
         "url": "https://olsztyn.tvp.pl/95098161/wyjatkowy-koncert-filharmonia-warminsko-mazurska-pozegnala-lato",
         "label": {
-          "pl": "Relacja",
-          "en": "Report",
-          "fr": "Compte rendu"
+          "pl": "Strona wydarzenia",
+          "en": "Event page",
+          "fr": "Page de l’événement"
         }
       }
     ],
@@ -1053,9 +1053,9 @@
     },
     "url": "https://canariasaxfest.es/",
     "urlLabel": {
-      "pl": "Program festiwalu",
-      "en": "Festival programme",
-      "fr": "Programme du festival"
+      "pl": "Strona wydarzenia",
+      "en": "Event page",
+      "fr": "Page de l’événement"
     }
   }
 ]
