@@ -1338,11 +1338,7 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 }
 .biography .biography-copy a { color:inherit; text-decoration:none; text-underline-offset:.18em; }
 .biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration:underline; }
-.biography .biography-copy > p a[href^="#"],.biography .biography-premiere > p a[href^="#"] { color:var(--biography-link-accent); }
-.biography .biography-copy > p a[href^="https://"]::after,.biography .biography-premiere > p a[href^="https://"]::after {
- content:"\00a0\2197"; color:var(--biography-link-accent);
- font-size:.72em; font-weight:500; line-height:1; vertical-align:.2em;
-}
+.biography .biography-copy > p a,.biography .biography-premiere > p a { color:var(--biography-link-accent); }
 .biography .biography-copy .biography-personal {
  margin:2px 0 -1.5px auto; padding:0 0 0 clamp(9px,calc(2vw - 5px),17px);
  max-width:calc(30.6ch - 5px); border-inline-start:1.3px solid #b29872;
