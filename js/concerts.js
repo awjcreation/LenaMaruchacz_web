@@ -89,7 +89,7 @@ function positionHeroDrawer(){
  if(!drawer||drawer.hidden||!quote||!drawer.offsetParent)return;
  const parent=drawer.offsetParent.getBoundingClientRect(),label=quote.getBoundingClientRect(),details=drawer.querySelector(".hero-concert-details");
  if(details){const width=Math.ceil(details.getBoundingClientRect().width)+"px";if(drawer.style.getPropertyValue("--concert-content-width")!==width)drawer.style.setProperty("--concert-content-width",width);}
- const bottom=Math.max(0,parent.bottom-label.top+47);
+ const bottom=Math.max(0,parent.bottom-label.top+57);
  drawer.style.setProperty("--concert-drawer-bottom",bottom+"px");
 }
 let drawerLayoutFrame=0;
