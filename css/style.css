@@ -1340,11 +1340,10 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
  line-height:1.55; color:var(--gold-on-light);
 }
 .biography .biography-concert {
- width:100%; max-width:560px; min-width:0; margin:8px auto 10px;
+ width:100%; min-width:0; margin:8px 0 10px;
 }
 .biography .biography-concert img {
- display:block; width:100%; height:auto; aspect-ratio:4/5;
- object-fit:cover; object-position:50% 70%; border:0; border-radius:0;
+ display:block; width:100%; height:auto; border:0; border-radius:0;
 }
 .biography .biography-concert figcaption {
  margin:9px 0 0; text-align:right; color:var(--gold-on-light);
