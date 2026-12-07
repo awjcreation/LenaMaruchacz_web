@@ -52,3 +52,9 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 
 :is(.lm-calendar,.lm-archive) .lm-date .lm-date-main { font-family:var(--display); font-size:clamp(17px,2.8vw,28px); line-height:1.15; }
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month .lm-date-main { font-size:clamp(14px,2.2vw,23px); }
+
+/* Archive: stack the year beneath the month without widening the date rail. */
+.lm-archive .lm-date-month-year { display:inline-grid; grid-template-columns:max-content; row-gap:2px; max-inline-size:100%; align-self:flex-start; font-size:clamp(10px,2.5vw,13px); }
+.lm-archive .lm-date-year { container-type:inline-size; min-inline-size:0; inline-size:100%; line-height:1.15; }
+.lm-archive .lm-date-year > span { display:block; font-size:.62em; font-size:min(.82em,38cqi); font-variant-numeric:tabular-nums; letter-spacing:0; white-space:nowrap; }
+.lm-archive .lm-date-year-range > span { font-size:.45em; font-size:min(.82em,16cqi); }
