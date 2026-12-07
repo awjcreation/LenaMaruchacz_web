@@ -57,8 +57,8 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 
 /* Hero: minimal concert drawer with a shared height in both states. */
 .hero .hero-concert-drawer {
-  --concert-rail-width:20px;
-  --concert-hit-width:44px;
+  --concert-rail-width:var(--edge-rail-width);
+  --concert-hit-width:var(--section-nav-hit-width);
   --concert-tab-height:71.5px;
   --concert-banner-width:min(92vw,1180px,calc(100vw - var(--section-nav-hit-width) - var(--section-nav-safe-right) - var(--concert-hit-width) + var(--concert-rail-width) - 4px));
   --concert-text-inset:clamp(17.5px,3vw,30px);
@@ -73,6 +73,8 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
   inset-block:-8px; inset-inline-end:calc(var(--concert-rail-width) - var(--concert-hit-width));
   width:var(--concert-hit-width); background:transparent; cursor:pointer;
 }
+/* When expanded, extend only outside the panel, never over the event link. */
+.hero .hero-concert-drawer.is-open::after { inset-block:0; width:calc(var(--concert-hit-width) - var(--concert-rail-width)); }
 .hero .hero-concert-drawer[hidden] { display:none; }
 .hero .hero-concert-drawer.is-open { width:min(var(--concert-banner-width),calc(var(--concert-rail-width) + var(--concert-content-width,0px))); }
 .hero .hero-concert-heading {
@@ -83,8 +85,8 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 .hero .hero-concert-inner {
   box-sizing:border-box; width:100%; min-height:var(--concert-tab-height);
   display:flex; align-items:stretch; overflow:hidden;
-  border:1px solid var(--gold); border-inline-start:0; border-radius:0 5.5px 5.5px 0;
-  background:rgba(8,8,8,.83); font:400 19.5px/1.35 var(--ui);
+  border:0; border-radius:0 var(--edge-rail-radius) var(--edge-rail-radius) 0;
+  background:var(--edge-rail-bg); font:400 19.5px/1.35 var(--ui);
 }
 .hero .hero-concert-panel {
   flex:1 1 0; min-width:0; overflow:hidden; color:var(--paper);
@@ -103,17 +105,17 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 .hero .hero-concert-name { color:var(--paper); font:400 clamp(27.3px,6.825vw,39px)/1.15 var(--display); }
 .hero .hero-concert-meta { margin-top:1.3px; color:var(--muted-dark); font-size:clamp(14.95px,3.705vw,18.2px); line-height:1.35; }
 .hero .hero-concert-controls {
-  flex:0 0 calc(var(--concert-rail-width) - 1px); box-sizing:border-box;
+  flex:0 0 var(--concert-rail-width); box-sizing:border-box;
   display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; align-self:stretch;
 }
 .hero .hero-concert-toggle {
   box-sizing:border-box; display:grid; place-items:center; align-self:stretch;
-  width:100%; min-width:0; min-height:calc(var(--concert-tab-height) - 2px); padding:0;
-  border:0; background:rgba(201,173,133,.10); color:var(--gold); cursor:pointer;
+  width:100%; min-width:0; min-height:var(--concert-tab-height); padding:0;
+  border:0; background:transparent; color:var(--gold); cursor:pointer;
 }
-.hero .hero-concert-drawer.is-open .hero-concert-toggle { border-inline-start:1px solid rgba(201,173,133,.18); }
 .hero .hero-concert-toggle:focus-visible { outline-offset:-4px; }
-.hero .hero-concert-chevron { display:block; width:11px; height:16.5px; transition:transform 300ms ease; }
+.hero .hero-concert-chevron { display:block; pointer-events:none; width:var(--edge-icon-size); height:var(--edge-icon-size); stroke-width:var(--edge-icon-stroke); stroke-linecap:round; stroke-linejoin:round; transition:transform 300ms ease; }
+@media (hover:hover) { .hero .hero-concert-toggle:hover svg { opacity:.65; } }
 .hero .hero-concert-drawer.is-open .hero-concert-chevron { transform:rotate(180deg); }
 @media (prefers-reduced-motion:reduce) {
   .hero .hero-concert-drawer,.hero .hero-concert-chevron { transition:none; }

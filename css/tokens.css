@@ -7,6 +7,7 @@
  --gold-gradient:linear-gradient(155deg,#96764f 0%,#c4a47c 28%,#e4cca4 48%,#dcc49c 65%,#ac8c64 100%);
  --heading-main:clamp(38px,4.2vw,55px); --heading-sub:clamp(29px,3.24vw,39px); --heading-entry:clamp(22px,2.4vw,27px);
  --body-size:clamp(17px,1.43vw,19px); --detail-size:clamp(14px,1.3vw,15px); --meta-size:clamp(12px,1.2vw,13px);
+ --edge-rail-width:22px; --edge-rail-bg:rgba(0,0,0,.88); --edge-rail-radius:4px; --edge-icon-size:18px; --edge-icon-stroke:1.55;
  --section-nav-hit-width:56px; --section-nav-safe-right:env(safe-area-inset-right,0px); --section-nav-safe-bottom:env(safe-area-inset-bottom,0px);
  --gutter:clamp(20px,7vw,106px); --entry-gap:clamp(24px,4vw,36px);
 }
