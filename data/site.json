@@ -37,15 +37,15 @@
     },
     {
       "youtubeId": "lrKtxJTXiU8",
-      "title": "",
-      "composer": "",
-      "year": "",
-      "event": "",
-      "eventEn": "",
-      "eventFr": "",
-      "pl": "",
-      "en": "",
-      "fr": ""
+      "title": "The Power of Life",
+      "composer": "Dawid Lubowicz",
+      "year": "2026",
+      "event": "6 lut 2026 · Prawykonanie · koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego · Nowa Miodowa, Warszawa · saksofon – Lena Maruchacz · altówka – Ewa Lubowicz · fortepian – Michał Korzeń · orkiestra – Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego · dyrygent – Maksym Dondalski",
+      "eventEn": "6 Feb 2026 · World premiere · Zenon Brzewski Secondary Music School graduation concert · Nowa Miodowa, Warsaw · saxophone – Lena Maruchacz · viola – Ewa Lubowicz · piano – Michał Korzeń · orchestra – Zenon Brzewski Warsaw String Orchestra · conductor – Maksym Dondalski",
+      "eventFr": "6 févr. 2026 · Création mondiale · concert de fin d’études de l’École secondaire de musique Zenon Brzewski · Nowa Miodowa, Varsovie · saxophone – Lena Maruchacz · alto – Ewa Lubowicz · piano – Michał Korzeń · orchestre – Orchestre à cordes Zenon Brzewski de Varsovie · direction – Maksym Dondalski",
+      "pl": "Utwór skomponowany specjalnie dla tych wykonawców.",
+      "en": "A work composed especially for these performers.",
+      "fr": "Une œuvre composée spécialement pour ces interprètes."
     },
     {
       "youtubeId": "LaXoyQmq-HM",
@@ -57,7 +57,8 @@
       "eventFr": "",
       "pl": "",
       "en": "",
-      "fr": ""
+      "fr": "",
+      "hidden": true
     }
   ],
   "social": {
