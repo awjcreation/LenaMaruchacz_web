@@ -159,12 +159,6 @@ main > section.biography .section-title { font-size:var(--heading-sub); line-hei
   color:#f4f0e9;
   overflow-wrap:break-word;
 }
-.portfolio .recording-caption .concert-year {
-  display:inline;
-  font:normal .8em var(--display);
-  color:#a99c8a;
-  white-space:nowrap;
-}
 .portfolio .recording .play {
   position:absolute;
   top:50%;
@@ -188,7 +182,7 @@ main > section.biography .section-title { font-size:var(--heading-sub); line-hei
 .portfolio .portfolio-item .performance {
   display:flex;
   flex-direction:column;
-  gap:5px;
+  gap:4.25px;
   margin:18px 0 15px;
   padding-left:13px;
   border-left:1px solid var(--line-gold);
@@ -199,8 +193,11 @@ main > section.biography .section-title { font-size:var(--heading-sub); line-hei
   color:var(--concert-paper);
   overflow-wrap:break-word;
 }
-.portfolio .performance .concert-place { color:var(--gold); }
-.portfolio .performance .concert-credit { color:inherit; }
+.portfolio .performance .concert-place { display:flex; flex-direction:column; gap:3px; margin-bottom:7px; color:var(--gold); }
+.portfolio .performance .concert-kicker { font-size:var(--meta-size); font-weight:500; text-transform:uppercase; letter-spacing:.12em; }
+.portfolio .performance .concert-event-name { font-weight:500; }
+.portfolio .performance .concert-venue { font-size:.92em; color:var(--muted-dark); }
+.portfolio .performance .concert-credit { color:inherit; font-size:.92em; }
 .portfolio .performance .concert-role { color:var(--gold-muted); }
 .portfolio .portfolio-item .work-description {
   margin:0;
@@ -244,7 +241,7 @@ main > section.section .editorial-entry { display:grid; gap:5px; margin:0; min-w
 .editorial-film:hover .editorial-film-title,.editorial-film:focus-visible .editorial-film-title { text-decoration:underline; text-underline-offset:.18em; }
 .biography .biography-copy { max-width:76ch; width:100%; margin-inline:auto; }
 .portfolio .performance .concert-event-title { text-decoration:none; }
-.portfolio .performance .concert-event-title::after { content:" ↗"; color:var(--gold); font:normal .65em var(--ui); }
+.portfolio .performance .concert-event-title::after { content:" ↗"; color:var(--gold); font:normal .8em var(--ui); }
 .portfolio .performance .concert-event-title:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.18em; }
 .legacy-anchor { display:block; height:0; }
 #navigation .subnav a { text-transform:none; }

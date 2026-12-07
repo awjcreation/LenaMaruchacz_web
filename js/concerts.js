@@ -44,12 +44,14 @@ function syncPortfolio(records,lang){
   if(date)date.textContent=info.date;
   if(place){
    const url=/^https:\/\/[^\s]+$/.test(info.url)?info.url:"",link=place.querySelector("a.concert-event-title");
-   if(place.textContent!==info.place||(url&&info.context?(!link||link.getAttribute("href")!==url||link.title!==info.urlLabel):!!link)){
+   const value=cls=>place.querySelector("."+cls)?.textContent||"";
+   if(value("concert-kicker")!==info.kicker||value("concert-event-name")!==info.context||value("concert-venue")!==info.venue||(url&&info.context?(!link||link.getAttribute("href")!==url||link.title!==info.urlLabel):!!link)){
     const nodes=[];
-    if(info.kicker)nodes.push(document.createTextNode(info.kicker));
-    if(info.context){if(url){const a=document.createElement("a");a.className="concert-event-title";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.title=info.urlLabel;a.textContent=info.context;nodes.push(a);}else nodes.push(document.createTextNode(info.context));}
-    if(info.venue)nodes.push(document.createTextNode(info.venue));
-    place.replaceChildren(...nodes.flatMap((n,i)=>i?[document.createTextNode(" · "),n]:[n]));
+    const line=(cls,text)=>{const span=document.createElement("span");span.className=cls;span.textContent=text;return span;};
+    if(info.kicker)nodes.push(line("concert-kicker",info.kicker));
+    if(info.context){const name=line("concert-event-name",info.context);if(url){const a=document.createElement("a");a.className="concert-event-title";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.title=info.urlLabel;a.textContent=info.context;name.replaceChildren(a);}nodes.push(name);}
+    if(info.venue)nodes.push(line("concert-venue",info.venue));
+    place.replaceChildren(...nodes);
    }
   }
   if(!performance)return;

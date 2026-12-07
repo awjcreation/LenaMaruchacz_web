@@ -54,7 +54,7 @@ function describe(link,lang,id){
   const ensemble=credits.find(n=>/^(orkiestra|orchestra|orchestre)$/i.test(get(n,".concert-role")));
   const selected=[credits[0],ensemble||credits[1]].filter(Boolean).filter((n,i,a)=>a.indexOf(n)===i);
   const names=selected.map(n=>n.textContent.trim().replace(/^.*?\s+[–—]\s+/,""));
-  return {category:p.portfolio,kicker:get(card,".concert-composer"),title:get(card,".concert-work")||link.textContent.trim(),subtitle:names.join(" · "),source:[get(card,".concert-date"),get(card,".concert-place")].filter(Boolean).join(" · "),music:true};
+  return {category:p.portfolio,kicker:get(card,".concert-composer"),title:get(card,".concert-work")||link.textContent.trim(),subtitle:names.join(" · "),source:[get(card,".concert-date"),get(card,".concert-kicker"),get(card,".concert-event-name"),get(card,".concert-venue")].filter(Boolean).join(" · "),music:true};
  }
  const event=link.closest(".lm-event");
  const detail=(link.getAttribute("aria-label")||"").split(" · ").slice(1).join(" · ");

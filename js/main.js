@@ -133,7 +133,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav&&!nav.h
 size(false);
 scheduleNextArrow();
 })();
-(function(){var b=document.querySelector('.back-to-top');if(!b)return;function update(){b.hidden=window.scrollY<window.innerHeight*.65;}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();})();
+(function(){var b=document.querySelector('.back-to-top');if(!b)return;function update(){b.hidden=window.scrollY<window.innerHeight*.65;if(b.hidden)return;var r=b.getBoundingClientRect(),under=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2).map(function(n){return n.closest("main > section");}).find(Boolean);b.classList.toggle("on-light",!!(under&&under.matches(".about,.biography,.masterclasses,.scholarships,.downloads")));}window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();})();
 
 (function(){
  var root=document.documentElement,header=document.querySelector('.site-header'),button=document.querySelector('.menu-toggle'),nav=document.getElementById('navigation'),language=document.querySelector('.site-header .language'),brand=document.querySelector('.site-header .brand');
