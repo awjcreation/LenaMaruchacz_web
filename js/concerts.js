@@ -118,6 +118,13 @@ function syncHeroDrawer(events,lang,today){
  add("hero-concert-name",name);
  add("hero-concert-meta",[subtitle,get(event.venue),get(event.place)].filter(Boolean).join(" · "));
  details.replaceChildren(...nodes);
+ const eventUrl=get(event.url);
+ if(/^https:\/\/[^\s]+$/.test(eventUrl)){
+  details.href=eventUrl;details.target="_blank";details.rel="noopener noreferrer";
+  details.title=get(event.urlLabel)||name;
+ }else{
+  ["href","target","rel","title"].forEach(attr=>details.removeAttribute(attr));
+ }
  setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;positionHeroDrawer();scheduleHeroDrawer();
 }
 document.addEventListener("click",e=>{
