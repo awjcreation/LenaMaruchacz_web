@@ -373,7 +373,7 @@ h2 { font-size:clamp(36px,4vw,52px); font-weight:500; }
 .contact .social-links a:hover { color: #e5dece; }
 
 /* Keep anchored sections visible below the sticky header. */
-html { scroll-padding-top: 74px; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html { scroll-padding-top: 74px; -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
 .contact .social-links a[aria-label="YouTube"] svg path:last-child { fill:#111; }
 
 .hero .motto { font: italic 400 clamp(17px, 2vw, 23px)/1.5 var(--ui); }
