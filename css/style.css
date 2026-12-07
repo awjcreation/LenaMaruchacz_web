@@ -1334,10 +1334,10 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 .biography .biography-copy a { color:inherit; text-decoration:underline; text-decoration-color:var(--gold-on-light); text-underline-offset:.18em; }
 .biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
 .biography .biography-copy .biography-personal {
- margin:10px 0 6px; padding:6px 0 6px clamp(15px,3vw,26px);
- border-inline-start:2px solid #b29872; font-family:var(--display);
- font-size:clamp(21px,2.4vw,28px); font-weight:400;
- line-height:1.55; color:var(--gold-on-light);
+ margin:2px 0 14px auto; padding:0 0 0 clamp(14px,2vw,22px);
+ max-width:34ch; border-inline-start:1px solid #b29872;
+ text-align:right; font-family:var(--ui); font-size:clamp(14px,1.15vw,16px);
+ font-weight:400; line-height:1.65; color:var(--ink);
 }
 .biography .biography-concert {
  width:100%; min-width:0; margin:8px 0 10px;
