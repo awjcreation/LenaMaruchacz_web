@@ -5,15 +5,15 @@ const root=document.documentElement;
 const portraitId="_SHBarVYakY";
 const words={
  pl:{title:"Saksofonowa perfekcja | Lena Maruchacz – finalistka konkursu Młody Muzyk Roku 2026",close:"Zamknij film",external:"Otwórz w YouTube"},
- en:{title:"Saxophone perfection | Lena Maruchacz – finalist of the Young Musician of the Year 2026 competition",close:"Close video",external:"Open on YouTube"},
- fr:{title:"La perfection au saxophone | Lena Maruchacz – finaliste du concours Jeune Musicien de l’année 2026",close:"Fermer la vidéo",external:"Ouvrir sur YouTube"}
+ en:{title:"Saxophone perfection | Lena Maruchacz – finalist of the Młody Muzyk Roku 2026 competition",close:"Close video",external:"Open on YouTube"},
+ fr:{title:"La perfection au saxophone | Lena Maruchacz – finaliste du concours Młody Muzyk Roku 2026",close:"Fermer la vidéo",external:"Ouvrir sur YouTube"}
 };
 let dialog=null,frame=null,trigger=null,activeLang=null,player=null,apiPromise=null,session=0,orientationLocked=false,orientationPending=false;
 function language(){const l=(root.lang||"pl").toLowerCase().split("-")[0];return words[l]?l:"pl";}
 const presentation={
  pl:{category:"PORTRET",portfolio:"PORTFOLIO",archive:"ARCHIWUM",kicker:"Młody Muzyk Roku 2026",title:"Saksofonowa perfekcja",subtitle:"Lena Maruchacz – finalistka konkursu",source:"Centrum Edukacji Artystycznej · 2:29"},
- en:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVE",kicker:"Young Musician of the Year 2026",title:"Saxophone perfection",subtitle:"Lena Maruchacz – finalist of the competition",source:"Centrum Edukacji Artystycznej · 2:29"},
- fr:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVES",kicker:"Jeune Musicien de l’année 2026",title:"La perfection au saxophone",subtitle:"Lena Maruchacz – finaliste du concours",source:"Centrum Edukacji Artystycznej · 2:29"}
+ en:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVE",kicker:"Młody Muzyk Roku 2026",title:"Saxophone perfection",subtitle:"Lena Maruchacz – finalist of the competition",source:"Centrum Edukacji Artystycznej · 2:29"},
+ fr:{category:"PORTRAIT",portfolio:"PORTFOLIO",archive:"ARCHIVES",kicker:"Młody Muzyk Roku 2026",title:"La perfection au saxophone",subtitle:"Lena Maruchacz – finaliste du concours",source:"Centrum Edukacji Artystycznej · 2:29"}
 };
 function extractVideoId(href){
  const short=/^https:\/\/(?:www\.)?youtu\.be\/([\w-]{11})(?:[?#\/]|$)/i.exec(href);

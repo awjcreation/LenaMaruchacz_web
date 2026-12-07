@@ -21,14 +21,14 @@
         "saxophone – Lena Maruchacz",
         "viola – Ewa Lubowicz",
         "piano – Michał Korzeń",
-        "Zenon Brzewski Warsaw String Orchestra",
+        "Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego",
         "conductor – Maksym Dondalski"
       ],
       "fr": [
         "saxophone – Lena Maruchacz",
         "alto – Ewa Lubowicz",
         "piano – Michał Korzeń",
-        "Orchestre à cordes Zenon Brzewski de Varsovie",
+        "Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego",
         "direction – Maksym Dondalski"
       ]
     },
@@ -47,9 +47,9 @@
       ]
     ],
     "context": {
-      "pl": "Koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego",
-      "en": "Zenon Brzewski Secondary Music School graduation concert",
-      "fr": "Concert de fin d’études de l’École secondaire de musique Zenon Brzewski"
+      "pl": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego",
+      "en": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego",
+      "fr": "Koncert Dyplomantów OSM II st. im. Zenona Brzewskiego"
     }
   },
   {
@@ -143,8 +143,8 @@
     },
     "venue": {
       "pl": "Łazienki Królewskie",
-      "en": "Royal Łazienki Park",
-      "fr": "Parc royal Łazienki"
+      "en": "Royal Łazienki",
+      "fr": "Łazienki Królewskie"
     },
     "credits": {
       "pl": [
@@ -176,9 +176,9 @@
     "id": "mokotonalia-2025",
     "date": "2025",
     "title": {
-      "pl": "Festiwal Mokotonalia",
-      "en": "Mokotonalia Festival",
-      "fr": "Festival Mokotonalia"
+      "pl": "Mokotonalia",
+      "en": "Mokotonalia",
+      "fr": "Mokotonalia"
     },
     "credits": {
       "pl": [
@@ -197,8 +197,8 @@
     "date": "2024-12-04",
     "title": {
       "pl": "Międzynarodowy Festiwal Saksofonowy",
-      "en": "International Saxophone Festival",
-      "fr": "Festival international de saxophone"
+      "en": "Międzynarodowy Festiwal Saksofonowy",
+      "fr": "Międzynarodowy Festiwal Saksofonowy"
     },
     "place": {
       "pl": "Przeworsk, Polska",
@@ -236,7 +236,7 @@
     "title": {
       "pl": "Zimowa Akademia Muzyki",
       "en": "Winter Music Academy",
-      "fr": "Académie d’hiver de musique"
+      "fr": "Zimowa Akademia Muzyki"
     },
     "place": {
       "pl": "Lusławice, Polska",
@@ -246,7 +246,7 @@
     "venue": {
       "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
       "en": "Krzysztof Penderecki European Centre for Music",
-      "fr": "Centre européen de musique Krzysztof Penderecki"
+      "fr": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego"
     },
     "credits": {
       "pl": [
@@ -281,7 +281,7 @@
     "venue": {
       "pl": "Warszawski Uniwersytet Medyczny",
       "en": "Medical University of Warsaw",
-      "fr": "Université de médecine de Varsovie"
+      "fr": "Warszawski Uniwersytet Medyczny"
     },
     "url": "https://www.wum.edu.pl/medycyna-artystow-na-naszej-uczelni",
     "credits": {
@@ -358,7 +358,7 @@
     "venue": {
       "pl": "Muzeum Historii Polski",
       "en": "Polish History Museum",
-      "fr": "Musée de l’histoire de la Pologne"
+      "fr": "Muzeum Historii Polski"
     },
     "url": "https://www.gov.pl/web/cea/konferencja-dodajmy-uczniom-skrzydel-program"
   },
@@ -431,7 +431,7 @@
     "date": "2026-04-14",
     "title": {
       "pl": "Finał konkursu Młody Muzyk Roku 2026",
-      "en": "Young Musician of the Year 2026 final",
+      "en": "Final of Młody Muzyk Roku 2026",
       "fr": "Finale du concours Młody Muzyk Roku 2026"
     },
     "place": {
@@ -441,8 +441,8 @@
     },
     "venue": {
       "pl": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego",
-      "en": "Witold Lutosławski Polish Radio Concert Studio",
-      "fr": "Studio de concert Witold Lutosławski de la Radio polonaise"
+      "en": "Witold Lutosławski Concert Studio of Polish Radio",
+      "fr": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego"
     },
     "credits": {
       "pl": [
@@ -457,7 +457,7 @@
       ],
       "fr": [
         "saxophone – Lena Maruchacz",
-        "Orchestre de la Radio polonaise à Varsovie",
+        "Orkiestra Polskiego Radia w Warszawie",
         "direction – Anna Duczmal-Mróz"
       ]
     },
@@ -531,7 +531,7 @@
     "venue": {
       "pl": "Pałac na Wyspie, Łazienki Królewskie",
       "en": "Palace on the Isle, Royal Łazienki",
-      "fr": "Palais sur l’île, parc royal Łazienki"
+      "fr": "Pałac na Wyspie, Łazienki Królewskie"
     },
     "credits": {
       "pl": [
@@ -597,7 +597,7 @@
     "title": {
       "pl": "Edu Virtuoso VII – instrumentalne talent show",
       "en": "Edu Virtuoso VII – Musical Talent Show",
-      "fr": "Edu Virtuoso VII – concours de talents instrumentaux"
+      "fr": "Edu Virtuoso VII – instrumentalne talent show"
     },
     "place": {
       "pl": "Szczecin, Polska",
@@ -607,7 +607,7 @@
     "venue": {
       "pl": "Filharmonia im. Mieczysława Karłowicza w Szczecinie",
       "en": "Mieczysław Karłowicz Philharmonic in Szczecin",
-      "fr": "Philharmonie Mieczysław Karłowicz de Szczecin"
+      "fr": "Filharmonia im. Mieczysława Karłowicza w Szczecinie"
     },
     "credits": {
       "pl": [
@@ -662,7 +662,7 @@
     "time": "16:00",
     "title": {
       "pl": "Koncert z cyklu „PREZENTACJE”",
-      "en": "PREZENTACJE recital series",
+      "en": "Concert in the PREZENTACJE series",
       "fr": "Concert du cycle « PREZENTACJE »"
     },
     "place": {
@@ -673,7 +673,7 @@
     "venue": {
       "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
       "en": "Krzysztof Penderecki European Centre for Music",
-      "fr": "Centre européen de musique Krzysztof Penderecki"
+      "fr": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego"
     },
     "credits": {
       "pl": [
@@ -696,8 +696,8 @@
     "date": "2026-10-23",
     "title": {
       "pl": "Wieczór Laureatów",
-      "en": "Laureates’ Evening",
-      "fr": "Soirée des lauréats"
+      "en": "Wieczór Laureatów",
+      "fr": "Wieczór Laureatów"
     },
     "place": {
       "pl": "Białystok, Polska",
@@ -706,8 +706,8 @@
     },
     "venue": {
       "pl": "Sala Koncertowa ZSM, ul. Podleśna 2",
-      "en": "Music Schools Complex Concert Hall, Podleśna 2",
-      "fr": "Salle de concert du complexe des écoles de musique, Podleśna 2"
+      "en": "Sala Koncertowa ZSM, ul. Podleśna 2",
+      "fr": "Sala Koncertowa ZSM, ul. Podleśna 2"
     },
     "repertoire": [
       {
@@ -732,7 +732,7 @@
       ],
       "fr": [
         "saxophone – Lena Maruchacz",
-        "Orchestre de l’Opéra et de la Philharmonie de Podlachie",
+        "Orkiestra Opery i Filharmonii Podlaskiej",
         "direction – Alicja Pacześniak-Słota"
       ]
     },
@@ -744,8 +744,8 @@
     "time": "18:30",
     "title": {
       "pl": "Galowy Koncert Barbórkowy",
-      "en": "St Barbara’s Day Gala Concert",
-      "fr": "Concert de gala de la Sainte-Barbe"
+      "en": "Galowy Koncert Barbórkowy",
+      "fr": "Galowy Koncert Barbórkowy"
     },
     "place": {
       "pl": "Konin, Polska",
@@ -754,8 +754,8 @@
     },
     "venue": {
       "pl": "CKiS – Dom Kultury „Oskard”",
-      "en": "CKiS – Oskard Cultural Centre",
-      "fr": "CKiS – Centre culturel Oskard"
+      "en": "CKiS – Dom Kultury „Oskard”",
+      "fr": "CKiS – Dom Kultury „Oskard”"
     },
     "credits": {
       "pl": [
@@ -765,12 +765,12 @@
       ],
       "en": [
         "saxophone – Lena Maruchacz",
-        "PAK KWB Konin Wind Orchestra",
+        "Orkiestra Dęta PAK KWB Konin",
         "conductor – Mirosław Pacześny"
       ],
       "fr": [
         "saxophone – Lena Maruchacz",
-        "Orchestre d’harmonie PAK KWB Konin",
+        "Orkiestra Dęta PAK KWB Konin",
         "direction – Mirosław Pacześny"
       ]
     },
@@ -782,8 +782,8 @@
     "time": "19:00",
     "title": {
       "pl": "Młodzi ZDOLNI Kameralnie",
-      "en": "Młodzi ZDOLNI Chamber Concert",
-      "fr": "Concert de musique de chambre « Młodzi ZDOLNI »"
+      "en": "Młodzi ZDOLNI Kameralnie",
+      "fr": "Młodzi ZDOLNI Kameralnie"
     },
     "place": {
       "pl": "Warszawa, Polska",
@@ -792,8 +792,8 @@
     },
     "venue": {
       "pl": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina",
-      "en": "Chopin University of Music Concert Hall",
-      "fr": "Salle de concert de l’Université de musique Frédéric-Chopin"
+      "en": "UMFC Concert Hall",
+      "fr": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina"
     },
     "repertoire": [
       {
@@ -829,9 +829,9 @@
     "date": "2027-03-20",
     "endDate": "2027-03-27",
     "title": {
-      "pl": "Andorra Sax Fest – XIII Międzynarodowy Konkurs Saksofonowy",
-      "en": "Andorra Sax Fest – XIII International Saxophone Competition",
-      "fr": "Andorra Sax Fest – XIIIe Concours international de saxophone"
+      "pl": "Andorra Sax Fest – XIII SOLO COMPETITION 2027",
+      "en": "Andorra Sax Fest – XIII SOLO COMPETITION 2027",
+      "fr": "Andorra Sax Fest – XIII SOLO COMPETITION 2027"
     },
     "place": {
       "pl": "Andora",
@@ -861,8 +861,8 @@
     "date": "2026-08-28",
     "title": {
       "pl": "Ta da da damm! – Koncert symfoniczny na zakończenie lata",
-      "en": "Ta da da damm! – End-of-summer symphonic concert",
-      "fr": "Ta da da damm! – Concert symphonique de fin d’été"
+      "en": "Ta da da damm! – Koncert symfoniczny na zakończenie lata",
+      "fr": "Ta da da damm! – Koncert symfoniczny na zakończenie lata"
     },
     "place": {
       "pl": "Olsztyn, Polska",
@@ -871,8 +871,8 @@
     },
     "venue": {
       "pl": "Filharmonia Warmińsko-Mazurska",
-      "en": "Warmian-Masurian Philharmonic",
-      "fr": "Philharmonie de Varmie-Mazurie"
+      "en": "Filharmonia Warmińsko-Mazurska",
+      "fr": "Filharmonia Warmińsko-Mazurska"
     },
     "url": "https://filharmonia.olsztyn.pl/koncerty/ta-da-da-dam/",
     "sources": [
@@ -882,6 +882,36 @@
           "pl": "Relacja",
           "en": "Report",
           "fr": "Compte rendu"
+        }
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Adam Kałduński",
+        "Orkiestra Filharmonii Warmińsko-Mazurskiej",
+        "dyrygent – Alexandr Iradyan"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Adam Kałduński",
+        "Feliks Nowowiejski Warmian-Masurian Philharmonic Orchestra in Olsztyn",
+        "conductor – Alexandr Iradyan"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Adam Kałduński",
+        "Orkiestra Filharmonii Warmińsko-Mazurskiej",
+        "direction – Alexandr Iradyan"
+      ]
+    },
+    "repertoire": [
+      {
+        "composer": "François Borne",
+        "work": {
+          "pl": "Fantaisie brillante na temat opery Carmen na saksofon i orkiestrę",
+          "en": "Fantaisie brillante on themes from Carmen for saxophone and orchestra",
+          "fr": "Fantaisie brillante sur des thèmes de Carmen pour saxophone et orchestre"
         }
       }
     ]
@@ -901,13 +931,16 @@
     },
     "credits": {
       "pl": [
-        "Orquesta Sinfónica de Las Palmas"
+        "saksofon – Lena Maruchacz",
+        "Orquesta Sinfónica de Las Palmas de Gran Canaria"
       ],
       "en": [
-        "Orquesta Sinfónica de Las Palmas"
+        "saxophone – Lena Maruchacz",
+        "Orquesta Sinfónica de Las Palmas de Gran Canaria"
       ],
       "fr": [
-        "Orquesta Sinfónica de Las Palmas"
+        "saxophone – Lena Maruchacz",
+        "Orquesta Sinfónica de Las Palmas de Gran Canaria"
       ]
     },
     "url": "https://canariasaxfest.es/"
