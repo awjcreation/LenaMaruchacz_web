@@ -146,7 +146,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
  }
  window.addEventListener('resize',realResize);
  // Fixed section navigation: follow the visible viewport without resizing content.
- var sectionNav=document.querySelector('.section-nav'),sectionNavFrame=0;
+ var sectionNav=document.querySelector('.section-nav'),sectionNavFrame=0,heroCtaBottom=null;
  var navButtons=sectionNav?Array.from(sectionNav.querySelectorAll('button[data-section-action]')):[];
  function currentSectionIndex(){
   var v=window.visualViewport,edge=inset()+(v&&Math.abs(v.scale-1)<.01?v.offsetTop:0);
@@ -160,8 +160,13 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
   var v=window.visualViewport,zoomed=v&&Math.abs(v.scale-1)>=.01,index=currentSectionIndex();
   var visible=v&&!zoomed?v.height:viewport();
   var offset=v&&!zoomed?Math.max(0,viewport()-v.height-v.offsetTop):0;
-  sectionNav.style.setProperty('--section-nav-offset',offset+'px');
-  sectionNav.style.setProperty('--section-nav-available',Math.max(0,visible-inset()-24)+'px');
+  // At the hero, use the CTA's cached resting position; do not chase it during scroll.
+  var heroBottom=index===0&&heroCtaBottom!==null&&heroCtaBottom>=inset()+144?Math.max(0,visible-heroCtaBottom):0;
+  var navBottom=heroBottom?offset+heroBottom:0;
+  function navStyle(name,value){if(sectionNav.style.getPropertyValue(name)!==value)sectionNav.style.setProperty(name,value);}
+  navStyle('--section-nav-offset',offset+'px');
+  navStyle('--section-nav-hero-bottom',navBottom+'px');
+  navStyle('--section-nav-available',Math.max(0,visible-inset()-Math.max(24,heroBottom+12))+'px');
   sectionNav.hidden=zoomed||visible-inset()<132;
   if(sectionNav.hidden)return;
   navButtons.forEach(function(b){
@@ -186,6 +191,9 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
  window.addEventListener('resize',scheduleSectionNav,{passive:true});
  window.addEventListener('pageshow',scheduleSectionNav);
  window.addEventListener('lena-layout-change',scheduleSectionNav);
+ window.addEventListener('lena-hero-position-change',function(e){
+  if(e.detail&&Number.isFinite(e.detail.ctaBottom)){heroCtaBottom=e.detail.ctaBottom;scheduleSectionNav();}
+ });
  window.addEventListener('lena-refresh-reveal',scheduleSectionNav);
  if(window.visualViewport){window.visualViewport.addEventListener('resize',scheduleSectionNav,{passive:true});window.visualViewport.addEventListener('scroll',scheduleSectionNav,{passive:true});}
  if('ResizeObserver'in window){var navObserver=new ResizeObserver(scheduleSectionNav);sections.forEach(function(s){navObserver.observe(s);});}
@@ -298,6 +306,7 @@ scheduleSectionNav();
   var ratio=staged?currentHeight/normalHeight:1;
   var stageOffset=staged?h.top-hr.top:0;
   hero.style.setProperty('--hero-viewport-ratio',String(ratio));
+  var ctaBottom=null;
   if(m&&c){
    c.style.marginTop=Math.max(0,m.offsetHeight-c.offsetHeight)+'px';
    c.style.setProperty('--cta-mid-offset','0px');c.style.setProperty('--cta-x-offset','0px');
@@ -313,11 +322,13 @@ scheduleSectionNav();
    var visualTop=Math.min(barBox.top,labelBox.top,pr.top,ringTop);
    var visualBottom=Math.max(barBox.bottom,labelBox.bottom,pr.bottom,ringBottom);
    var availableGap=hr.top+currentHeight-12-authorBox.bottom-(visualBottom-visualTop);
-   var gap=Math.max(0,Math.min(20*ratio,availableGap));
+   var gap=Math.max(0,Math.min(27*ratio,availableGap));
    c.style.setProperty('--cta-x-offset',(authorBox.left-barBox.left)+'px');
-   c.style.setProperty('--cta-mid-offset',(authorBox.bottom+gap-visualTop)+'px');
+   var ctaOffset=authorBox.bottom+gap-visualTop;
+   c.style.setProperty('--cta-mid-offset',ctaOffset+'px');
+   ctaBottom=visualBottom+ctaOffset-hr.top;
   }
-  window.dispatchEvent(new Event('lena-hero-position-change'));
+  window.dispatchEvent(new CustomEvent('lena-hero-position-change',{detail:{ctaBottom:ctaBottom}}));
  }
  if('ResizeObserver'in window){var ro=new ResizeObserver(schedule);ro.observe(hero);var stage=hero.querySelector('.hero-stage');if(stage)ro.observe(stage);ro.observe(photo);var motto=copy.querySelector('.motto');if(motto)ro.observe(motto);ro.observe(reference);}
  window.addEventListener('resize',schedule,{passive:true});

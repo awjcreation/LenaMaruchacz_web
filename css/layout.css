@@ -1287,7 +1287,7 @@ footer .rights { font-size:10.08px; color:inherit; }
 #navigation summary > .menu-section-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
 
 /* Section navigation D — narrow visual rail, extended inward touch targets. */
-.section-nav { position:fixed; z-index:20; right:env(safe-area-inset-right,0px); bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--section-nav-offset,0px)); width:56px; display:flex; flex-direction:column; align-items:stretch; color:var(--gold); --section-nav-bg:rgba(8,8,8,.68); --section-nav-visual-width:22px; isolation:isolate; --section-nav-target:clamp(32px,calc(var(--section-nav-available,176px) / 4),44px); }
+.section-nav { position:fixed; z-index:20; right:env(safe-area-inset-right,0px); bottom:max(calc(12px + env(safe-area-inset-bottom,0px) + var(--section-nav-offset,0px)),var(--section-nav-hero-bottom,0px)); width:56px; display:flex; flex-direction:column; align-items:stretch; color:var(--gold); --section-nav-bg:rgba(8,8,8,.68); --section-nav-visual-width:22px; isolation:isolate; --section-nav-target:clamp(32px,calc(var(--section-nav-available,176px) / 4),44px); }
 .section-nav::before { content:""; position:absolute; inset-block:0; right:0; width:var(--section-nav-visual-width); background:var(--section-nav-bg); border-radius:4px 0 0 4px; z-index:-1; pointer-events:none; }
 .section-nav.on-light { color:var(--gold-on-light); --section-nav-bg:rgba(245,242,237,.82); }
 .section-nav[hidden] { display:none; }
