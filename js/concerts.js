@@ -62,7 +62,7 @@ function syncPortfolio(records,lang){
 }
 
 /* Same event source and expiry rule as the calendar. */
-const heroWords={pl:["Najbliższy występ","Pełne kalendarium","Rozwiń zapowiedź","Zwiń zapowiedź"],en:["Next performance","Full calendar","Expand next performance","Collapse next performance"],fr:["Prochain concert","Calendrier complet","Développer l’annonce","Réduire l’annonce"]};
+const heroWords={pl:["Najbliższy koncert","Pełne kalendarium","Rozwiń zapowiedź","Zwiń zapowiedź"],en:["Next concert","Full calendar","Expand concert announcement","Collapse concert announcement"],fr:["Prochain concert","Calendrier complet","Développer l’annonce","Réduire l’annonce"]};
 function setHeroDrawer(drawer,open){
  if(!drawer)return;
  drawer.classList.toggle("is-open",open);
@@ -70,7 +70,7 @@ function setHeroDrawer(drawer,open){
  const w=heroWords[document.documentElement.lang]||heroWords.pl;
  if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",w[open?3:2]);}
  if(panel)panel.inert=!open;
- // Only the expanded calendar icon is an independent navigation link.
+ // The full calendar text link is available only in the expanded caption.
  if(calendar){
   if(open){calendar.setAttribute("href","#concerts");calendar.setAttribute("aria-label",w[1]);calendar.title=w[1];calendar.removeAttribute("aria-hidden");calendar.removeAttribute("tabindex");}
   else{["href","aria-label","title"].forEach(attr=>calendar.removeAttribute(attr));calendar.setAttribute("aria-hidden","true");calendar.setAttribute("tabindex","-1");}
