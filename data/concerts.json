@@ -39,7 +39,13 @@
       "fr": "Création mondiale"
     },
     "workTitle": true,
-    "composer": "Dawid Lubowicz"
+    "composer": "Dawid Lubowicz",
+    "recordings": [
+      [
+        "recording-lrKtxJTXiU8",
+        "Lubowicz – The Power of Life"
+      ]
+    ]
   },
   {
     "id": "scholarship-2026",
@@ -195,12 +201,12 @@
     },
     "recordings": [
       [
-        "maurice-tableaux",
-        "Maurice – Tableaux de Provence"
+        "https://www.youtube.com/watch?v=N6P-B8VC5rk",
+        "Maurice – Tableaux de Provence · YouTube"
       ],
       [
-        "salleras-caprice",
-        "Salleras – Caprice No. 3"
+        "https://www.youtube.com/watch?v=AI3ghNhwXn0",
+        "Salleras – Caprice No. 3 · YouTube"
       ]
     ]
   },
@@ -238,8 +244,8 @@
     },
     "recordings": [
       [
-        "creston-sonata",
-        "Creston – Sonata, op. 19"
+        "https://www.youtube.com/watch?v=_UgC7mdXUCQ",
+        "Creston – Sonata, op. 19 · YouTube"
       ]
     ]
   },
@@ -334,5 +340,89 @@
         "Lena Maruchacz"
       ]
     }
+  },
+  {
+    "id": "diploma-recital-2026",
+    "date": "2026-04",
+    "title": {
+      "pl": "Recital dyplomowy",
+      "en": "Diploma recital",
+      "fr": "Récital de fin d’études"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "repertoire": [
+      {
+        "composer": "André Waignein",
+        "work": "Rhapsody for Alto Saxophone · I"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
+    },
+    "recordings": [
+      [
+        "waignein-rhapsody",
+        "Waignein – Rhapsody for Alto Saxophone"
+      ]
+    ]
+  },
+  {
+    "id": "young-musician-final-2026",
+    "date": "2026-04-14",
+    "title": {
+      "pl": "Finał konkursu Młody Muzyk Roku 2026",
+      "en": "Young Musician of the Year 2026 final",
+      "fr": "Finale du concours Młody Muzyk Roku 2026"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego",
+      "en": "Witold Lutosławski Polish Radio Concert Studio",
+      "fr": "Studio de concert Witold Lutosławski de la Radio polonaise"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Polskiego Radia w Warszawie",
+        "dyrygent – Anna Duczmal-Mróz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Polish Radio Orchestra in Warsaw",
+        "conductor – Anna Duczmal-Mróz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre de la Radio polonaise à Varsovie",
+        "direction – Anna Duczmal-Mróz"
+      ]
+    },
+    "url": "https://www.gov.pl/web/kultura/znamy-zwyciezce-konkursu-mlody-muzyk-roku-2026",
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=dlDB3QvBgIc",
+        "YouTube"
+      ]
+    ]
   }
 ]
