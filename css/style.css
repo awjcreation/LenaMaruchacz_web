@@ -1323,8 +1323,9 @@ main > section.about .section-title { font-size:clamp(37.8px,4.2vw,54.6px); line
 main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px); line-height:1.25; }
 .about .section-title { grid-column:2; padding-inline:0; text-align:right; }
 .biography .section-title { grid-column:1; padding-inline:0; text-align:left; }
-.about .inner > div > p {
- grid-column:1/-1; grid-row:2; margin:0; align-self:center;
+.about .inner > div > .about-copy {
+ grid-column:1/-1; grid-row:2; min-width:0; align-self:center;
+ display:grid; grid-template-columns:minmax(0,1fr); gap:1em;
 }
 /* Biography — editorial rhythm, authentic concert photograph and premiere. */
 .biography .biography-copy {
