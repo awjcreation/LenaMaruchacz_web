@@ -66,15 +66,10 @@ const heroWords={pl:["Najbliższy koncert","Pełne kalendarium","Rozwiń zapowie
 function setHeroDrawer(drawer,open){
  if(!drawer)return;
  drawer.classList.toggle("is-open",open);
- const button=drawer.querySelector(".hero-concert-toggle"),panel=drawer.querySelector(".hero-concert-panel"),calendar=drawer.querySelector(".hero-concert-all");
+ const button=drawer.querySelector(".hero-concert-toggle"),panel=drawer.querySelector(".hero-concert-panel");
  const w=heroWords[document.documentElement.lang]||heroWords.pl;
  if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",w[open?3:2]);}
  if(panel)panel.inert=!open;
- // The full calendar text link is available only in the expanded caption.
- if(calendar){
-  if(open){calendar.setAttribute("href","#concerts");calendar.setAttribute("aria-label",w[1]);calendar.title=w[1];calendar.removeAttribute("aria-hidden");calendar.removeAttribute("tabindex");}
-  else{["href","aria-label","title"].forEach(attr=>calendar.removeAttribute(attr));calendar.setAttribute("aria-hidden","true");calendar.setAttribute("tabindex","-1");}
- }
 }
 function nextHeroEvent(events,today){
  return events.filter(e=>e&&/^[a-z0-9-]+$/.test(e.id||"")&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&(e.endDate||e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
@@ -94,7 +89,7 @@ function positionHeroDrawer(){
  if(!drawer||drawer.hidden||!quote||!drawer.offsetParent)return;
  const parent=drawer.offsetParent.getBoundingClientRect(),label=quote.getBoundingClientRect(),details=drawer.querySelector(".hero-concert-details");
  if(details){const width=Math.ceil(details.getBoundingClientRect().width)+"px";if(drawer.style.getPropertyValue("--concert-content-width")!==width)drawer.style.setProperty("--concert-content-width",width);}
- const bottom=Math.max(0,parent.bottom-label.top+37);
+ const bottom=Math.max(0,parent.bottom-label.top+47);
  drawer.style.setProperty("--concert-drawer-bottom",bottom+"px");
 }
 let drawerLayoutFrame=0;
@@ -124,13 +119,7 @@ function syncHeroDrawer(events,lang,today){
  add("hero-concert-name",name);
  add("hero-concert-meta",[subtitle,get(event.venue),get(event.place)].filter(Boolean).join(" · "));
  details.replaceChildren(...nodes);
- const eventUrl=get(event.url);
- if(/^https:\/\/[^\s]+$/.test(eventUrl)){
-  details.href=eventUrl;details.target="_blank";details.rel="noopener noreferrer";
-  details.title=get(event.urlLabel)||name;
- }else{
-  ["href","target","rel","title"].forEach(attr=>details.removeAttribute(attr));
- }
+ details.setAttribute("href","#concerts");details.title=w[1];
  setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;positionHeroDrawer();scheduleHeroDrawer();
 }
 document.addEventListener("click",e=>{
@@ -140,7 +129,7 @@ document.addEventListener("click",e=>{
   return;
  }
  if(e.target.closest(".hero-concert-toggle")){setHeroDrawer(drawer,false);return;}
- if(!drawer.contains(e.target)||e.target.closest(".hero-concert-all"))setHeroDrawer(drawer,false);
+ if(!drawer.contains(e.target)||e.target.closest(".hero-concert-details"))setHeroDrawer(drawer,false);
 });
 document.addEventListener("keydown",e=>{
  if(e.key!=="Escape")return;const drawer=document.querySelector(".hero-concert-drawer.is-open");

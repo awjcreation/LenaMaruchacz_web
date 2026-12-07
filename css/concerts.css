@@ -55,37 +55,34 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month .lm-date-main { font-size:clamp(14px,2.2vw,23px); }
 
 
-/* Hero: horizontal concert drawer, flush with the left edge. */
+/* Hero: minimal concert drawer with a shared height in both states. */
 .hero .hero-concert-drawer {
-  --concert-tab-width:54px;
-  --concert-rail-width:24px;
-  --concert-tab-height:44px;
+  --concert-rail-width:30px;
+  --concert-tab-height:55px;
   --concert-banner-width:min(92vw,1180px);
+  --concert-text-inset:clamp(17.5px,3vw,30px);
   position:absolute; inset-inline-start:0;
   bottom:var(--concert-drawer-bottom,30%); z-index:5;
-  box-sizing:border-box; width:var(--concert-tab-width); color:var(--gold);
+  box-sizing:border-box; width:var(--concert-rail-width); color:var(--gold);
   transition:width 300ms ease;
 }
 .hero .hero-concert-drawer[hidden] { display:none; }
 .hero .hero-concert-drawer.is-open { width:min(var(--concert-banner-width),calc(var(--concert-rail-width) + var(--concert-content-width,0px))); }
 .hero .hero-concert-caption {
-  position:absolute; inset-inline:clamp(14px,2.4vw,24px) 6px; bottom:calc(100% + 3px);
-  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  position:absolute; inset-inline-start:var(--concert-text-inset); bottom:calc(100% + 3.75px);
   color:var(--gold); text-shadow:0 1px 5px #080808,0 1px 2px #080808;
   opacity:0; visibility:hidden; pointer-events:none; transition:opacity 180ms ease,visibility 0s linear 180ms;
 }
-.hero .hero-concert-drawer.is-open .hero-concert-caption { opacity:1; visibility:visible; pointer-events:auto; transition-delay:120ms,0s; }
+.hero .hero-concert-drawer.is-open .hero-concert-caption { opacity:1; visibility:visible; transition-delay:120ms,0s; }
 .hero .hero-concert-heading {
-  margin:0; font:500 clamp(9px,2.15vw,12px)/1.3 var(--ui);
+  margin:0; font:500 clamp(11.25px,2.6875vw,15px)/1.3 var(--ui);
   text-transform:uppercase; letter-spacing:.075em; white-space:nowrap;
 }
-.hero .hero-concert-all { color:inherit; font:400 clamp(9px,2.15vw,12px)/1.3 var(--ui); text-decoration:none; white-space:nowrap; }
-.hero .hero-concert-all:is(:hover,:focus-visible) { text-decoration:underline; }
 .hero .hero-concert-inner {
   box-sizing:border-box; width:100%; min-height:var(--concert-tab-height);
   display:flex; align-items:stretch; overflow:hidden;
-  border:1px solid var(--gold); border-inline-start:0; border-radius:0 6px 6px 0;
-  background:rgba(8,8,8,.83); font:400 12px/1.35 var(--ui);
+  border:1px solid var(--gold); border-inline-start:0; border-radius:0 7.5px 7.5px 0;
+  background:rgba(8,8,8,.83); font:400 15px/1.35 var(--ui);
 }
 .hero .hero-concert-panel {
   flex:1 1 0; min-width:0; overflow:hidden; color:var(--paper);
@@ -94,35 +91,28 @@ main > section.section.lm-archive .section-title { margin-bottom:12.24px; }
 .hero .hero-concert-drawer.is-open .hero-concert-panel { visibility:visible; pointer-events:auto; }
 .hero .hero-concert-details {
   box-sizing:border-box; width:max-content; max-width:calc(var(--concert-banner-width) - var(--concert-rail-width));
-  display:grid; gap:2px; padding:5px clamp(14px,2.4vw,24px);
+  display:grid; gap:2.5px; padding:6.25px var(--concert-text-inset);
   overflow-wrap:anywhere; color:inherit; text-decoration:none;
 }
 .hero .hero-concert-details[href] { cursor:pointer; }
 .hero .hero-concert-details[href]:is(:hover,:focus-visible) .hero-concert-name { text-decoration:underline; text-underline-offset:.16em; }
 .hero .hero-concert-details[href]:focus-visible { outline-offset:-3px; }
-.hero .hero-concert-date { color:var(--gold); font:400 clamp(13px,3.4vw,19px)/1.15 var(--display); }
-.hero .hero-concert-name { color:var(--paper); font:400 clamp(16px,4vw,23px)/1.12 var(--display); }
-.hero .hero-concert-meta { color:var(--muted-dark); font-size:clamp(10px,2.4vw,12px); line-height:1.35; }
+.hero .hero-concert-date { color:var(--gold); font:400 clamp(16.25px,4.25vw,23.75px)/1.15 var(--display); }
+.hero .hero-concert-name { color:var(--paper); font:400 clamp(20px,5vw,28.75px)/1.12 var(--display); }
+.hero .hero-concert-meta { color:var(--muted-dark); font-size:clamp(12.5px,3vw,15px); line-height:1.35; }
 .hero .hero-concert-controls {
-  flex:0 0 calc(var(--concert-tab-width) - 1px); box-sizing:border-box;
-  display:grid; grid-template-columns:minmax(0,1fr) calc(var(--concert-rail-width) - 1px); align-items:stretch; align-self:stretch;
+  flex:0 0 calc(var(--concert-rail-width) - 1px); box-sizing:border-box;
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; align-self:stretch;
 }
-.hero .hero-concert-drawer.is-open .hero-concert-controls { flex-basis:calc(var(--concert-rail-width) - 1px); grid-template-columns:minmax(0,1fr); }
-.hero .hero-concert-calendar-mark { display:grid; place-items:center; min-width:0; }
-.hero .hero-concert-drawer.is-open .hero-concert-calendar-mark { display:none; }
 .hero .hero-concert-toggle {
   box-sizing:border-box; display:grid; place-items:center; align-self:stretch;
   width:100%; min-width:0; min-height:calc(var(--concert-tab-height) - 2px); padding:0;
-  border:0; border-inline-start:1px solid rgba(201,173,133,.18);
-  background:rgba(201,173,133,.10); color:var(--gold); cursor:pointer;
+  border:0; background:rgba(201,173,133,.10); color:var(--gold); cursor:pointer;
 }
-.hero .hero-concert-all:focus-visible,.hero .hero-concert-toggle:focus-visible { outline-offset:-4px; }
-.hero .hero-concert-icon { display:block; width:27.6px; height:27.6px; }
-.hero .hero-concert-chevron { display:block; width:11px; height:18px; transition:transform 300ms ease; }
+.hero .hero-concert-drawer.is-open .hero-concert-toggle { border-inline-start:1px solid rgba(201,173,133,.18); }
+.hero .hero-concert-toggle:focus-visible { outline-offset:-4px; }
+.hero .hero-concert-chevron { display:block; width:13.75px; height:22.5px; transition:transform 300ms ease; }
 .hero .hero-concert-drawer.is-open .hero-concert-chevron { transform:rotate(180deg); }
-@media (min-width:650px) {
-  .hero .hero-concert-drawer { --concert-tab-width:60px; }
-}
 @media (prefers-reduced-motion:reduce) {
   .hero .hero-concert-drawer,.hero .hero-concert-caption,.hero .hero-concert-chevron { transition:none; }
 }
