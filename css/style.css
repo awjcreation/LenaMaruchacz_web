@@ -1515,6 +1515,18 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
   color:inherit;
 }
 
+/* Selected concert programmes and reports, independent of the video grid. */
+.portfolio .portfolio-events { margin-top:clamp(36px,6vw,64px); min-width:0; }
+.portfolio .portfolio-events h3 { margin:0 0 22px; font-size:clamp(23px,3vw,32px); line-height:1.2; }
+.portfolio .portfolio-event-list { display:grid; gap:20px; }
+.portfolio .portfolio-event-list p { margin:0; font-size:clamp(14px,1.3vw,16px); line-height:1.55; }
+.portfolio .portfolio-event-list .event-date { display:block; font-size:.8em; color:#d8b98e; }
+.portfolio .portfolio-event-list .event-title { display:block; font-weight:500; color:inherit; }
+.portfolio .portfolio-event-list .event-place { display:block; color:#d8b98e; }
+.portfolio .portfolio-event-list .event-source { color:#d8b98e; text-decoration:underline; text-underline-offset:.18em; }
+.portfolio .portfolio-event-list .event-source:hover,.portfolio .portfolio-event-list .event-source:focus-visible { color:#f5f2ed; }
+
+
 /* Preserve proper names and work titles in the Portfolio submenu. */
 #navigation .portfolio-subnav a { text-transform:none; overflow-wrap:anywhere; padding-block:2px; }
 #navigation .portfolio-subnav em { font-style:italic; }
