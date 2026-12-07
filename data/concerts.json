@@ -2,11 +2,7 @@
   {
     "id": "power-of-life",
     "date": "2026-02-06",
-    "title": {
-      "pl": "Prawykonanie – The Power of Life",
-      "en": "World premiere – The Power of Life",
-      "fr": "Création mondiale – The Power of Life"
-    },
+    "title": "The Power of Life",
     "place": {
       "pl": "Warszawa, Polska",
       "en": "Warsaw, Poland",
@@ -14,11 +10,33 @@
     },
     "venue": "Nowa Miodowa",
     "credits": {
-      "pl": "Dawid Lubowicz • altówka – Ewa Lubowicz; fortepian – Michał Korzeń; Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego; dyrygent – Maksym Dondalski",
-      "en": "Dawid Lubowicz • viola – Ewa Lubowicz; piano – Michał Korzeń; Zenon Brzewski Warsaw String Orchestra; conductor – Maksym Dondalski",
-      "fr": "Dawid Lubowicz • alto – Ewa Lubowicz ; piano – Michał Korzeń ; Orchestre à cordes Zenon Brzewski de Varsovie ; direction – Maksym Dondalski"
+      "pl": [
+        "altówka – Ewa Lubowicz",
+        "fortepian – Michał Korzeń",
+        "Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego",
+        "dyrygent – Maksym Dondalski"
+      ],
+      "en": [
+        "viola – Ewa Lubowicz",
+        "piano – Michał Korzeń",
+        "Zenon Brzewski Warsaw String Orchestra",
+        "conductor – Maksym Dondalski"
+      ],
+      "fr": [
+        "alto – Ewa Lubowicz",
+        "piano – Michał Korzeń",
+        "Orchestre à cordes Zenon Brzewski de Varsovie",
+        "direction – Maksym Dondalski"
+      ]
     },
-    "url": "https://nowamiodowa.pl/pl/wydarzenie/koncert-dyplomantow-osm-ii-st-im-zenona-brzewskiego-2026"
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/koncert-dyplomantow-osm-ii-st-im-zenona-brzewskiego-2026",
+    "kicker": {
+      "pl": "Prawykonanie",
+      "en": "World premiere",
+      "fr": "Création mondiale"
+    },
+    "workTitle": true,
+    "composer": "Dawid Lubowicz"
   },
   {
     "id": "scholarship-2026",
@@ -45,9 +63,9 @@
     },
     "venue": "Nowa Miodowa",
     "credits": {
-      "pl": "Jacques Ibert – Concertino da camera; dyrygent – Wojciech Rodek",
-      "en": "Jacques Ibert – Concertino da camera; conductor – Wojciech Rodek",
-      "fr": "Jacques Ibert – Concertino da camera ; direction – Wojciech Rodek"
+      "pl": "dyrygent – Wojciech Rodek",
+      "en": "conductor – Wojciech Rodek",
+      "fr": "direction – Wojciech Rodek"
     },
     "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-sinfonia-iuventus-21-11-25",
     "recordings": [
@@ -55,6 +73,12 @@
         "ibert-concertino",
         "Ibert – Concertino da camera"
       ]
+    ],
+    "repertoire": [
+      {
+        "composer": "Jacques Ibert",
+        "work": "Concertino da camera"
+      }
     ]
   },
   {
