@@ -82,6 +82,27 @@ function heroDate(event,lang){
  }
  return typeof format.formatRange==="function"?format.formatRange(start,end):format.format(start)+" – "+format.format(end);
 }
+/* Position relative to the actual artist identity, not viewport height. */
+function positionHeroDrawer(){
+ const drawer=document.querySelector(".hero-concert-drawer"),identity=document.querySelector(".hero .hero-identity");
+ if(!drawer||drawer.hidden||!identity||!drawer.offsetParent)return;
+ const parent=drawer.offsetParent.getBoundingClientRect(),label=identity.getBoundingClientRect();
+ const top=Math.max(0,Math.min(label.bottom-parent.top+14,parent.height-46));
+ drawer.style.setProperty("--concert-drawer-position",top+"px");
+}
+let drawerLayoutFrame=0;
+function scheduleHeroDrawer(){
+ if(!drawerLayoutFrame)drawerLayoutFrame=requestAnimationFrame(()=>{drawerLayoutFrame=0;positionHeroDrawer();});
+}
+window.addEventListener("resize",scheduleHeroDrawer,{passive:true});
+window.addEventListener("lena-layout-change",scheduleHeroDrawer);
+window.addEventListener("lena-refresh-reveal",scheduleHeroDrawer);
+if("ResizeObserver" in window){
+ const drawerObserver=new ResizeObserver(scheduleHeroDrawer);
+ const identity=document.querySelector(".hero .hero-identity"),hero=document.querySelector(".hero");
+ if(identity)drawerObserver.observe(identity);if(hero)drawerObserver.observe(hero);
+}
+if(document.fonts)document.fonts.ready.then(scheduleHeroDrawer);
 function syncHeroDrawer(events,lang,today){
  const drawer=document.querySelector(".hero-concert-drawer");if(!drawer)return;
  const event=nextHeroEvent(events,today);
@@ -97,7 +118,7 @@ function syncHeroDrawer(events,lang,today){
  add("hero-concert-name",name);add("hero-concert-subtitle",subtitle);
  add("hero-concert-place",[get(event.venue),get(event.place)].filter(Boolean).join(" · "));
  details.replaceChildren(...nodes);
- setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;
+ setHeroDrawer(drawer,drawer.classList.contains("is-open"));drawer.hidden=false;scheduleHeroDrawer();
 }
 document.addEventListener("click",e=>{
  const drawer=document.querySelector(".hero-concert-drawer");if(!drawer||drawer.hidden)return;
@@ -114,7 +135,8 @@ function localDay(){const d=new Date();return d.getFullYear()+"-"+String(d.getMo
 function openHash(){const id=location.hash.slice(1);if(!id.startsWith("event-"))return;const el=document.getElementById(id);if(el){const group=el.closest("details");if(group&&!group.open)group.open=true;}}
 function refresh(force){if(!records)return;const lang=document.documentElement.lang,day=localDay();if(!force&&lang===currentLang&&day===currentDay)return;const u=document.getElementById("concert-upcoming-list"),a=document.getElementById("concert-archive-list");if(!u||!a)return;const old=new Map(Array.from(a.querySelectorAll("details[data-year]"),x=>[x.dataset.year,x.open]));const html=render(records,lang,dict,day);if(u.innerHTML!==html.upcoming)u.innerHTML=html.upcoming;if(a.innerHTML!==html.archive){a.innerHTML=html.archive;a.querySelectorAll("details[data-year]").forEach(x=>{if(old.has(x.dataset.year))x.open=old.get(x.dataset.year);});}syncPortfolio(records,lang);syncHeroDrawer(records,lang,day);currentLang=lang;currentDay=day;openHash();}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#event-"]');if(!a)return;const target=document.getElementById(a.hash.slice(1));const group=target&&target.closest("details");if(group)group.open=true;},true);
-window.addEventListener("hashchange",openHash);window.addEventListener("lena-refresh-reveal",()=>refresh(true));document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false);});
+window.addEventListener("hashchange",openHash);window.addEventListener("lena-refresh-reveal",()=>refresh(true));
+new MutationObserver(()=>refresh(false)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false);});
 openHash();
 fetch("data/concerts.json?v=20261207-young-musician-report",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Calendar unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("Invalid calendar");records=data;refresh(false);}).catch(()=>{/* Static archive remains as fallback. */});
 setInterval(()=>refresh(false),60000);

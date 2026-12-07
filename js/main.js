@@ -170,6 +170,8 @@ scheduleNextArrow();
  var busy=false,root=document.documentElement;
  var selectors=['.skip','.brand','#navigation','.site-header .language','main','footer','.back-to-top'];
  function sync(a,b){
+  // Calendar content is managed by concerts.js, not static language templates.
+  if(a.nodeType===1&&a.matches('.hero-concert-drawer'))return;
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(document.importNode(b,true));return;}
   if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}
   if(a.nodeType!==1)return;
@@ -193,6 +195,8 @@ scheduleNextArrow();
    var anchor=Array.from(document.querySelectorAll('main .portfolio-item[id]')).find(atReadingPosition)||Array.from(document.querySelectorAll('main > section')).find(atReadingPosition);
    var offset=anchor?anchor.getBoundingClientRect().top:0;
    selectors.forEach(function(s){var a=document.querySelector(s),b=doc.querySelector(s);if(a&&b)sync(a,b);});document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(function(n){var k=n.hasAttribute('name')?'name':'property',b=doc.querySelector('meta['+k+'="'+n.getAttribute(k)+'"]');if(b)n.content=b.content;});document.querySelectorAll('link[rel="alternate"]').forEach(function(n){n.remove();});doc.querySelectorAll('link[rel="alternate"]').forEach(function(n){document.head.appendChild(document.importNode(n,true));});
+   // Reconcile the hero explicitly even when dynamic sections differ in structure.
+   ['.hero-language','.hero-identity','.hero-copy'].forEach(function(s){var a=document.querySelector(s),b=doc.querySelector(s);if(a&&b)sync(a,b);});
    root.lang=doc.documentElement.lang;document.title=doc.title;
    if(push)history.pushState(null,'',url.pathname+url.search+location.hash);
    if(y>8&&anchor&&anchor.isConnected){var bounds=anchor.getBoundingClientRect();var preserved=Math.max(edge-bounds.height+1,offset);var delta=bounds.top-preserved;if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});}
