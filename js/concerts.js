@@ -54,6 +54,6 @@ function refresh(force){if(!records)return;const lang=document.documentElement.l
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#event-"]');if(!a)return;const target=document.getElementById(a.hash.slice(1));const group=target&&target.closest("details");if(group)group.open=true;},true);
 window.addEventListener("hashchange",openHash);window.addEventListener("lena-refresh-reveal",()=>refresh(true));document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false);});
 openHash();
-fetch("data/concerts.json?v=20261207-direct-event-links",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Calendar unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("Invalid calendar");records=data;refresh(false);}).catch(()=>{/* Static archive remains as fallback. */});
+fetch("data/concerts.json?v=20261207-event-description-labels",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Calendar unavailable");return r.json();}).then(data=>{if(!Array.isArray(data))throw Error("Invalid calendar");records=data;refresh(false);}).catch(()=>{/* Static archive remains as fallback. */});
 setInterval(()=>refresh(false),60000);
 })();
