@@ -1335,7 +1335,7 @@ main > section.biography .section-title { font-size:clamp(28.08px,3.24vw,38.88px
 .biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
 .biography .biography-copy .biography-personal {
  margin:2px 0 14px auto; padding:0 0 0 clamp(14px,2vw,22px);
- max-width:34ch; border-inline-start:1px solid #b29872;
+ max-width:30.6ch; border-inline-start:1px solid #b29872;
  text-align:right; font-family:var(--ui); font-size:clamp(14px,1.15vw,16px);
  font-weight:400; line-height:1.65; color:var(--ink);
 }
