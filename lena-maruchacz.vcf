@@ -5,7 +5,9 @@ FN:Lena Maruchacz
 TITLE:Saxophonist
 NOTE:Saxophonist
 URL;TYPE=WORK:https://awjcreation.github.io/LenaMaruchacz_web/
-EMAIL;TYPE=INTERNET,WORK:hello@lenamaruchacz.com
+EMAIL;TYPE=INTERNET,WORK,PREF:contact@lenamaruchacz.com
+EMAIL;TYPE=INTERNET,WORK:kontakt@lenamaruchacz.com
+EMAIL;TYPE=INTERNET,WORK:bonjour@lenamaruchacz.com
 item1.URL:https://www.facebook.com/share/1EEVRzirth/
 item1.X-ABLabel:Facebook
 item2.URL:https://www.instagram.com/lena_maruchacz/
