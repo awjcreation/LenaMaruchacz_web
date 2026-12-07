@@ -11,11 +11,9 @@ function dateRail(e,up){
  const shortDay=s=>lang==="pl"&&s.slice(5,7)==="05"?Number(s.slice(8))+" maja":new Intl.DateTimeFormat(locale,{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(s+"T12:00:00Z"));
  const range=a.length===10&&/^\d{4}-\d{2}-\d{2}$/.test(b)&&a!==b,cross=range&&a.slice(0,7)!==b.slice(0,7);
  const main=a.length===4?a:a.length===7?month(a,false):range?(cross?shortDay(a)+" – "+shortDay(b):p[2]+"–"+Number(b.slice(8))):String(p[2]);
- const sub=a.length===10?(cross?(up?(a.slice(0,4)===b.slice(0,4)?a.slice(0,4):a.slice(0,4)+"–"+b.slice(0,4)):""):month(a,up)):a.length===7&&up?a.slice(0,4):"";
+ const sub=a.length===10?(cross?(a.slice(0,4)===b.slice(0,4)?a.slice(0,4):a.slice(0,4)+"–"+b.slice(0,4)):month(a,true)):a.length===7?a.slice(0,4):"";
  const dateMain='<time class="lm-date-main" datetime="'+esc(a)+'">'+esc(main)+'</time>',dateSub='<time datetime="'+esc(a)+'">'+esc(sub)+'</time>';
- const year=a.slice(0,4)+(cross&&a.slice(0,4)!==b.slice(0,4)?"–"+b.slice(0,4):"");
- function monthYear(markup){return '<div class="lm-date-month-year">'+markup+'<div class="lm-date-year'+(year.length>4?' lm-date-year-range':'')+'"><span>'+esc(year)+'</span></div></div>';}
- const body=!up&&a.length>=7?(sub?'<span>'+esc(main)+'</span>'+monthYear(dateSub):monthYear(dateMain)):(sub?'<span>'+esc(main)+'</span>'+dateSub:dateMain);
+ const body=sub?'<span>'+esc(main)+'</span>'+dateSub:dateMain;
  return '<div class="lm-date'+(a.length<10?' lm-date-partial':'')+(range?' lm-date-range':'')+(cross?' lm-date-cross-month':'')+'">'+body+(up&&e.time?'<span class="lm-hour">'+esc(e.time)+'</span>':'')+'</div>';
 }
 function eventTitle(e){const title=get(e.title);if(e.id==="andorra-saxfest-2027"&&title==="Andorra Sax Fest – XIII SOLO COMPETITION 2027")return '<span>Andorra Sax Fest</span><span class="lm-title-sub">XIII Solo Competition 2027</span>';return esc(title);}
