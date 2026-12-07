@@ -6,12 +6,13 @@
       "title": "Rhapsody for Alto Saxophone · I",
       "year": "",
       "youtubeId": "t-f6T3HewKw",
-      "event": "kwiecień 2026 · Recital dyplomowy · sala koncertowa Nowa Miodowa, Warszawa · fortepian – Kamil Borkowski",
-      "eventEn": "April 2026 · Diploma recital · Nowa Miodowa Concert Hall, Warsaw · piano – Kamil Borkowski",
-      "eventFr": "avril 2026 · Récital de fin d’études · salle de concert Nowa Miodowa, Varsovie · piano – Kamil Borkowski",
+      "event": "kwiecień 2026 · Recital dyplomowy · sala koncertowa Nowa Miodowa, Warszawa · saksofon – Lena Maruchacz · fortepian – Kamil Borkowski",
+      "eventEn": "April 2026 · Diploma recital · Nowa Miodowa Concert Hall, Warsaw · saxophone – Lena Maruchacz · piano – Kamil Borkowski",
+      "eventFr": "avril 2026 · Récital de fin d’études · salle de concert Nowa Miodowa, Varsovie · saxophone – Lena Maruchacz · piano – Kamil Borkowski",
       "pl": "",
       "en": "",
-      "fr": ""
+      "fr": "",
+      "eventId": "diploma-recital-2026"
     },
     {
       "composer": "Fernande Decruck",
@@ -20,32 +21,35 @@
       "youtubeId": "qR6t_4GU824",
       "pl": "",
       "en": "",
-      "event": "maj 2025 · Koncert stypendystów Funduszu ZDOLNI w ramach cyklu „Młodzi ZDOLNI” · Łazienki Królewskie, Warszawa · fortepian – Kamil Borkowski",
-      "eventEn": "May 2025 · Concert by ZDOLNI Fund scholarship recipients in the “Młodzi ZDOLNI” series · Royal Łazienki, Warsaw · piano – Kamil Borkowski",
-      "eventFr": "mai 2025 · Concert des boursiers du fonds ZDOLNI dans le cadre du cycle « Młodzi ZDOLNI » · parc royal Łazienki, Varsovie · piano – Kamil Borkowski"
+      "event": "maj 2025 · Koncert stypendystów Funduszu ZDOLNI w ramach cyklu „Młodzi ZDOLNI” · Łazienki Królewskie, Warszawa · saksofon – Lena Maruchacz · fortepian – Kamil Borkowski",
+      "eventEn": "May 2025 · Concert by ZDOLNI Fund scholarship recipients in the “Młodzi ZDOLNI” series · Royal Łazienki Park, Warsaw · saxophone – Lena Maruchacz · piano – Kamil Borkowski",
+      "eventFr": "mai 2025 · Concert des boursiers du fonds ZDOLNI dans le cadre du cycle « Młodzi ZDOLNI » · Parc royal Łazienki, Varsovie · saxophone – Lena Maruchacz · piano – Kamil Borkowski",
+      "eventId": "zdolni-2025"
     },
     {
       "composer": "Jacques Ibert",
       "title": "Concertino da camera",
       "year": "1935",
       "youtubeId": "iL2a_bTOVm0",
-      "event": "21 lis 2025 · Nowa Miodowa, Warszawa · orkiestra – Sinfonia Iuventus · dyrygent – Wojciech Rodek",
-      "eventEn": "21 Nov 2025 · Nowa Miodowa, Warsaw · orchestra – Sinfonia Iuventus · conductor – Wojciech Rodek",
+      "event": "21 listopada 2025 · Nowa Miodowa, Warszawa · saksofon – Lena Maruchacz · orkiestra – Sinfonia Iuventus · dyrygent – Wojciech Rodek",
+      "eventEn": "21 November 2025 · Nowa Miodowa, Warsaw · saxophone – Lena Maruchacz · orchestra – Sinfonia Iuventus · conductor – Wojciech Rodek",
       "pl": "",
       "en": "",
-      "eventFr": "21 nov. 2025 · Nowa Miodowa, Varsovie · orchestre – Sinfonia Iuventus · direction – Wojciech Rodek"
+      "eventFr": "21 novembre 2025 · Nowa Miodowa, Varsovie · saxophone – Lena Maruchacz · orchestre – Sinfonia Iuventus · direction – Wojciech Rodek",
+      "eventId": "iuventus-2025"
     },
     {
       "youtubeId": "lrKtxJTXiU8",
       "title": "The Power of Life",
       "composer": "Dawid Lubowicz",
       "year": "2026",
-      "event": "6 lut 2026 · Prawykonanie · koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego · Nowa Miodowa, Warszawa · saksofon – Lena Maruchacz · altówka – Ewa Lubowicz · fortepian – Michał Korzeń · orkiestra – Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego · dyrygent – Maksym Dondalski",
-      "eventEn": "6 Feb 2026 · World premiere · Zenon Brzewski Secondary Music School graduation concert · Nowa Miodowa, Warsaw · saxophone – Lena Maruchacz · viola – Ewa Lubowicz · piano – Michał Korzeń · orchestra – Zenon Brzewski Warsaw String Orchestra · conductor – Maksym Dondalski",
-      "eventFr": "6 févr. 2026 · Création mondiale · concert de fin d’études de l’École secondaire de musique Zenon Brzewski · Nowa Miodowa, Varsovie · saxophone – Lena Maruchacz · alto – Ewa Lubowicz · piano – Michał Korzeń · orchestre – Orchestre à cordes Zenon Brzewski de Varsovie · direction – Maksym Dondalski",
+      "event": "6 lutego 2026 · Prawykonanie · Koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego · Nowa Miodowa, Warszawa · saksofon – Lena Maruchacz · altówka – Ewa Lubowicz · fortepian – Michał Korzeń · Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego · dyrygent – Maksym Dondalski",
+      "eventEn": "6 February 2026 · World premiere · Zenon Brzewski Secondary Music School graduation concert · Nowa Miodowa, Warsaw · saxophone – Lena Maruchacz · viola – Ewa Lubowicz · piano – Michał Korzeń · Zenon Brzewski Warsaw String Orchestra · conductor – Maksym Dondalski",
+      "eventFr": "6 février 2026 · Création mondiale · Concert de fin d’études de l’École secondaire de musique Zenon Brzewski · Nowa Miodowa, Varsovie · saxophone – Lena Maruchacz · alto – Ewa Lubowicz · piano – Michał Korzeń · Orchestre à cordes Zenon Brzewski de Varsovie · direction – Maksym Dondalski",
       "pl": "",
       "en": "",
-      "fr": ""
+      "fr": "",
+      "eventId": "power-of-life"
     },
     {
       "youtubeId": "LaXoyQmq-HM",

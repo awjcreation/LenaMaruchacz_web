@@ -1,0 +1,5 @@
+@media(prefers-reduced-motion:no-preference){
+ html.text-reveal-ready main > section.section .reveal-text { opacity:0; transition:opacity .6s ease-out; }
+ html.text-reveal-ready main > section.section .reveal-text.text-visible,html.text-reveal-ready main > section.section .reveal-text:focus-within { opacity:1; }
+}
+html.menu-transition.text-reveal-ready main > section.section .reveal-text { transition:none; }

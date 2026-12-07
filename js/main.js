@@ -117,7 +117,7 @@ size(false);
 
 
 (function(){
- var blocks=Array.from(document.querySelectorAll('main > section.section h2,main > section.section h3,main > section.section p,main > section.section .rule,main > section.section .recording-caption,main > section.section .download-links button,main > section.section .contact-save')).filter(function(el){return !el.querySelector('img,picture,video,iframe');});
+ var blocks=Array.from(document.querySelectorAll('main > section.section h2,main > section.section h3,main > section.section p,main > section.section .rule,main > section.section .recording-caption,main > section.section .download-links .utility-action,main > section.section .contact-save')).filter(function(el){return !el.querySelector('img,picture,video,iframe');});
  if(!blocks.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  blocks.forEach(function(el){el.classList.add('reveal-text');});
  document.documentElement.classList.add('text-reveal-ready');
@@ -143,7 +143,7 @@ size(false);
  async function change(url,push){
   if(busy)return;busy=true;window.dispatchEvent(new Event('lena-cancel-navigation'));
   // The scroll anchor is captured just before applying translated content.
-  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .motto,main .cta-label,main .hero-role,main .section h2,main .section h3,main .section h4,main .section p,main .recording-caption,main .performance,main .work-description,main .download-links button,main .contact-save,main .section li,footer .rights')).filter(function(n,i,all){return !all.some(function(p){return p!==n&&p.contains(n);})&&!n.querySelector('img,picture,video,iframe');});
+  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .motto,main .cta-label,main .hero-role,main .section h2,main .section h3,main .section h4,main .section p,main .recording-caption,main .performance,main .work-description,main .download-links .utility-action,main .contact-save,main .section li,footer .rights')).filter(function(n,i,all){return !all.some(function(p){return p!==n&&p.contains(n);})&&!n.querySelector('img,picture,video,iframe');});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   try{
    var response=await fetch(url.href);if(!response.ok)throw Error('Language unavailable');

@@ -1,0 +1,915 @@
+[
+  {
+    "id": "power-of-life",
+    "date": "2026-02-06",
+    "title": "The Power of Life",
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "altówka – Ewa Lubowicz",
+        "fortepian – Michał Korzeń",
+        "Warszawska Orkiestra Smyczkowa im. Zenona Brzewskiego",
+        "dyrygent – Maksym Dondalski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "viola – Ewa Lubowicz",
+        "piano – Michał Korzeń",
+        "Zenon Brzewski Warsaw String Orchestra",
+        "conductor – Maksym Dondalski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "alto – Ewa Lubowicz",
+        "piano – Michał Korzeń",
+        "Orchestre à cordes Zenon Brzewski de Varsovie",
+        "direction – Maksym Dondalski"
+      ]
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/koncert-dyplomantow-osm-ii-st-im-zenona-brzewskiego-2026",
+    "kicker": {
+      "pl": "Prawykonanie",
+      "en": "World premiere",
+      "fr": "Création mondiale"
+    },
+    "workTitle": true,
+    "composer": "Dawid Lubowicz",
+    "recordings": [
+      [
+        "recording-lrKtxJTXiU8",
+        "Lubowicz – The Power of Life"
+      ]
+    ],
+    "context": {
+      "pl": "Koncert dyplomantów OSM II stopnia im. Zenona Brzewskiego",
+      "en": "Zenon Brzewski Secondary Music School graduation concert",
+      "fr": "Concert de fin d’études de l’École secondaire de musique Zenon Brzewski"
+    }
+  },
+  {
+    "id": "scholarship-2026",
+    "date": "2026-05-21",
+    "title": {
+      "pl": "Uroczystość wręczenia stypendiów MKiDN",
+      "en": "Ministerial scholarship award ceremony",
+      "fr": "Remise des bourses ministérielles"
+    },
+    "url": "https://redakcja.www.gov.pl/web/kultura/wreczylismy-stypendia-ministra-kultury-i-dziedzictwa-narodowego-dyplomantom-szkol-artystycznych",
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
+  },
+  {
+    "id": "iuventus-2025",
+    "date": "2025-11-21",
+    "title": {
+      "pl": "Koncert z Sinfonią Iuventus",
+      "en": "Concert with Sinfonia Iuventus",
+      "fr": "Concert avec Sinfonia Iuventus"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "orkiestra – Sinfonia Iuventus",
+        "dyrygent – Wojciech Rodek"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "orchestra – Sinfonia Iuventus",
+        "conductor – Wojciech Rodek"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "orchestre – Sinfonia Iuventus",
+        "direction – Wojciech Rodek"
+      ]
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-sinfonia-iuventus-21-11-25",
+    "recordings": [
+      [
+        "ibert-concertino",
+        "Ibert – Concertino da camera"
+      ]
+    ],
+    "repertoire": [
+      {
+        "composer": "Jacques Ibert",
+        "work": "Concertino da camera"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sinfoniaiuventus.pl/aktualnosci/nowa-miodowa-sinfonia-iuventus-pierwszy-koncert-w-sezonie-2025-2026",
+        "label": {
+          "pl": "Informacja orkiestry",
+          "en": "Orchestra announcement",
+          "fr": "Annonce de l’orchestre"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zdolni-2025",
+    "date": "2025-05",
+    "title": {
+      "pl": "Koncert z cyklu „Młodzi ZDOLNI”",
+      "en": "Młodzi ZDOLNI concert series",
+      "fr": "Concert du cycle « Młodzi ZDOLNI »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Łazienki Królewskie",
+      "en": "Royal Łazienki Park",
+      "fr": "Parc royal Łazienki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
+    },
+    "recordings": [
+      [
+        "decruck-sonate",
+        "Decruck – Sonate en ut dièse"
+      ]
+    ],
+    "context": {
+      "pl": "Koncert stypendystów Funduszu ZDOLNI w ramach cyklu „Młodzi ZDOLNI”",
+      "en": "Concert by ZDOLNI Fund scholarship recipients in the “Młodzi ZDOLNI” series",
+      "fr": "Concert des boursiers du fonds ZDOLNI dans le cadre du cycle « Młodzi ZDOLNI »"
+    }
+  },
+  {
+    "id": "mokotonalia-2025",
+    "date": "2025",
+    "title": {
+      "pl": "Festiwal Mokotonalia",
+      "en": "Mokotonalia Festival",
+      "fr": "Festival Mokotonalia"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
+  },
+  {
+    "id": "przeworsk-2024",
+    "date": "2024-12-04",
+    "title": {
+      "pl": "Międzynarodowy Festiwal Saksofonowy",
+      "en": "International Saxophone Festival",
+      "fr": "Festival international de saxophone"
+    },
+    "place": {
+      "pl": "Przeworsk, Polska",
+      "en": "Przeworsk, Poland",
+      "fr": "Przeworsk, Pologne"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski (utwór Maurice)"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski (Maurice work)"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski (œuvre de Maurice)"
+      ]
+    },
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=N6P-B8VC5rk",
+        "Maurice – Tableaux de Provence · YouTube"
+      ],
+      [
+        "https://www.youtube.com/watch?v=AI3ghNhwXn0",
+        "Salleras – Caprice No. 3 · YouTube"
+      ]
+    ]
+  },
+  {
+    "id": "luslawice-2024",
+    "date": "2024-02-09",
+    "title": {
+      "pl": "Zimowa Akademia Muzyki",
+      "en": "Winter Music Academy",
+      "fr": "Académie d’hiver de musique"
+    },
+    "place": {
+      "pl": "Lusławice, Polska",
+      "en": "Lusławice, Poland",
+      "fr": "Lusławice, Pologne"
+    },
+    "venue": {
+      "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
+      "en": "Krzysztof Penderecki European Centre for Music",
+      "fr": "Centre européen de musique Krzysztof Penderecki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Agnieszka Kopacka-Aleksandrowicz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Agnieszka Kopacka-Aleksandrowicz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Agnieszka Kopacka-Aleksandrowicz"
+      ]
+    },
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=_UgC7mdXUCQ",
+        "Creston – Sonata, op. 19 · YouTube"
+      ]
+    ]
+  },
+  {
+    "id": "isps-2023",
+    "date": "2023",
+    "title": "International Symposium on Performance Science 2023",
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Warszawski Uniwersytet Medyczny",
+      "en": "Medical University of Warsaw",
+      "fr": "Université de médecine de Varsovie"
+    },
+    "url": "https://www.wum.edu.pl/medycyna-artystow-na-naszej-uczelni",
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
+  },
+  {
+    "id": "heide-tour",
+    "title": {
+      "pl": "Koncert charytatywny Inner Wheel Club Dithmarschen i Rotary Club Heide",
+      "en": "Benefit concert of Inner Wheel Club Dithmarschen and Rotary Club Heide",
+      "fr": "Concert caritatif de l’Inner Wheel Club Dithmarschen et du Rotary Club Heide"
+    },
+    "place": {
+      "pl": "Heide, Niemcy",
+      "en": "Heide, Germany",
+      "fr": "Heide, Allemagne"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Przemysław Mrozik"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ]
+    },
+    "date": "2025-02-25",
+    "venue": "Alte Druckerei",
+    "kicker": {
+      "pl": "Data występu do potwierdzenia",
+      "en": "Performance date to be confirmed",
+      "fr": "Date de la prestation à confirmer"
+    },
+    "url": "https://dithmarscher-musikschule.de/veranstaltungen/detail/benefizkonzert-des-inner-wheel-club-dithmarschen-und-des-rotary-club-heide"
+  },
+  {
+    "id": "conference",
+    "title": {
+      "pl": "Otwarcie konferencji MKiDN „Dodajmy uczniom skrzydeł”",
+      "en": "Opening of the Ministry of Culture conference “Dodajmy uczniom skrzydeł”",
+      "fr": "Ouverture de la conférence ministérielle « Dodajmy uczniom skrzydeł »"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    },
+    "date": "2024-10-25",
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Muzeum Historii Polski",
+      "en": "Polish History Museum",
+      "fr": "Musée de l’histoire de la Pologne"
+    },
+    "url": "https://www.gov.pl/web/cea/konferencja-dodajmy-uczniom-skrzydel-program"
+  },
+  {
+    "id": "medical",
+    "title": {
+      "pl": "Koncert dla instytutu medycznego w MSWiA",
+      "en": "Concert for a medical institute within the Ministry of the Interior and Administration",
+      "fr": "Concert pour un institut médical du ministère de l’Intérieur et de l’Administration"
+    },
+    "credits": {
+      "pl": [
+        "Lena Maruchacz"
+      ],
+      "en": [
+        "Lena Maruchacz"
+      ],
+      "fr": [
+        "Lena Maruchacz"
+      ]
+    }
+  },
+  {
+    "id": "diploma-recital-2026",
+    "date": "2026-04",
+    "title": {
+      "pl": "Recital dyplomowy",
+      "en": "Diploma recital",
+      "fr": "Récital de fin d’études"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "sala koncertowa Nowa Miodowa",
+      "en": "Nowa Miodowa Concert Hall",
+      "fr": "salle de concert Nowa Miodowa"
+    },
+    "repertoire": [
+      {
+        "composer": "André Waignein",
+        "work": "Rhapsody for Alto Saxophone · I"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
+    },
+    "recordings": [
+      [
+        "waignein-rhapsody",
+        "Waignein – Rhapsody for Alto Saxophone"
+      ]
+    ]
+  },
+  {
+    "id": "young-musician-final-2026",
+    "date": "2026-04-14",
+    "title": {
+      "pl": "Finał konkursu Młody Muzyk Roku 2026",
+      "en": "Young Musician of the Year 2026 final",
+      "fr": "Finale du concours Młody Muzyk Roku 2026"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Studio Koncertowe Polskiego Radia im. Witolda Lutosławskiego",
+      "en": "Witold Lutosławski Polish Radio Concert Studio",
+      "fr": "Studio de concert Witold Lutosławski de la Radio polonaise"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Polskiego Radia w Warszawie",
+        "dyrygent – Anna Duczmal-Mróz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Polish Radio Orchestra in Warsaw",
+        "conductor – Anna Duczmal-Mróz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre de la Radio polonaise à Varsovie",
+        "direction – Anna Duczmal-Mróz"
+      ]
+    },
+    "url": "https://www.gov.pl/web/kultura/znamy-zwyciezce-konkursu-mlody-muzyk-roku-2026",
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=dlDB3QvBgIc",
+        "YouTube"
+      ]
+    ],
+    "sources": [
+      {
+        "url": "https://www.polskieradio.pl/79/985/artykul/3663315%2Cwielki-final-mlodego-muzyka-roku-2026",
+        "label": {
+          "pl": "Program / zapowiedź",
+          "en": "Programme / announcement",
+          "fr": "Programme / annonce"
+        }
+      }
+    ]
+  },
+  {
+    "id": "education-day-2024",
+    "date": "2024-10-14",
+    "title": {
+      "pl": "Uroczystość z okazji Dnia Edukacji Narodowej",
+      "en": "National Education Day ceremony",
+      "fr": "Cérémonie de la Journée nationale de l’éducation"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "repertoire": [
+      {
+        "composer": "Krzysztof Herdzin",
+        "work": "Bajkowe opowieści · VII–VIII"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon altowy – Lena Maruchacz",
+        "fortepian – Przemysław Mrozik"
+      ],
+      "en": [
+        "alto saxophone – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ],
+      "fr": [
+        "saxophone alto – Lena Maruchacz",
+        "piano – Przemysław Mrozik"
+      ]
+    },
+    "url": "https://www.gov.pl/web/zpsm1warszawa/dzien-edukacji-narodowej-14-pazdziernika"
+  },
+  {
+    "id": "young-virtuosi-2025",
+    "date": "2025-01-26",
+    "title": {
+      "pl": "Koncert z cyklu „Młodzi Wirtuozi”",
+      "en": "Młodzi Wirtuozi concert series",
+      "fr": "Concert du cycle « Młodzi Wirtuozi »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Pałac na Wyspie, Łazienki Królewskie",
+      "en": "Palace on the Isle, Royal Łazienki",
+      "fr": "Palais sur l’île, parc royal Łazienki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon sopranowy – Lena Maruchacz",
+        "saksofon altowy – Maja Banicka",
+        "saksofon tenorowy – Patryk Sudewicz",
+        "saksofon barytonowy – Dominik Mucha"
+      ],
+      "en": [
+        "soprano saxophone – Lena Maruchacz",
+        "alto saxophone – Maja Banicka",
+        "tenor saxophone – Patryk Sudewicz",
+        "baritone saxophone – Dominik Mucha"
+      ],
+      "fr": [
+        "saxophone soprano – Lena Maruchacz",
+        "saxophone alto – Maja Banicka",
+        "saxophone ténor – Patryk Sudewicz",
+        "saxophone baryton – Dominik Mucha"
+      ]
+    },
+    "url": "https://fundusz.org/aktualnosci/mlodzi-wirtuozi-w-lazienkach-krolewskich-w-warszawie-26-stycznia-2025-godz-12-00/"
+  },
+  {
+    "id": "benefit-piotr-2025",
+    "date": "2025-11-14",
+    "title": {
+      "pl": "Koncert charytatywny „Nowa Miodowa dla Piotra”",
+      "en": "Benefit concert “Nowa Miodowa dla Piotra”",
+      "fr": "Concert caritatif « Nowa Miodowa dla Piotra »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": "Nowa Miodowa",
+    "repertoire": [
+      {
+        "composer": "Jacques Ibert",
+        "work": "Concertino da camera · II (Larghetto – Animato molto)"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "fortepian – Kamil Borkowski"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "piano – Kamil Borkowski"
+      ]
+    },
+    "url": "https://nowamiodowa.pl/pl/wydarzenie/nowa-miodowa-dla-piotra-koncert-charytatywny-spolecznosci-zpsm-nr-1"
+  },
+  {
+    "id": "edu-virtuoso-2026",
+    "date": "2026-05-10",
+    "title": {
+      "pl": "Edu Virtuoso VII – instrumentalne talent show",
+      "en": "Edu Virtuoso VII – Musical Talent Show",
+      "fr": "Edu Virtuoso VII – concours de talents instrumentaux"
+    },
+    "place": {
+      "pl": "Szczecin, Polska",
+      "en": "Szczecin, Poland",
+      "fr": "Szczecin, Pologne"
+    },
+    "venue": {
+      "pl": "Filharmonia im. Mieczysława Karłowicza w Szczecinie",
+      "en": "Mieczysław Karłowicz Philharmonic in Szczecin",
+      "fr": "Philharmonie Mieczysław Karłowicz de Szczecin"
+    },
+    "credits": {
+      "pl": [
+        "gość specjalny – Lena Maruchacz"
+      ],
+      "en": [
+        "special guest – Lena Maruchacz"
+      ],
+      "fr": [
+        "invitée spéciale – Lena Maruchacz"
+      ]
+    },
+    "url": "https://ww.filharmonia.szczecin.pl/wydarzenia/2436-Edu_Virtuoso_VII_-_instrumentalne_talent_show"
+  },
+  {
+    "id": "pedro-brana-2026",
+    "date": "2026-11-18",
+    "time": "20:00",
+    "title": {
+      "pl": "Koncert poświęcony Pedro Brañi",
+      "en": "Tribute concert to Pedro Braña",
+      "fr": "Concert en hommage à Pedro Braña"
+    },
+    "place": {
+      "pl": "Sewilla, Hiszpania",
+      "en": "Seville, Spain",
+      "fr": "Séville, Espagne"
+    },
+    "venue": "Teatro Hogar Virgen de los Reyes",
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "dyrygent – José Vicente Ramón Segarra"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "conductor – José Vicente Ramón Segarra"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Banda Sinfónica Municipal de Sevilla",
+        "direction – José Vicente Ramón Segarra"
+      ]
+    },
+    "url": "https://www.gentedepaz.es/disonancias-musicales-pedro-brana-la-partitura-oculta-del-maestro-asturiano/"
+  },
+  {
+    "id": "prezentacje-2026",
+    "date": "2026-10-25",
+    "time": "16:00",
+    "title": {
+      "pl": "Koncert z cyklu „PREZENTACJE”",
+      "en": "PREZENTACJE recital series",
+      "fr": "Concert du cycle « PREZENTACJE »"
+    },
+    "place": {
+      "pl": "Lusławice, Polska",
+      "en": "Lusławice, Poland",
+      "fr": "Lusławice, Pologne"
+    },
+    "venue": {
+      "pl": "Europejskie Centrum Muzyki Krzysztofa Pendereckiego",
+      "en": "Krzysztof Penderecki European Centre for Music",
+      "fr": "Centre européen de musique Krzysztof Penderecki"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "marimba – Natan Supeł"
+      ]
+    },
+    "url": "https://rezerwacja.penderecki-center.pl/wydarzenie/362"
+  },
+  {
+    "id": "wieczor-laureatow-2026",
+    "date": "2026-10-23",
+    "title": {
+      "pl": "Wieczór Laureatów",
+      "en": "Laureates’ Evening",
+      "fr": "Soirée des lauréats"
+    },
+    "place": {
+      "pl": "Białystok, Polska",
+      "en": "Białystok, Poland",
+      "fr": "Białystok, Pologne"
+    },
+    "venue": {
+      "pl": "Sala Koncertowa ZSM, ul. Podleśna 2",
+      "en": "Music Schools Complex Concert Hall, Podleśna 2",
+      "fr": "Salle de concert du complexe des écoles de musique, Podleśna 2"
+    },
+    "repertoire": [
+      {
+        "composer": "François Borne",
+        "work": {
+          "pl": "Fantaisie brillante na temat Carmen na saksofon i orkiestrę",
+          "en": "Fantaisie brillante on themes from Carmen for saxophone and orchestra",
+          "fr": "Fantaisie brillante sur des thèmes de Carmen pour saxophone et orchestre"
+        }
+      }
+    ],
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Opery i Filharmonii Podlaskiej",
+        "dyrygent – Alicja Pacześniak-Słota"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "Podlasie Opera and Philharmonic Orchestra",
+        "conductor – Alicja Pacześniak-Słota"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre de l’Opéra et de la Philharmonie de Podlachie",
+        "direction – Alicja Pacześniak-Słota"
+      ]
+    },
+    "url": "https://www.oifp.eu/repertuar/wieczor-laureatow/"
+  },
+  {
+    "id": "barborka-2025",
+    "date": "2025-12-07",
+    "time": "18:30",
+    "title": {
+      "pl": "Galowy Koncert Barbórkowy",
+      "en": "St Barbara’s Day Gala Concert",
+      "fr": "Concert de gala de la Sainte-Barbe"
+    },
+    "place": {
+      "pl": "Konin, Polska",
+      "en": "Konin, Poland",
+      "fr": "Konin, Pologne"
+    },
+    "venue": {
+      "pl": "CKiS – Dom Kultury „Oskard”",
+      "en": "CKiS – Oskard Cultural Centre",
+      "fr": "CKiS – Centre culturel Oskard"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz",
+        "Orkiestra Dęta PAK KWB Konin",
+        "dyrygent – Mirosław Pacześny"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz",
+        "PAK KWB Konin Wind Orchestra",
+        "conductor – Mirosław Pacześny"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz",
+        "Orchestre d’harmonie PAK KWB Konin",
+        "direction – Mirosław Pacześny"
+      ]
+    },
+    "url": "https://ckis-konin.bilety24.pl/wydarzenie/?id=142649"
+  },
+  {
+    "id": "zdolni-kameralnie-2025",
+    "date": "2025-10-20",
+    "time": "19:00",
+    "title": {
+      "pl": "Młodzi ZDOLNI Kameralnie",
+      "en": "Młodzi ZDOLNI Chamber Concert",
+      "fr": "Concert de musique de chambre « Młodzi ZDOLNI »"
+    },
+    "place": {
+      "pl": "Warszawa, Polska",
+      "en": "Warsaw, Poland",
+      "fr": "Varsovie, Pologne"
+    },
+    "venue": {
+      "pl": "Sala Koncertowa Uniwersytetu Muzycznego Fryderyka Chopina",
+      "en": "Chopin University of Music Concert Hall",
+      "fr": "Salle de concert de l’Université de musique Frédéric-Chopin"
+    },
+    "repertoire": [
+      {
+        "composer": "Aldemaro Romero",
+        "work": "Saxophone Quartet"
+      }
+    ],
+    "credits": {
+      "pl": [
+        "kwartet saksofonowy – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ],
+      "en": [
+        "saxophone quartet – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ],
+      "fr": [
+        "quatuor de saxophones – Lena Maruchacz, Maja Banicka, Patryk Sudewicz, Dominik Mucha"
+      ]
+    },
+    "url": "https://fundusz.org/aktualnosci/mlodzi-zdolni-kameralnie-w-uniwersytecie-muzycznym-fryderyka-chopina-20-pazdziernika-2025-roku-godz-19/",
+    "recordings": [
+      [
+        "https://www.youtube.com/watch?v=SlJ-6qWpTCc",
+        {
+          "pl": "Transmisja całego koncertu",
+          "en": "Full concert broadcast",
+          "fr": "Diffusion intégrale du concert"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "andorra-saxfest-2027",
+    "date": "2027-03-20",
+    "endDate": "2027-03-27",
+    "title": {
+      "pl": "Andorra Sax Fest – XIII Międzynarodowy Konkurs Saksofonowy",
+      "en": "Andorra Sax Fest – XIII International Saxophone Competition",
+      "fr": "Andorra Sax Fest – XIIIe Concours international de saxophone"
+    },
+    "place": {
+      "pl": "Andora",
+      "en": "Andorra",
+      "fr": "Andorre"
+    },
+    "kicker": {
+      "pl": "20–27 marca 2027 · I runda: 21–23 marca",
+      "en": "20–27 March 2027 · Round 1: 21–23 March",
+      "fr": "20–27 mars 2027 · 1er tour : 21–23 mars"
+    },
+    "credits": {
+      "pl": [
+        "saksofon – Lena Maruchacz"
+      ],
+      "en": [
+        "saxophone – Lena Maruchacz"
+      ],
+      "fr": [
+        "saxophone – Lena Maruchacz"
+      ]
+    },
+    "url": "https://www.andorrasaxfest.com/competition"
+  },
+  {
+    "id": "olsztyn-2026",
+    "date": "2026-08-28",
+    "title": {
+      "pl": "Ta da da damm! – Koncert symfoniczny na zakończenie lata",
+      "en": "Ta da da damm! – End-of-summer symphonic concert",
+      "fr": "Ta da da damm! – Concert symphonique de fin d’été"
+    },
+    "place": {
+      "pl": "Olsztyn, Polska",
+      "en": "Olsztyn, Poland",
+      "fr": "Olsztyn, Pologne"
+    },
+    "venue": {
+      "pl": "Filharmonia Warmińsko-Mazurska",
+      "en": "Warmian-Masurian Philharmonic",
+      "fr": "Philharmonie de Varmie-Mazurie"
+    },
+    "url": "https://filharmonia.olsztyn.pl/koncerty/ta-da-da-dam/",
+    "sources": [
+      {
+        "url": "https://olsztyn.tvp.pl/95098161/wyjatkowy-koncert-filharmonia-warminsko-mazurska-pozegnala-lato",
+        "label": {
+          "pl": "Relacja",
+          "en": "Report",
+          "fr": "Compte rendu"
+        }
+      }
+    ]
+  },
+  {
+    "id": "canarias-final-2026",
+    "date": "2026-07-09",
+    "title": {
+      "pl": "Finał Canarias International Saxophone Competition",
+      "en": "Canarias International Saxophone Competition final",
+      "fr": "Finale du Canarias International Saxophone Competition"
+    },
+    "place": {
+      "pl": "Agüimes, Hiszpania",
+      "en": "Agüimes, Spain",
+      "fr": "Agüimes, Espagne"
+    },
+    "credits": {
+      "pl": [
+        "Orquesta Sinfónica de Las Palmas"
+      ],
+      "en": [
+        "Orquesta Sinfónica de Las Palmas"
+      ],
+      "fr": [
+        "Orquesta Sinfónica de Las Palmas"
+      ]
+    },
+    "url": "https://canariasaxfest.es/"
+  }
+]
