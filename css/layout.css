@@ -513,7 +513,7 @@ main > section { min-height:calc(100vh - 74px); min-height:calc(100svh - 74px); 
 
 
 /* Align section boundaries immediately below the closed header. */
-main > section[id] { scroll-margin-top:0; }
+main > section[id] { scroll-margin-top:-5px; }
 
 footer .rights { display:block; }
 

@@ -53,3 +53,27 @@ html.site-video-open { overflow:hidden; }
 .contact .contact-save.utility-action:hover { background:color-mix(in srgb,var(--section-accent) 9%,transparent); color:inherit; }
 .utility-action:disabled { opacity:.6; cursor:progress; }
 .utility-action:focus-visible,.editorial-film:focus-visible { outline:2px solid var(--section-accent); outline-offset:3px; }
+
+/* Photo viewer — native modal, separate from the video dialog. */
+main img[data-photo-zoom] { cursor:zoom-in; }
+main img[data-photo-zoom]:focus-visible { outline:2px solid var(--gold); outline-offset:-3px; }
+html.site-photo-open { overflow:hidden; }
+.site-photo-dialog {
+ box-sizing:border-box; position:fixed; inset:0; margin:0; padding:0;
+ width:100%; max-width:none; height:100vh; height:100dvh; max-height:none;
+ border:0; background:var(--ink); color:var(--gold);
+}
+.site-photo-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+.site-photo-dialog::backdrop { background:var(--ink); }
+.site-photo-bar { display:flex; justify-content:flex-end; padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 0; }
+.site-photo-close {
+ display:grid; place-items:center; width:48px; height:48px; padding:12px;
+ border:0; background:transparent; color:inherit; cursor:pointer;
+}
+.site-photo-close svg { width:24px; height:24px; }
+.site-photo-close:focus-visible { outline:2px solid var(--gold); outline-offset:-3px; }
+.site-photo-stage {
+ display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; min-width:0; min-height:0; overflow:hidden;
+ padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+.site-photo-stage img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
