@@ -34,6 +34,9 @@ main > section.about .section-title,main > section.biography .section-title {
  font-weight:400; text-align:left; -webkit-hyphens:none; hyphens:none;
  overflow-wrap:break-word;
 }
+.biography .biography-copy > p.biography-navigation-note {
+ font-size:var(--detail-size); line-height:1.45; color:#655e55;
+}
 .biography .biography-copy .biography-education > span { display:block; }
 .biography .biography-copy .biography-education > span + span { margin-top:5px; }
 .biography .biography-copy a { color:var(--biography-link,var(--gold-on-light)); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.18em; }
