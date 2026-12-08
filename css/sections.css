@@ -27,7 +27,7 @@ main > section.about .section-title,main > section.biography .section-title {
 /* Biography — editorial rhythm, authentic concert photograph and premiere. */
 .biography .biography-copy {
  grid-column:1/-1; grid-row:2; min-width:0; align-self:start;
- display:grid; gap:1em; 
+ display:grid; gap:1em; --biography-link:#705337;
 }
 .biography .biography-copy > p:not(.biography-personal) {
  font-family:var(--ui); font-size:var(--body-size); line-height:1.55;
@@ -41,13 +41,13 @@ main > section.about .section-title,main > section.biography .section-title {
  text-wrap:balance;
 }
 .biography .biography-copy .biography-education > span { display:block; }
-.biography .biography-copy .biography-education > span + span { margin-top:5px; }
+.biography .biography-copy .biography-education > span + span { margin-top:9px; }
 .biography .biography-copy a { color:var(--biography-link,var(--gold-on-light)); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.18em; }
 .biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
 
 .biography .biography-copy .biography-personal {
  margin:2px 0 -1.5px auto; padding:0 0 0 clamp(9px,calc(2vw - 5px),17px);
- max-width:calc(30.6ch - 5px); border-inline-start:1.3px solid var(--line-gold);
+ max-width:calc(30.6ch - 5px); border-inline-start:1.25px solid var(--line-gold);
  text-align:right; font-family:var(--display); font-size:clamp(15px,1.25vw,17px); font-style:normal;
  font-weight:400; line-height:1.5; color:var(--ink);
 }
@@ -58,10 +58,10 @@ main > section.about .section-title,main > section.biography .section-title {
  display:block; width:100%; height:auto; border:0; border-radius:0;
 }
 .biography .biography-concert figcaption {
- margin:9px 0 0; text-align:right; color:var(--gold-on-light);
+ margin:9px 0 0; text-align:right; color:var(--biography-link,var(--gold-on-light));
 }
 .biography .biography-concert figcaption p {
- font-size:var(--meta-size); line-height:1.4;
+ font:400 var(--detail-size)/1.45 var(--ui);
 }
 .biography .biography-copy .biography-concert figcaption a { text-decoration:none; }
 .biography .biography-copy .biography-concert figcaption a:hover,.biography .biography-copy .biography-concert figcaption a:focus-visible { text-decoration:underline; }
@@ -125,6 +125,7 @@ main > section.about .section-title,main > section.biography .section-title {
  .about .inner { grid-template-columns:minmax(0,48%) minmax(0,1fr); }
  .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,48%); }
  .about .section-title,.biography .section-title { overflow-wrap:anywhere; }
+ main > section.biography .section-title { margin-block-end:clamp(24px,9vw,40px); margin-inline-end:12px; }
 }
 
 /* Keep the complete mobile hero composition centered in the available height. */
