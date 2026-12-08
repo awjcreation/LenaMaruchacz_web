@@ -265,3 +265,12 @@ main > section.section .editorial-entry { display:grid; gap:5px; margin:0; min-w
 /* Link from the curated awards list to the complete documented record. */
 main > section.competitions .achievements-more { margin:var(--entry-gap) 0 0; color:var(--concert-paper); font:400 var(--detail-size)/1.55 var(--ui); }
 .competitions .achievements-more a { color:var(--section-accent); text-decoration:underline; text-underline-offset:.18em; }
+
+/* Press kit — compact introduction and quieter usage note. */
+main > section.downloads .section-title { margin-bottom:16px; }
+.downloads .inner > div > p:first-of-type { margin:0 0 20px; }
+.downloads p.usage-terms {
+ margin:auto 0 0; padding-top:12px; max-width:620px;
+ border-top:1px solid var(--line-gold); color:var(--gold-on-light);
+ font:400 var(--meta-size)/1.6 var(--ui);
+}
