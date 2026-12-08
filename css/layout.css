@@ -156,12 +156,6 @@ h2 {
   h1 {
     font-size: clamp(44px,6vw,86px);
   }
-  .about .inner {
-    display: grid;
-    grid-template-columns: 40% 1fr;
-    gap: 6%;
-    align-items: center;
-  }
   .concert {
     margin: 0;
   }
@@ -575,7 +569,7 @@ body { background:var(--concert-paper); color:var(--concert-ink); font-family:va
 
 
 .contact .contact-save:hover,.cta:hover { background:#35322c; }
-@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } .portfolio-item { padding:24px 0; } }
+@media(min-width:650px){ .hero-photo:after { background:linear-gradient(90deg,#141414 0%,rgba(20,20,20,.82) 20%,transparent 70%); } .portfolio .recordings { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,48px); } .portfolio-item { padding:0; } }
 
 /* Contemporary Concert — experimental branch */
 
@@ -1119,7 +1113,7 @@ html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover { margin-right
 
 /* Shared section content boundaries for the hero footer. */
 html .hero .hero-copy,html.intro-enabled .hero .hero-copy { box-sizing:border-box; width:86%; max-width:1180px; margin-inline:auto; padding-inline:0; align-self:center; grid-template-columns:minmax(0,1fr) max-content; }
-@media(min-width:1100px){html .hero .hero-copy,html.intro-enabled .hero .hero-copy { width:82%; }}
+
 html .hero .hero-copy .motto { margin-inline:0; border-left:0; padding-left:calc(var(--quote-offset) + 1px + clamp(10px,2vw,24px)); }
 html .hero .hero-copy .motto::before { right:auto; left:0; }
 html .hero .hero-copy .motto::after { content:""; position:absolute; left:var(--quote-offset); top:0; bottom:0; background:var(--gold); }
@@ -1255,9 +1249,6 @@ footer .rights { font-size:10.08px; color:inherit; }
 .biography .biography-portrait { margin-inline:auto; }
 @media(min-width:650px){
  .about .about-portrait,.biography .biography-portrait { margin:0; }
- .biography .inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,36%); gap:6%; align-items:center; }
- .biography .biography-portrait { grid-column:2; grid-row:1; justify-self:end; }
- .biography .inner > div { grid-column:1; grid-row:1; }
 }
 
 /* About label navigates; right-hand summary arrow toggles submenu. */
@@ -1276,3 +1267,53 @@ html:has(#navigation:not([hidden])) .section-nav { visibility:hidden; }
 .section-nav button:disabled { cursor:default; pointer-events:none; }
 .section-nav button:focus-visible { outline:2px solid currentColor; outline-offset:1px; border-radius:3px; }
 @media (hover:hover) { .section-nav button:not(:disabled):hover svg { opacity:.65; } }
+
+/* Large-screen hero: CSS owns geometry; the mobile controller remains unchanged.
+   One shared content axis, no measured transforms or viewport-width text offsets. */
+@media (min-width:650px) {
+  html.intro-enabled .hero { min-height:560px; }
+  html .hero .hero-stage {
+    position:relative; isolation:isolate; display:grid; flex:1 0 auto;
+    grid-template-columns:minmax(0,46%) minmax(0,1fr);
+    grid-template-rows:auto auto; align-content:center; row-gap:clamp(20px,4vh,44px);
+    padding:90px max(var(--gutter),calc((100% - 1180px)/2)) 64px;
+    min-height:100%;
+  }
+  html .hero .hero-photo { inset:0 0 0 auto; width:60%; height:100%; min-height:0; z-index:-1; }
+  html .hero .hero-photo img { width:100%; height:100%; object-fit:contain; object-position:right center; }
+  html .hero .hero-photo::after { background:linear-gradient(90deg,var(--ink),transparent 38%),linear-gradient(0deg,var(--ink),transparent 18%); }
+  html .hero .hero-identity { position:relative; inset:auto; grid-column:1; grid-row:1; min-width:0; }
+  html .hero .hero-identity h1 { font-size:clamp(38px,5.1vw,76px); white-space:normal; }
+  html .hero .hero-identity .hero-role { font-size:clamp(12px,1.35vw,16px); }
+  html .hero .hero-role::after { flex:1 1 0; }
+  html .hero .hero-copy,html.intro-enabled .hero .hero-copy {
+    position:relative; inset:auto; grid-column:1; grid-row:2; width:100%; height:auto;
+    max-width:none; min-width:0; margin:0; padding:0; align-self:start;
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; gap:18px;
+  }
+  html .hero .hero-copy .motto {
+    grid-column:1; grid-row:1; inset:auto; margin:0; scale:none; translate:none;
+    font-size:clamp(22px,2.5vw,34px); --quote-size:clamp(22px,2.5vw,34px);
+  }
+  html .hero .hero-actions .cta,html .hero .hero-actions .cta:hover {
+    grid-column:1; grid-row:2; justify-self:start; inset:auto;
+    margin:0; padding:8px 0; min-height:44px; scale:none; translate:none;
+    font-size:clamp(13px,1.5vw,19px);
+  }
+  html .hero-language { right:max(var(--gutter),calc((100% - 1180px)/2)); }
+  html.intro-enabled .site-header { padding-inline:max(var(--gutter),calc((100% - 1180px)/2)); }
+}
+@media (min-width:650px) and (orientation:portrait) {
+  html .hero .hero-stage { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr auto; align-content:stretch; padding-block:90px 64px; }
+  html .hero .hero-photo { inset:17% 0 auto; width:100%; height:61%; }
+  html .hero .hero-photo img { object-position:center; }
+  html .hero .hero-photo::after { background:linear-gradient(0deg,var(--ink),transparent 22%),linear-gradient(180deg,var(--ink),transparent 18%); }
+  html .hero .hero-copy,html.intro-enabled .hero .hero-copy { grid-row:3; max-width:36em; }
+}
+@media (min-width:900px) {
+  html.intro-enabled .site-header #navigation:not([hidden]) {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start;
+    column-gap:clamp(22px,4vw,54px); row-gap:8px; padding-block:12px;
+  }
+  #navigation .nav-start,#navigation .social-links { grid-column:1/-1; }
+}

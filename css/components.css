@@ -54,6 +54,11 @@ html.site-video-open { overflow:hidden; }
 .utility-action:disabled { opacity:.6; cursor:progress; }
 .utility-action:focus-visible,.editorial-film:focus-visible { outline:2px solid var(--section-accent); outline-offset:3px; }
 
+@media (min-width:650px) {
+ .downloads .download-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; max-width:900px; border-top:0; }
+ .downloads .download-links .utility-action { max-width:none; }
+}
+
 /* Photo viewer — native modal, separate from the video dialog. */
 main img[data-photo-zoom] { cursor:zoom-in; }
 main img[data-photo-zoom]:focus-visible { outline:2px solid var(--gold); outline-offset:-3px; }
