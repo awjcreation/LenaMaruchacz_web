@@ -19,10 +19,6 @@ function biographyText(doc){
  }).filter(Boolean);
  return enc.encode('Lena Izabela Maruchacz\n\n'+paragraphs.join('\n\n')+'\n');
 }
-async function bio(path){
- const r=await fetch(path);if(!r.ok)throw Error(path);
- return biographyText(new DOMParser().parseFromString(await r.text(),'text/html'));
-}
 function save(blob,name){
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
@@ -44,9 +40,9 @@ async function html(path){
 }
 function sourcePage(lang){return document.documentElement.lang===lang?Promise.resolve(document):html(languages[lang].page);}
 function block(n){
- const a=n.querySelector('a[href]');const value=clean(n.textContent);
- const url=a?.getAttribute('href');
- return {text:value,link:url&&/^https?:\/\//i.test(url)?url:null,style:n.matches('h2')?'section':n.matches('h3')?'heading':n.matches('.meta')?'meta':'body'};
+ const value=clean(n.textContent);
+ const links=Array.from(n.querySelectorAll('a[href]'),a=>({label:clean(a.textContent),url:a.getAttribute('href')})).filter(a=>/^https?:\/\//i.test(a.url));
+ return {text:value,links,link:links.length===1?links[0].url:null,style:n.matches('h2')?'section':n.matches('h3')?'heading':n.matches('.meta')?'meta':'body'};
 }
 function listBlocks(root){
  return Array.from(root.children).flatMap(n=>n.matches('article')?[...Array.from(n.children,block),{text:'',style:'space'}]:[block(n)]).filter(n=>n.text||n.style==='space');
@@ -70,7 +66,7 @@ async function material(lang,kind){
  throw Error('Unknown material');
 }
 function txt(data){
- return enc.encode(['LENA MARUCHACZ',data.title,data.note,'',...data.blocks.map(b=>b.link?b.text+' — '+b.link:b.text)].filter((v,i)=>i!==2||v).join('\n').trim()+'\n');
+ return enc.encode(['LENA MARUCHACZ',data.title,data.note,'',...data.blocks.map(b=>b.links?.length?b.text+' — '+b.links.map(a=>a.url).join(' | '):b.text)].filter((v,i)=>i!==2||v).join('\n').trim()+'\n');
 }
 let pdfResources;
 function loadScript(url){
@@ -80,8 +76,8 @@ function loadScript(url){
 }
 async function pdfDeps(){
  if(!pdfResources)pdfResources=(async()=>{
-  if(!window.jspdf?.jsPDF)await loadScript('https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js');
-  const font=await get('https://cdn.jsdelivr.net/gh/notofonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Regular.ttf');
+  if(!window.jspdf?.jsPDF)await loadScript('vendor/jspdf-4.2.1.umd.min.js');
+  const font=await get('vendor/NotoSans-Regular.ttf');
   let binary='';for(let i=0;i<font.length;i+=8192)binary+=String.fromCharCode(...font.subarray(i,i+8192));
   if(!window.jspdf?.jsPDF)throw Error('PDF library unavailable');
   return {PDF:window.jspdf.jsPDF,font:btoa(binary)};
@@ -112,7 +108,7 @@ async function pdf(data){
  top();write(data.title,'title');
  doc.setDrawColor(178,152,114);doc.setLineWidth(.3);doc.line(x,y-2,x+w,y-2);y+=5;
  if(data.note){write(data.note,'meta');y+=4;}
- for(const b of data.blocks)write(b.text,b.style,b.link);
+ for(const b of data.blocks){write(b.text,b.style,b.link);if(b.links?.length>1)for(const a of b.links)write(a.label,'meta',a.url);}
  const pages=doc.getNumberOfPages();for(let n=1;n<=pages;n++){doc.setPage(n);doc.setFontSize(8);doc.setTextColor(128,99,68);doc.text(n+' / '+pages,191,286,{align:'right'});}
  return new Uint8Array(doc.output('arraybuffer'));
 }
@@ -125,9 +121,9 @@ async function details(lang){
  if(!email||!terms)throw Error('Missing contact or usage terms');
  return {contact:enc.encode(['LENA MARUCHACZ',l.contact,email,phone,'https://lenamaruchacz.com'].filter(Boolean).join('\n')+'\n'),terms:enc.encode(l.terms+'\n\n'+terms+'\n\n'+l.credits+email+'.\n')};
 }
-async function photos(lang){
- const d=await details(lang),p=await Promise.all(photoEntries.map(async ([name,path])=>[name,await get(path)]));
- return [...p,['LICENSE.txt',d.terms]];
+async function photos(){
+ const [docs,p]=await Promise.all([Promise.all(['pl','fr','en'].map(details)),Promise.all(photoEntries.map(async ([name,path])=>[name,await get(path)]))]);
+ return [...p,['LICENSE.txt',enc.encode(docs.map(d=>decode(d.terms)).join('\n\n---\n\n'))]];
 }
 async function packageFiles(lang){
  const l=languages[lang];
@@ -148,7 +144,7 @@ document.addEventListener('click',async e=>{
  b.disabled=true;b.setAttribute('aria-busy','true');
  try{
   if(b.dataset.epk){save(zip(await packageFiles(lang)),'Lena-Maruchacz-EPK-'+lang.toUpperCase()+'.zip');}
-  else if(b.dataset.zip==='photos'){save(zip(await photos(lang)),'Lena-Maruchacz-photos.zip');}
+  else if(b.dataset.zip==='photos'){save(zip(await photos()),'Lena-Maruchacz-photos.zip');}
   else{
    const kind=b.dataset.material,format=b.dataset.format,data=await material(lang,kind);
    const payload=format==='pdf'?await pdf(data):txt(data);
