@@ -113,6 +113,37 @@ async function pdf(data){
  return new Uint8Array(doc.output('arraybuffer'));
 }
 const photoEntries=[['Lena-Maruchacz-01.jpg','assets/hero.jpg'],['Lena-Maruchacz-02.jpg','assets/concert.jpg']];
+
+const isJpeg=a=>a.length>3&&a[0]===255&&a[1]===216&&a[2]===255;
+async function jpegPhoto(path){
+ const data=await get(path);
+ if(isJpeg(data))return data;
+ // The current website assets have .jpg names but contain WebP bytes.
+ // Preserve the images and their dimensions; export genuine JPEG for press use.
+ const webp=data.length>12&&String.fromCharCode(...data.slice(0,4))==='RIFF'&&String.fromCharCode(...data.slice(8,12))==='WEBP';
+ const blob=new Blob([data],{type:webp?'image/webp':'application/octet-stream'});
+ let bitmap,url;
+ try{
+  if(typeof createImageBitmap==='function'){
+   try{bitmap=await createImageBitmap(blob);}catch(err){}
+  }
+  if(!bitmap){
+   url=URL.createObjectURL(blob);
+   bitmap=await new Promise((resolve,reject)=>{
+    const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Photo decode failed: '+path));image.src=url;
+   });
+  }
+  const canvas=document.createElement('canvas');
+  canvas.width=bitmap.naturalWidth||bitmap.width;canvas.height=bitmap.naturalHeight||bitmap.height;
+  const ctx=canvas.getContext('2d');if(!ctx||!canvas.width||!canvas.height)throw Error('Photo canvas unavailable');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0);
+  const output=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('JPEG export failed')),'image/jpeg',.95));
+  const result=new Uint8Array(await output.arrayBuffer());
+  if(!isJpeg(result))throw Error('Invalid JPEG export');
+  return result;
+ }finally{if(bitmap?.close)bitmap.close();if(url)URL.revokeObjectURL(url);}
+}
+
 async function details(lang){
  const l=languages[lang],d=await sourcePage(lang);
  const email=d.querySelector('#contact a[href^="mailto:"]')?.textContent.trim();
@@ -122,12 +153,12 @@ async function details(lang){
  return {contact:enc.encode(['LENA MARUCHACZ',l.contact,email,phone,'https://lenamaruchacz.com'].filter(Boolean).join('\n')+'\n'),terms:enc.encode(l.terms+'\n\n'+terms+'\n\n'+l.credits+email+'.\n')};
 }
 async function photos(){
- const [docs,p]=await Promise.all([Promise.all(['pl','fr','en'].map(details)),Promise.all(photoEntries.map(async ([name,path])=>[name,await get(path)]))]);
+ const [docs,p]=await Promise.all([Promise.all(['pl','fr','en'].map(details)),Promise.all(photoEntries.map(async ([name,path])=>[name,await jpegPhoto(path)]))]);
  return [...p,['LICENSE.txt',enc.encode(docs.map(d=>decode(d.terms)).join('\n\n---\n\n'))]];
 }
 async function packageFiles(lang){
  const l=languages[lang];
- const [materials,d,pictures]=await Promise.all([Promise.all(['bio','ach','concert'].map(k=>material(lang,k))),details(lang),Promise.all(photoEntries.map(async ([name,path])=>[name,await get(path)]))]);
+ const [materials,d,pictures]=await Promise.all([Promise.all(['bio','ach','concert'].map(k=>material(lang,k))),details(lang),Promise.all(photoEntries.map(async ([name,path])=>[name,await jpegPhoto(path)]))]);
  const files=[];
  for(const [i,kind] of ['bio','ach','concert'].entries()){
   const data=materials[i],name=l.names[i]+'/'+filename(lang,kind);
