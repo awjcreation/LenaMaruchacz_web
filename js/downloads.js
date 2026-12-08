@@ -61,7 +61,7 @@ function biographyLayout(doc){
   caption:clean(caption?.textContent||''),
   educationCount:copy.querySelector('.biography-education')?.children.length||0,
   personal:text('.biography-personal'),
-  premiere:[text('.biography-kicker'),text('.biography-work-title'),text('.biography-composer')],
+  premiere:[text('.biography-kicker'),text('.biography-work-title'),text('.biography-composer'),text('.biography-premiere-meta')],
   email:doc.querySelector('#contact a[href^="mailto:"]')?.textContent.trim()||''
  };
 }
@@ -214,16 +214,18 @@ async function pdf(data){
  }
  function premiere(values){
   const inner=9,pw=w-inner*2;
-  const plans=values.map((value,i)=>prep(value,['panelKicker','panelTitle','panelComposer','panelBody'][i],pw));
-  const boxH=inner*2+plans.reduce((sum,b)=>sum+b.height,0)+8;
+  const panelStyles=['panelKicker','panelTitle','panelComposer','panelComposer','panelBody','panelBody'];
+  const spaces=[1.5,1.5,5,4,3,0];
+  const plans=values.map((value,i)=>prep(value,panelStyles[i],pw));
+  const boxH=inner*2+plans.reduce((sum,b,i)=>sum+b.height+spaces[i],0);
   if(boxH>bottom-top){
-   values.forEach((value,i)=>write(value,['kicker','section','meta','body'][i],{after:2}));return;
+   values.forEach((value,i)=>write(value,['kicker','section','meta','meta','body','body'][i],{after:2}));return;
   }
   ensure(boxH+5);
   doc.setFillColor(...C.ink);doc.rect(x,y,w,boxH,'F');
   doc.setFillColor(...C.champagne);doc.rect(x,y,1,boxH,'F');
   y+=inner;
-  plans.forEach((b,i)=>paint(b,x+inner,i===2?5:i<2?1.5:0,false));
+  plans.forEach((b,i)=>paint(b,x+inner,spaces[i],false));
   y+=inner+5;
  }
  async function renderBio(){
@@ -239,8 +241,8 @@ async function pdf(data){
   }
   for(;i<items.length;i++){
    const value=items[i];
-   if(l.premiere?.[0]&&value===l.premiere[0]&&items[i+1]===l.premiere[1]&&items[i+2]===l.premiere[2]&&items[i+3]){
-    premiere(items.slice(i,i+4));i+=3;continue;
+   if(l.premiere?.length===4&&l.premiere.every((part,j)=>part&&items[i+j]===part)&&items[i+4]&&items[i+5]){
+    premiere(items.slice(i,i+6));i+=5;continue;
    }
    if(value===l.personal){
     const q=prep(value,'quote',w-14);
