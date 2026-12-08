@@ -125,7 +125,9 @@ main > section.about .section-title,main > section.biography .section-title {
  .about .inner { grid-template-columns:minmax(0,48%) minmax(0,1fr); }
  .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,48%); }
  .about .section-title,.biography .section-title { overflow-wrap:anywhere; }
- main > section.biography .section-title { margin-block-end:clamp(24px,9vw,40px); margin-inline-end:12px; }
+ main > section.about .section-title,main > section.biography .section-title { margin-block-end:clamp(24px,9vw,40px); }
+ main > section.about .section-title { margin-inline-start:12px; }
+ main > section.biography .section-title { margin-inline-end:12px; }
 }
 
 /* Keep the complete mobile hero composition centered in the available height. */
