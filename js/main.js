@@ -26,7 +26,7 @@ function fitTarget(target){
 
 // The document geometry stays fixed during manual scrolling. Only explicit
 // navigation to Home may resize the hero independently of the other sections.
-function size(heroOnly){
+function size(heroOnly,notify){
  var anchor=sections.find(function(s){return s.getBoundingClientRect().bottom>inset();});
  var before=anchor?anchor.getBoundingClientRect().top:0;
  var height=visibleHeight();
@@ -45,7 +45,7 @@ function size(heroOnly){
   var delta=anchor.getBoundingClientRect().top-before;
   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
  }
- if(changed||heroOnly)window.dispatchEvent(new Event('lena-layout-change'));
+ if(changed||heroOnly||notify)window.dispatchEvent(new Event('lena-layout-change'));
 }
 let menuClosing=null;
 function open(value){if(!nav||!button)return;if(menuClosing){menuClosing.cancel();menuClosing=null;if(!value){nav.hidden=true;button.setAttribute('aria-expanded','false');return;}}if(value){nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=false;button.setAttribute('aria-expanded','true');return;}button.setAttribute('aria-expanded','false');if(nav.hidden||reduced()||!header.animate){nav.hidden=true;return;}var a=header.animate([{transform:getComputedStyle(header).transform},{transform:'translateY(-100%)'}],{duration:timing.menuClose,easing:'ease-in',fill:'forwards'});menuClosing=a;a.finished.then(function(){if(menuClosing!==a)return;var title=document.querySelector('.hero h1');var atTop=window.scrollY<=8||(title&&title.getBoundingClientRect().top>8);header.style.transition='none';if(atTop)root.classList.add('intro-at-top');nav.hidden=true;menuClosing=null;header.getBoundingClientRect();a.cancel();header.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){header.style.removeProperty('transition');});});},function(){});}
@@ -151,7 +151,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
   resizeTimer=setTimeout(function(){
    if(running){realResize();return;}
    lastWidth=window.innerWidth;lastHeight=window.innerHeight;
-   size(false);
+   size(false,true);
   },300);
  }
  window.addEventListener('resize',realResize);
