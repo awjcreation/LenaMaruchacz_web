@@ -31,7 +31,8 @@
   if(typeof dialog.showModal!=='function'){window.open(src,'_blank','noopener');return;}
   const w=labels[root.lang]||labels.en;
   trigger=img;
-  dialog.setAttribute('aria-label',w.view+(img.alt?' – '+img.alt:''));
+  dialog.classList.toggle('is-contact-qr',img.hasAttribute('data-contact-qr'));
+  dialog.setAttribute('aria-label',img.hasAttribute('data-contact-qr')?img.alt:w.view+(img.alt?' – '+img.alt:''));
   close.setAttribute('aria-label',w.close);close.title=w.close;
   photo.alt=img.alt;photo.src=src;
   try{
