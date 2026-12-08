@@ -298,7 +298,7 @@ main > section.downloads .section-title { margin-bottom:16px; }
   .biography .biography-copy > .biography-education { grid-column:1; grid-row:2; align-self:start; }
   .biography .biography-copy > p:not(.biography-education):not(.biography-personal) { width:100%; max-width:82ch; margin-inline:auto; }
   .biography .biography-copy > .biography-personal { justify-self:end; }
-  .biography .biography-concert { max-width:100%; margin-block:8px; }
+  .biography .biography-concert { max-width:880px; justify-self:center; margin-block:8px; }
   .biography .biography-premiere { grid-template-columns:minmax(0,1fr); }
   .biography .biography-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--editorial-gap); }
   /* Balanced newspaper columns preserve chronological reading order, with
