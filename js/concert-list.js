@@ -52,6 +52,7 @@ function downloadText(root,lang){
  a.href=url;a.download="Lena-Maruchacz-performances-"+lang.toUpperCase()+".txt";
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
+window.LenaConcertArchive={buildList,labels};
 const root=document.getElementById("list");
 if(root){
  const lang=normalize(new URLSearchParams(location.search).get("lang")),l=labels[lang];
