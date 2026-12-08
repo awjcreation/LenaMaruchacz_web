@@ -55,26 +55,26 @@ html.site-video-open { overflow:hidden; }
 .utility-action:focus-visible,.editorial-film:focus-visible { outline:2px solid var(--section-accent); outline-offset:3px; }
 
 
-/* Biography: one download item, two independent format choices. */
-.downloads .download-links .bio-download {
+/* Grouped downloads: one item, independent format choices. */
+.downloads .download-links .download-group {
  display:grid; grid-template-columns:22px minmax(0,1fr); align-content:center;
  gap:8px 14px; cursor:default;
 }
-.bio-download-options {
+.download-options {
  grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
  border-top:1px solid var(--line-gold);
 }
-.bio-download-options button {
+.download-options :is(a,button) {
  display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:44px;
  padding:5px 8px; border:0; background:transparent; color:inherit;
- font:inherit; text-align:left; cursor:pointer;
+ font:inherit; text-align:left; text-decoration:none; cursor:pointer;
 }
-.bio-download-options button + button { border-left:1px solid var(--line-gold); }
-.bio-download-options button:hover { background:color-mix(in srgb,var(--paper-alt) 87%,var(--section-accent)); }
-.bio-download-options button:focus-visible { outline:2px solid var(--section-accent); outline-offset:-2px; }
-.bio-download-options button:disabled { opacity:.6; cursor:progress; }
-.bio-download-options button > svg { width:18px; height:18px; flex:none; color:var(--section-accent); }
-.bio-download-options .utility-copy { flex:0 1 auto; gap:0; }
+.download-options :is(a,button) + :is(a,button) { border-left:1px solid var(--line-gold); }
+.download-options :is(a,button):hover { background:color-mix(in srgb,var(--paper-alt) 87%,var(--section-accent)); }
+.download-options :is(a,button):focus-visible { outline:2px solid var(--section-accent); outline-offset:-2px; }
+.download-options :is(a,button):disabled { opacity:.6; cursor:progress; }
+.download-options :is(a,button) > svg { width:18px; height:18px; flex:none; color:var(--section-accent); }
+.download-options .utility-copy { flex:0 1 auto; gap:0; }
 
 @media (min-width:650px) {
  .downloads .download-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; max-width:900px; border-top:0; }
