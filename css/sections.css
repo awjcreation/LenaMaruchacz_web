@@ -60,7 +60,7 @@ main > section.about .section-title,main > section.biography .section-title {
 .biography .biography-concert figcaption {
  margin:9px 0 0; text-align:right; color:var(--biography-link,var(--gold-on-light));
 }
-.biography .biography-concert figcaption p {
+.biography .biography-copy .biography-concert figcaption p {
  font:400 var(--detail-size)/1.45 var(--ui);
 }
 .biography .biography-copy .biography-concert figcaption a { text-decoration:none; }
