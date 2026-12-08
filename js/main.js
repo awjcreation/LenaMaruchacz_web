@@ -63,7 +63,7 @@ if(button&&nav){button.hidden=false;open(false);button.addEventListener('click',
 
 // A single text-reveal controller. Navigation moves the viewport; only CSS fades text.
 var revealObserver=null,revealFrame=0,revealNodes=new Set();
-var revealSelector='main > section.section h2,main > section.section h3,main > section.section h4,main > section.section p,main > section.section li,main > section.section .recording-caption,main > section.section .download-links .utility-action,main > section.section .contact-save,main > section.section .lm-date,main > section.section .lm-event-body,main > section.section .lm-year > summary > span';
+var revealSelector='main > section.section h2,main > section.section h3,main > section.section h4,main > section.section p,main > section.section li,main > section.section .recording-caption,main > section.section .download-links .utility-action,main > section.section .contact-flip-title,main > section.section .contact-flip-instructions,main > section.section .lm-date,main > section.section .lm-event-body,main > section.section .lm-year > summary > span';
 function inView(n){
  var r=n.getBoundingClientRect(),v=window.visualViewport,normal=v&&Math.abs(v.scale-1)<.01,top=normal?v.offsetTop:0;
  var upper=top+inset(),lower=top+visibleHeight();
@@ -262,7 +262,7 @@ scheduleSectionNav();
  async function change(url,push){
   if(busy)return;busy=true;window.dispatchEvent(new Event('lena-cancel-navigation'));
   // The scroll anchor is captured just before applying translated content.
-  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .motto,main .cta-label,main .hero-role,main .section h2,main .section h3,main .section h4,main .section p,main .recording-caption,main .performance,main .work-description,main .download-links .utility-action,main .contact-save,main .section li,footer .rights')).filter(function(n,i,all){return !all.some(function(p){return p!==n&&p.contains(n);})&&!n.querySelector('img,picture,video,iframe');});
+  var targets=Array.from(document.querySelectorAll('#navigation > a,#navigation summary,#navigation .subnav a,.brand-role,main .motto,main .cta-label,main .hero-role,main .section h2,main .section h3,main .section h4,main .section p,main .recording-caption,main .performance,main .work-description,main .download-links .utility-action,main .contact-flip-title,main .contact-flip-instructions,main .section li,footer .rights')).filter(function(n,i,all){return !all.some(function(p){return p!==n&&p.contains(n);})&&!n.querySelector('img,picture,video,iframe');});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   try{
    var response=await fetch(url.href);if(!response.ok)throw Error('Language unavailable');
