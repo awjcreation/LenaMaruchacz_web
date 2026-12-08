@@ -5,15 +5,17 @@
  function flip(card,back){
   const front=card.querySelector('.contact-flip-front');
   const reverse=card.querySelector('.contact-flip-back');
-  if(!front||!reverse)return;
+  const trigger=front?.querySelector('.contact-flip-trigger');
+  if(!front||!reverse||!trigger)return;
   card.classList.toggle('is-flipped',back);
-  front.inert=back; front.setAttribute('aria-expanded',String(back));
+  front.inert=back; trigger.setAttribute('aria-expanded',String(back));
   reverse.inert=!back; reverse.setAttribute('aria-hidden',String(!back));
-  (back?reverse.querySelector('.contact-flip-return'):front)?.focus({preventScroll:true});
+  (back?reverse.querySelector('.contact-flip-return'):trigger)?.focus({preventScroll:true});
  }
  function download(front){
   const a=document.createElement('a');
-  a.href=front.href;a.download=front.getAttribute('download')||'lena-maruchacz.vcf';
+  const trigger=front.querySelector('.contact-flip-trigger');if(!trigger)return;
+  a.href=trigger.href;a.download=trigger.getAttribute('download')||'lena-maruchacz.vcf';
   document.body.append(a);a.click();a.remove();
  }
  function clearPress(){
@@ -22,7 +24,8 @@
  }
  document.addEventListener('pointerdown',e=>{
   const front=e.target.closest('.contact-flip-front');
-  if(!front||e.button!==0||!e.isPrimary||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(!front||e.target.closest('.contact-flip-download')||e.button!==0||!e.isPrimary||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.pointerType==='mouse'&&matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   clearPress();suppress=null;
   press={front,id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),timer:0};
   press.timer=setTimeout(()=>{if(press?.front===front)front.classList.add('is-holding');},HOLD_MS);
@@ -42,10 +45,11 @@
   }
  });
  document.addEventListener('pointercancel',e=>{if(press&&e.pointerId===press.id)clearPress();});
- document.addEventListener('dragstart',e=>{if(e.target.closest('.contact-flip-front')){e.preventDefault();clearPress();}});
+ document.addEventListener('dragstart',e=>{if(e.target.closest('.contact-flip-trigger')){e.preventDefault();clearPress();}});
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.contact-flip-front')&&press)e.preventDefault();});
  document.addEventListener('click',e=>{
   const front=e.target.closest('.contact-flip-front');
+  if(front&&e.target.closest('.contact-flip-download'))return;
   if(front&&!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
    e.preventDefault();
    if(suppress?.front===front&&performance.now()<suppress.until&&e.detail!==0){suppress=null;return;}
@@ -58,6 +62,7 @@
  });
  document.addEventListener('keydown',e=>{
   const front=e.target.closest('.contact-flip-front');
+  if(front&&e.target.closest('.contact-flip-download'))return;
   if(front&&e.key==='Enter'&&e.shiftKey){e.preventDefault();download(front);}
   else if(front&&e.key===' '){e.preventDefault();flip(front.closest('.contact-flip-card'),true);}
   else if(e.key==='Escape'&&!document.querySelector('dialog[open]')){
