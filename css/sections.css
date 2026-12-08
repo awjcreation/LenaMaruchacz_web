@@ -35,7 +35,10 @@ main > section.about .section-title,main > section.biography .section-title {
  overflow-wrap:break-word;
 }
 .biography .biography-copy > p.biography-navigation-note {
+ box-sizing:border-box; width:85%; max-width:70ch; margin-inline:auto 0;
+ padding-inline-start:clamp(10px,2vw,16px); border-inline-start:1.25px solid var(--line-gold);
  font-size:var(--detail-size); line-height:1.45; color:#655e55; text-align:right;
+ text-wrap:balance;
 }
 .biography .biography-copy .biography-education > span { display:block; }
 .biography .biography-copy .biography-education > span + span { margin-top:5px; }
@@ -316,7 +319,7 @@ main > section.downloads .section-title { margin-bottom:16px; }
   .biography .section-title { grid-column:1; grid-row:1; }
   .biography .biography-portrait { grid-column:2; grid-row:1/3; justify-self:end; align-self:start; }
   .biography .biography-copy > .biography-education { grid-column:1; grid-row:2; align-self:start; }
-  .biography .biography-copy > p:not(.biography-education):not(.biography-personal) { width:100%; max-width:82ch; margin-inline:auto; }
+  .biography .biography-copy > p:not(.biography-education):not(.biography-personal):not(.biography-navigation-note) { width:100%; max-width:82ch; margin-inline:auto; }
   .biography .biography-copy > .biography-personal { justify-self:end; }
   .biography .biography-concert { max-width:880px; justify-self:center; margin-block:8px; }
   .biography .biography-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--editorial-gap); }
