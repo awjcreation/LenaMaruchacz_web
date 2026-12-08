@@ -89,10 +89,8 @@ function positionHeroDrawer(){
  if(!drawer||drawer.hidden||!quote||!drawer.offsetParent)return;
  const parent=drawer.offsetParent.getBoundingClientRect(),label=quote.getBoundingClientRect(),details=drawer.querySelector(".hero-concert-details");
  if(details){const width=Math.ceil(details.getBoundingClientRect().width)+"px";if(drawer.style.getPropertyValue("--concert-content-width")!==width)drawer.style.setProperty("--concert-content-width",width);}
- // The normal gap is measured from the quote top. Scale the drawer's
- // bottom distance as well as the quote's bottom distance.
- const hero=drawer.closest(".hero"),ratio=hero?parseFloat(getComputedStyle(hero).getPropertyValue("--hero-viewport-ratio"))||1:1;
- const gap=(label.height+57)*ratio-label.height;
+ // Keep a fixed gap from the quote, independent of browser chrome.
+ const gap=57;
  const bottom=Math.max(0,parent.bottom-label.top+gap);
  drawer.style.setProperty("--concert-drawer-bottom",bottom+"px");
 }
@@ -100,14 +98,12 @@ let drawerLayoutFrame=0;
 function scheduleHeroDrawer(){
  if(!drawerLayoutFrame)drawerLayoutFrame=requestAnimationFrame(()=>{drawerLayoutFrame=0;positionHeroDrawer();});
 }
-window.addEventListener("resize",scheduleHeroDrawer,{passive:true});
-window.addEventListener("lena-layout-change",scheduleHeroDrawer);
 window.addEventListener("lena-hero-position-change",positionHeroDrawer);
 window.addEventListener("lena-refresh-reveal",scheduleHeroDrawer);
 if("ResizeObserver" in window){
  const drawerObserver=new ResizeObserver(scheduleHeroDrawer);
- const quote=document.querySelector(".hero .motto"),hero=document.querySelector(".hero"),details=document.querySelector(".hero-concert-details");
- if(quote)drawerObserver.observe(quote);if(hero)drawerObserver.observe(hero);if(details)drawerObserver.observe(details);
+ const details=document.querySelector(".hero-concert-details");
+ if(details)drawerObserver.observe(details);
 }
 if(document.fonts)document.fonts.ready.then(scheduleHeroDrawer);
 function syncHeroDrawer(events,lang,today){

@@ -6,6 +6,16 @@ var sections=Array.from(main.querySelectorAll(':scope > section')), frame=0, gen
 var reduced=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches;};
 function inset(){return parseFloat(getComputedStyle(root).scrollPaddingTop)||74;}
 function viewport(){return window.innerHeight;}
+// Stable reference: browser toolbar changes must never resize the hero.
+var heroViewportProbe=document.createElement('span');
+heroViewportProbe.setAttribute('aria-hidden','true');
+heroViewportProbe.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none;overflow:hidden;';
+document.body.appendChild(heroViewportProbe);
+function stableHeroHeight(){
+ return matchMedia('(pointer:coarse)').matches||window.innerWidth<650
+  ?heroViewportProbe.getBoundingClientRect().height||viewport()
+  :viewport();
+}
 function visibleHeight(){var v=window.visualViewport;return v&&Math.abs(v.scale-1)<.01?v.height:viewport();}
 // Only the explicitly selected section may be fitted again during navigation.
 function fitTarget(target){
@@ -25,7 +35,7 @@ function size(heroOnly){
   var next=value+'px';
   if(el.style.getPropertyValue(name)!==next){el.style.setProperty(name,next);changed=true;}
  }
- setHeight(root,'--settled-viewport',height);
+ setHeight(root,'--settled-viewport',stableHeroHeight());
  if(!heroOnly){
   setHeight(root,'--layout-viewport',height);
   var h=height-inset(),footerHeight=footer?footer.offsetHeight:0;
@@ -35,7 +45,7 @@ function size(heroOnly){
   var delta=anchor.getBoundingClientRect().top-before;
   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
  }
- if(changed)window.dispatchEvent(new Event('lena-layout-change'));
+ if(changed||heroOnly)window.dispatchEvent(new Event('lena-layout-change'));
 }
 let menuClosing=null;
 function open(value){if(!nav||!button)return;if(menuClosing){menuClosing.cancel();menuClosing=null;if(!value){nav.hidden=true;button.setAttribute('aria-expanded','false');return;}}if(value){nav.querySelectorAll('details').forEach(function(d){d.open=true;});nav.hidden=false;button.setAttribute('aria-expanded','true');return;}button.setAttribute('aria-expanded','false');if(nav.hidden||reduced()||!header.animate){nav.hidden=true;return;}var a=header.animate([{transform:getComputedStyle(header).transform},{transform:'translateY(-100%)'}],{duration:timing.menuClose,easing:'ease-in',fill:'forwards'});menuClosing=a;a.finished.then(function(){if(menuClosing!==a)return;var title=document.querySelector('.hero h1');var atTop=window.scrollY<=8||(title&&title.getBoundingClientRect().top>8);header.style.transition='none';if(atTop)root.classList.add('intro-at-top');nav.hidden=true;menuClosing=null;header.getBoundingClientRect();a.cancel();header.getBoundingClientRect();requestAnimationFrame(function(){requestAnimationFrame(function(){header.style.removeProperty('transition');});});},function(){});}
@@ -142,6 +152,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
    if(running){realResize();return;}
    lastWidth=window.innerWidth;lastHeight=window.innerHeight;
    size(false);
+   window.dispatchEvent(new Event('lena-layout-change'));
   },300);
  }
  window.addEventListener('resize',realResize);
@@ -167,8 +178,7 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
   sectionNavFrame=0;
   if(!sectionNav)return;
   var v=window.visualViewport,zoomed=v&&Math.abs(v.scale-1)>=.01,index=currentSectionIndex();
-  var visible=v&&!zoomed?v.height:viewport();
-  var offset=v&&!zoomed?Math.max(0,viewport()-v.height-v.offsetTop):0;
+  var visible=parseFloat(root.style.getPropertyValue('--settled-viewport'))||stableHeroHeight();
   // The hero quote and CTA define one viewport-relative center for every section.
   var safeBottom=parseFloat(getComputedStyle(root).getPropertyValue('--section-nav-safe-bottom'))||0;
   var geometry=sectionNavGeometry(visible,inset()+8,safeBottom+12,heroQuoteCtaCenter);
@@ -176,15 +186,14 @@ window.addEventListener('lena-refresh-reveal',scheduleReveal);
   if(sectionNav.hidden!==hidden)sectionNav.hidden=hidden;
   if(hidden)return;
   function navStyle(name,value){if(sectionNav.style.getPropertyValue(name)!==value)sectionNav.style.setProperty(name,value);}
-  navStyle('--section-nav-offset',offset+'px');
-  navStyle('--section-nav-bottom',geometry.bottom+'px');
+  navStyle('--section-nav-top',(visible-geometry.bottom-4*geometry.height)+'px');
   navStyle('--section-nav-target',geometry.height+'px');
   navButtons.forEach(function(b){
    var action=b.dataset.sectionAction;
    var disabled=(action==='home'||action==='previous')?index===0:index===sections.length-1;
    if(b.disabled!==disabled)b.disabled=disabled;
   });
-  var middle=(v&&!zoomed?v.offsetTop:0)+visible-geometry.bottom-2*geometry.height;
+  var middle=visible-geometry.bottom-2*geometry.height;
   var behind=sections.find(function(s){var r=s.getBoundingClientRect();return r.top<=middle&&r.bottom>middle;});
   sectionNav.classList.toggle('on-light',!!(behind&&behind.matches('.about,.biography,.masterclasses,.scholarships,.downloads')));
  }
@@ -279,79 +288,48 @@ scheduleSectionNav();
  window.addEventListener('popstate',function(){var lang=/fr\.html$/.test(location.pathname)?'fr':/en\.html$/.test(location.pathname)?'en':'pl';if(root.lang!==lang)change(new URL(location.href),false);});
 })();
 
-/* Measure the photo boundary and position the hero footer without resizing sections
-   when mobile browser chrome appears or disappears. */
+/* One hero geometry controller. No live visual-viewport resize or scroll listener. */
 (function(){
- var hero=document.querySelector('.hero'),photo=document.querySelector('.hero-photo'),copy=document.querySelector('.hero-copy');
- if(!hero||!photo||!copy)return;
+ var hero=document.querySelector('.hero');
+ if(!hero)return;
  var pending=0;
- // 100svh is the viewport with browser controls visible, even if the page opens
- // while they are hidden. The probe never participates in document layout.
- var reference=document.createElement('span');
- reference.setAttribute('aria-hidden','true');
- reference.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none;overflow:hidden;';
- document.body.appendChild(reference);
  function schedule(){if(!pending)pending=requestAnimationFrame(function(){pending=0;layout();});}
- function visibleHeight(){
-  var v=window.visualViewport;
-  if(v&&Math.abs(v.scale-1)>=.01)return null;
-  return v?v.height:window.innerHeight;
- }
- function proportionalShift(relativeBottom,stageOffset,ratio){
-  // Normal bottom distance = normal viewport - relativeBottom.
-  // Multiply that distance by ratio; compensate for any stage centering.
-  return relativeBottom*(ratio-1)-stageOffset;
- }
  function layout(){
-  var currentHeight=visibleHeight();if(!currentHeight)return;
+  var photo=hero.querySelector('.hero-photo'),copy=hero.querySelector('.hero-copy');
+  if(!photo||!copy)return;
   var stage=hero.querySelector('.hero-stage'),staged=stage&&getComputedStyle(stage).display!=='contents';
   var h=(staged?stage:hero).getBoundingClientRect(),hr=hero.getBoundingClientRect(),p=photo.getBoundingClientRect();
   var m=copy.querySelector('.motto'),c=copy.querySelector('.cta');
   var minimum=Math.max(m?m.offsetHeight:0,c?c.offsetHeight:0)+56;
   var available=Math.max(0,h.bottom-p.bottom);
   hero.style.setProperty('--hero-footer-height',Math.max(minimum,available,Math.min(160,h.height*.23))+'px');
-  // Measure unshifted reference geometry before applying proportional offsets.
-  hero.style.setProperty('--hero-quote-shift','0px');
-  var normalHeight=reference.getBoundingClientRect().height||currentHeight;
-  var ratio=staged?currentHeight/normalHeight:1;
-  var stageOffset=staged?h.top-hr.top:0;
-  hero.style.setProperty('--hero-viewport-ratio',String(ratio));
   var quoteCtaCenter=null;
   if(m&&c){
    c.style.marginTop=Math.max(0,m.offsetHeight-c.offsetHeight)+'px';
    c.style.setProperty('--cta-mid-offset','0px');c.style.setProperty('--cta-x-offset','0px');
-   // Apply the original quote positioning first, then align the CTA to its text.
-   var quoteBottom=m.getBoundingClientRect().bottom-h.top;
-   hero.style.setProperty('--hero-quote-shift',proportionalShift(quoteBottom,stageOffset,ratio)+'px');
    var author=m.querySelector('.motto-author'),authorBox=(author||m).getBoundingClientRect();
    var b=c.getBoundingClientRect(),bars=c.querySelector('.audio-bars'),label=c.querySelector('.cta-label'),play=c.querySelector('.audio-play');
    var barBox=bars?bars.getBoundingClientRect():b,labelBox=label?label.getBoundingClientRect():b,pr=play?play.getBoundingClientRect():b;
    var ring=play&&getComputedStyle(play,'::after');
-   // Pseudo-element insets are negative for the ring around the play icon.
    var ringTop=pr.top+(ring?(parseFloat(ring.top)||0)*1.1:0),ringBottom=pr.bottom-(ring?(parseFloat(ring.bottom)||0)*1.1:0);
    var visualTop=Math.min(barBox.top,labelBox.top,pr.top,ringTop);
    var visualBottom=Math.max(barBox.bottom,labelBox.bottom,pr.bottom,ringBottom);
-   var availableGap=hr.top+currentHeight-12-authorBox.bottom-(visualBottom-visualTop);
-   var gap=Math.max(0,Math.min(27*ratio,availableGap));
-   // Keep the entire CTA out of the navigation hit strip on narrow screens.
-   var rootStyle=getComputedStyle(document.documentElement);
-   var navSpace=(parseFloat(rootStyle.getPropertyValue('--section-nav-hit-width'))||56)+(parseFloat(rootStyle.getPropertyValue('--section-nav-safe-right'))||0)+4;
+   var availableGap=hr.bottom-12-authorBox.bottom-(visualBottom-visualTop);
+   var gap=Math.max(0,Math.min(27,availableGap));
+   var nav=document.querySelector('.section-nav');
+   // Use actual hit-strip width; hidden browser controls do not affect it.
+   var navSpace=nav?nav.getBoundingClientRect().width+4:0;
    var visualRight=Math.max(b.right,labelBox.right,barBox.right,pr.right-(ring?(parseFloat(ring.right)||0)*1.1:0));
    var xOffset=Math.min(authorBox.left-barBox.left,hr.right-navSpace-visualRight);
    c.style.setProperty('--cta-x-offset',xOffset+'px');
    var ctaOffset=authorBox.bottom+gap-visualTop;
    c.style.setProperty('--cta-mid-offset',ctaOffset+'px');
-   // Use the visual extent from the top of the quote to the bottom of the CTA.
    quoteCtaCenter=(Math.min(m.getBoundingClientRect().top,visualTop+ctaOffset)+Math.max(authorBox.bottom,visualBottom+ctaOffset))/2-hr.top;
   }
   window.dispatchEvent(new CustomEvent('lena-hero-position-change',{detail:{quoteCtaCenter:quoteCtaCenter}}));
  }
- if('ResizeObserver'in window){var ro=new ResizeObserver(schedule);ro.observe(hero);var stage=hero.querySelector('.hero-stage');if(stage)ro.observe(stage);ro.observe(photo);var motto=copy.querySelector('.motto');if(motto)ro.observe(motto);ro.observe(reference);}
- window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('pageshow',schedule);
  window.addEventListener('lena-layout-change',schedule);
  window.addEventListener('lena-refresh-reveal',schedule);
- if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
  if(document.fonts)document.fonts.ready.then(schedule);
  layout();
 })();
