@@ -9,5 +9,6 @@
  --body-size:clamp(17px,1.43vw,19px); --detail-size:clamp(14px,1.3vw,15px); --meta-size:clamp(12px,1.2vw,13px);
  --edge-rail-width:22px; --edge-rail-bg:rgba(0,0,0,.88); --edge-rail-radius:4px; --edge-icon-size:18px; --edge-icon-stroke:1.55;
  --section-nav-hit-width:56px; --section-nav-safe-right:env(safe-area-inset-right,0px); --section-nav-safe-bottom:env(safe-area-inset-bottom,0px);
+ --content-max:1080px; --editorial-gap:clamp(24px,4vw,48px); --portrait-column:36%;
  --gutter:max(clamp(20px,7vw,106px),calc(var(--edge-rail-width) + max(env(safe-area-inset-left,0px),var(--section-nav-safe-right)) + 4px)); --entry-gap:clamp(24px,4vw,36px);
 }

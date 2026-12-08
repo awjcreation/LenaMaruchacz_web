@@ -256,7 +256,7 @@ main > section.section .editorial-entry { display:grid; gap:2px; margin:0; min-w
 .portfolio .performance .concert-event-title:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.18em; }
 .legacy-anchor { display:block; height:0; }
 #navigation .subnav a { text-transform:none; }
-@media(min-width:650px){ .editorial-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,5vw,64px); align-items:start; } }
+
 
 /* Link from the curated awards list to the complete documented record. */
 main > section.competitions .achievements-more { margin:var(--entry-gap) 0 0; color:var(--concert-paper); font:400 var(--detail-size)/1.55 var(--ui); }
@@ -271,25 +271,56 @@ main > section.downloads .section-title { margin-bottom:16px; }
  font:400 var(--meta-size)/1.6 var(--ui);
 }
 
-/* Editorial layouts for tablets and computers; the original mobile grid stays intact. */
+/* Shared editorial composition on tablets and computers.
+   The mobile rules above keep their original portrait/title/text order. */
 @media (min-width:650px) {
-  .about .inner {
-    grid-template-columns:minmax(0,42%) minmax(0,1fr);
-    grid-template-rows:auto; gap:clamp(24px,5vw,64px); align-items:center;
+  main > section.section > .inner { max-width:var(--content-max); }
+  main > section.section:not(.contact) { padding-bottom:clamp(28px,4vw,48px); }
+  .about .inner,.biography .inner {
+    column-gap:var(--editorial-gap); row-gap:20px; align-items:start;
+    align-content:start; grid-template-rows:auto;
   }
-  .about .about-portrait { aspect-ratio:4/5; max-width:440px; justify-self:start; }
-  .about .inner > div { display:block; grid-column:2; grid-row:1; min-width:0; }
-  main > section.about .section-title { margin:0 0 30px; text-align:left; }
-  .biography .inner { max-width:900px; grid-template-columns:minmax(0,1fr) minmax(0,34%); gap:32px 28px; }
-  .biography .biography-portrait { max-width:290px; justify-self:end; }
+  .about .inner { grid-template-columns:minmax(0,var(--portrait-column)) minmax(0,1fr); }
+  .biography .inner { grid-template-columns:minmax(0,1fr) minmax(0,var(--portrait-column)); grid-template-rows:min-content auto; }
+  .about .about-portrait,.biography .biography-portrait {
+    width:100%; height:auto; max-width:none; aspect-ratio:4/5; margin:0; object-fit:cover;
+  }
+  .about .inner > div { display:block; grid-column:2; grid-row:1; min-width:0; align-self:center; }
+  main > section.about .section-title,main > section.biography .section-title {
+    margin:0 0 10px; text-align:left; align-self:start;
+  }
+  .about .inner > div > .about-copy { margin-top:20px; }
+  /* Flatten only the layout wrapper, not the content or the document order. */
+  .biography .biography-copy { display:contents; }
+  .biography .biography-copy > * { grid-column:1/-1; min-width:0; }
+  .biography .section-title { grid-column:1; grid-row:1; }
+  .biography .biography-portrait { grid-column:2; grid-row:1/3; justify-self:end; align-self:start; }
+  .biography .biography-copy > .biography-education { grid-column:1; grid-row:2; align-self:start; }
+  .biography .biography-copy > p:not(.biography-education):not(.biography-personal) { width:100%; max-width:82ch; margin-inline:auto; }
+  .biography .biography-copy > .biography-personal { justify-self:end; }
+  .biography .biography-concert { max-width:100%; margin-block:8px; }
   .biography .biography-premiere { grid-template-columns:minmax(0,1fr); }
+  .biography .biography-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--editorial-gap); }
+  /* Balanced newspaper columns preserve chronological reading order, with
+     independent vertical spacing instead of shared grid row heights. */
+  .editorial-list { display:block; column-count:2; column-gap:var(--editorial-gap); column-fill:balance; }
+  main > section.section .editorial-entry { break-inside:avoid; margin:0 0 var(--entry-gap); }
+  main > section.scholarships .editorial-entry { margin-bottom:calc(var(--entry-gap) * 1.15); }
   .portfolio .portfolio-intro { max-width:76ch; }
-  main > section:is(.lm-calendar,.lm-archive) > .inner { max-width:900px; }
-  .contact .inner > div { max-width:720px; margin-inline:auto; }
+  .portfolio .portfolio-item .recording-caption { min-height:0; }
+  .contact .inner > div { max-width:var(--content-max); margin-inline:auto; }
+  .contact .contact-intro,.contact .contact-press { max-width:76ch; }
   .contact .contact-detail { font-size:var(--detail-size); overflow-wrap:anywhere; }
   .contact .contact-detail a { min-width:0; }
   .contact .contact-save.utility-action { max-width:440px; margin-inline:0; }
 }
 @media (min-width:900px) {
-  .biography .biography-premiere { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:center; }
+  .biography .biography-portrait { grid-row:1/4; }
+  .biography .biography-copy > p.biography-education + p:not(.biography-personal) {
+    grid-column:1; grid-row:3; max-width:none; margin:0; align-self:start;
+  }
+  .biography .biography-premiere {
+    grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center;
+    padding:clamp(24px,3vw,40px); gap:var(--editorial-gap);
+  }
 }

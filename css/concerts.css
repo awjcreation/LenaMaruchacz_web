@@ -56,6 +56,22 @@ main > .lm-calendar, main > .lm-archive { background:var(--concert-dark); color:
 :is(.lm-calendar,.lm-archive) .lm-date.lm-date-cross-month .lm-date-main { font-size:clamp(14px,2.2vw,23px); }
 
 
+/* Consistent desktop date rail, including ranges and cross-month events. */
+@media (min-width:650px) {
+  :is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date),
+  :is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date-range),
+  :is(.lm-calendar,.lm-archive) .lm-event:has(> .lm-date-cross-month) {
+    grid-template-columns:clamp(108px,13vw,150px) minmax(0,1fr);
+    column-gap:clamp(18px,3vw,32px);
+  }
+  :is(.lm-calendar,.lm-archive) .lm-event-body { gap:5px; }
+  :is(.lm-calendar,.lm-archive) .lm-title { font-size:var(--heading-entry); }
+  :is(.lm-calendar,.lm-archive) .lm-venue { font-size:var(--detail-size); }
+  :is(.lm-calendar,.lm-archive) .lm-credits,
+  :is(.lm-calendar,.lm-archive) .lm-context,
+  :is(.lm-calendar,.lm-archive) .lm-repertoire { font-size:var(--detail-size); line-height:1.45; }
+}
+
 /* Hero: minimal concert drawer with a shared height in both states. */
 .hero .hero-concert-drawer {
   --concert-rail-width:var(--edge-rail-width);
