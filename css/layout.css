@@ -519,7 +519,7 @@ main > section.contact { min-height:calc(100vh - 74px - 72px); min-height:calc(1
 .contact .inner > div { flex:1; display:flex; flex-direction:column; width:100%; }
 .contact .contact-save { margin:24px auto 0; flex-shrink:0; }
 .contact .social-links { margin:auto 0 0; padding-top:24px; flex-shrink:0; }
-footer { min-height:72px; padding:12px 7%; text-align:center; line-height:1.4; background:#111; }
+footer { min-height:72px; padding:12px var(--gutter); text-align:center; line-height:1.4; background:#111; }
 footer .rights { margin-top:4px; }
 
 /* Match contact social icon spacing to navigation. */
@@ -1264,7 +1264,7 @@ footer .rights { font-size:10.08px; color:inherit; }
 #navigation summary > .menu-section-link { flex:1; min-width:0; align-self:stretch; color:inherit; }
 
 /* Section navigation D — narrow visual rail, extended inward touch targets. */
-.section-nav { position:fixed; z-index:20; right:var(--section-nav-safe-right); bottom:calc(var(--section-nav-bottom,calc(12px + var(--section-nav-safe-bottom))) + var(--section-nav-offset,0px)); width:var(--section-nav-hit-width); display:flex; flex-direction:column; align-items:stretch; color:var(--gold); --section-nav-bg:var(--edge-rail-bg); --section-nav-visual-width:var(--edge-rail-width); isolation:isolate; pointer-events:none; --section-nav-target:44px; }
+.section-nav { position:fixed; z-index:20; right:var(--section-nav-safe-right); bottom:calc(var(--section-nav-bottom,calc(12px + var(--section-nav-safe-bottom))) + var(--section-nav-offset,0px)); width:min(var(--section-nav-hit-width),calc(var(--gutter) - var(--section-nav-safe-right) - 2px)); display:flex; flex-direction:column; align-items:stretch; color:var(--gold); --section-nav-bg:var(--edge-rail-bg); --section-nav-visual-width:var(--edge-rail-width); isolation:isolate; pointer-events:none; --section-nav-target:44px; }
 .section-nav::before { content:""; position:absolute; inset-block:0; right:0; width:var(--section-nav-visual-width); background:var(--section-nav-bg); border-radius:var(--edge-rail-radius) 0 0 var(--edge-rail-radius); z-index:-1; pointer-events:none; }
 .section-nav.on-light { color:var(--gold-on-light); --section-nav-bg:rgba(225,221,214,.88); }
 .section-nav[hidden] { display:none; }
@@ -1276,4 +1276,3 @@ html:has(#navigation:not([hidden])) .section-nav { visibility:hidden; }
 .section-nav button:disabled { cursor:default; pointer-events:none; }
 .section-nav button:focus-visible { outline:2px solid currentColor; outline-offset:1px; border-radius:3px; }
 @media (hover:hover) { .section-nav button:not(:disabled):hover svg { opacity:.65; } }
-footer { padding-right:max(7%,calc(var(--section-nav-hit-width) + var(--section-nav-safe-right) + 4px)); }

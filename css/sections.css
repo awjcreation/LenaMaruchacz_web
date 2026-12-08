@@ -222,7 +222,7 @@ main > section.about .section-title,main > section.biography .section-title {
 #navigation .portfolio-subnav em { font-style:italic; }
 
 /* Editorial rhythm and semantic surfaces */
-main > section.section { padding-inline:var(--gutter) max(var(--gutter),calc(var(--section-nav-hit-width) + var(--section-nav-safe-right) + 4px)); }
+main > section.section { padding-inline:var(--gutter); }
 /* Two shared heading levels, including the calendar's unruled subheading. */
 main > section.section :is(h2,h3) { font-family:var(--display); font-weight:400; }
 main > section.section h2 { font-size:var(--heading-main); line-height:1.15; }
