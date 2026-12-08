@@ -118,40 +118,33 @@ html.site-photo-open { overflow:hidden; }
 }
 .site-photo-stage img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
 
-/* Contact vCard and QR — one compact, aligned action group. */
+/* Contact vCard — one framed card, with two independent actions. */
 .contact .contact-card-tools {
- display:grid; grid-template-columns:minmax(0,1fr) clamp(92px,25vw,126px);
- align-items:center; gap:clamp(14px,4vw,24px);
- width:100%; max-width:440px; margin:clamp(18px,3vw,26px) 0 0;
- padding-top:14px; border-top:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+ display:grid; grid-template-columns:clamp(58px,19vw,84px) minmax(0,1fr);
+ align-items:center; gap:clamp(10px,3vw,16px);
+ box-sizing:border-box; width:100%; max-width:440px;
+ margin:24px 0 0; padding:clamp(9px,2.8vw,14px);
+ border:1px solid var(--section-accent);
+}
+.contact .contact-card-tools > img[data-contact-qr] {
+ display:block; box-sizing:border-box; width:100%; height:auto; aspect-ratio:1;
+ border:1px solid var(--gold); background:#fff;
 }
 .contact .contact-card-tools .contact-save.utility-action {
- display:flex; align-items:center; justify-content:flex-start; gap:12px;
+ display:flex; align-items:center; justify-content:space-between; gap:clamp(8px,2.5vw,14px);
  width:100%; min-width:0; max-width:none; min-height:44px; margin:0;
  padding:8px 0; border:0; border-radius:0; background:transparent;
  color:inherit; text-decoration:none; text-align:left;
  font:400 var(--detail-size)/1.4 var(--ui); cursor:pointer;
 }
 .contact .contact-card-tools .contact-save.utility-action > svg {
- width:20px; height:20px; flex:none; color:var(--gold);
-}
-.contact .contact-card-tools .contact-save.utility-action .utility-title {
- font-weight:500;
+ width:22px; height:22px; flex:none; color:var(--gold);
 }
 .contact .contact-card-tools .contact-save.utility-action:hover {
  color:var(--gold); background:transparent;
 }
-.contact .contact-qr {
- display:grid; justify-items:center; gap:5px; min-width:0;
- color:var(--gold); font:400 var(--meta-size)/1.3 var(--ui);
-}
-.contact .contact-qr img {
- display:block; box-sizing:border-box; width:100%; height:auto; aspect-ratio:1;
- padding:3px; border:1px solid var(--gold); background:var(--ink);
-}
-@media (max-width:290px) {
- .contact .contact-card-tools { grid-template-columns:minmax(0,1fr); justify-items:start; }
- .contact .contact-qr { width:104px; }
+.contact .contact-card-tools > img[data-contact-qr]:focus-visible {
+ outline:2px solid var(--gold); outline-offset:3px;
 }
 /* QR mode uses the shared photo viewer with an undistorted square and gold frame. */
 .site-photo-dialog.is-contact-qr .site-photo-stage img {
