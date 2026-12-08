@@ -44,24 +44,42 @@ function block(n){
  const links=Array.from(n.querySelectorAll('a[href]'),a=>({label:clean(a.textContent),url:a.getAttribute('href')})).filter(a=>/^https?:\/\//i.test(a.url));
  return {text:value,links,link:links.length===1?links[0].url:null,style:n.matches('h2')?'section':n.matches('h3')?'heading':n.matches('.meta')?'meta':'body'};
 }
-function listBlocks(root){
- return Array.from(root.children).flatMap(n=>n.matches('article')?[...Array.from(n.children,block),{text:'',style:'space'}]:[block(n)]).filter(n=>n.text||n.style==='space');
+function listBlocks(root,kind){
+ return Array.from(root.children).flatMap((n,index)=>n.matches('article')?[...Array.from(n.children,(child,i)=>{
+  const b=block(child);
+  return {...b,entry:index,pdfStyle:kind==='ach'&&i===0&&b.style==='meta'?'kicker':child.matches('p')&&child.children.length===1&&child.firstElementChild.matches('a[href]')&&b.links.length===1?'source':b.style};
+ }),{text:'',style:'space'}]:[block(n)]).filter(n=>n.text||n.style==='space');
+}
+function biographyLayout(doc){
+ const section=doc.querySelector('#biography'),copy=section.querySelector('.biography-copy');
+ const caption=copy.querySelector('.biography-concert figcaption')?.cloneNode(true);
+ caption?.querySelectorAll('br').forEach(n=>n.replaceWith(' · '));
+ const text=selector=>clean(copy.querySelector(selector)?.textContent||'');
+ return {
+  portrait:section.querySelector('.biography-portrait')?.getAttribute('src'),
+  concert:copy.querySelector('.biography-concert img')?.getAttribute('src'),
+  caption:clean(caption?.textContent||''),
+  educationCount:copy.querySelector('.biography-education')?.children.length||0,
+  personal:text('.biography-personal'),
+  premiere:[text('.biography-kicker'),text('.biography-work-title'),text('.biography-composer')],
+  email:doc.querySelector('#contact a[href^="mailto:"]')?.textContent.trim()||''
+ };
 }
 async function material(lang,kind){
  const l=languages[lang];
  if(kind==='bio'){
-  const text=decode(biographyText(await sourcePage(lang))).replace(/^Lena Izabela Maruchacz\s*/,'').trim();
-  return {title:l.bio,note:'',blocks:text.split(/\n\s*\n/).flatMap(t=>[{text:t,style:'body'},{text:'',style:'space'}])};
+  const source=await sourcePage(lang),text=decode(biographyText(source)).replace(/^Lena Izabela Maruchacz\s*/,'').trim();
+  return {kind,lang,title:l.bio,note:'',layout:biographyLayout(source),blocks:text.split(/\n\s*\n/).flatMap(t=>[{text:t,style:'body'},{text:'',style:'space'}])};
  }
  if(kind==='ach'){
   const doc=await html('achievements-'+lang+'.html'),root=doc.querySelector('main > div');
   if(!root)throw Error('Missing achievements');
-  return {title:clean(doc.querySelector('h1').textContent),note:clean(doc.querySelector('header > p:nth-of-type(2)').textContent),blocks:listBlocks(root)};
+  return {kind,lang,title:clean(doc.querySelector('h1').textContent),note:clean(doc.querySelector('header > p:nth-of-type(2)').textContent),blocks:listBlocks(root,kind)};
  }
  if(kind==='concert'){
   const api=window.LenaConcertArchive;if(!api)throw Error('Concert archive unavailable');
   const root=document.createElement('div');await api.buildList(root,lang);
-  return {title:api.labels[lang][0],note:api.labels[lang][1],blocks:listBlocks(root)};
+  return {kind,lang,title:api.labels[lang][0],note:api.labels[lang][1],blocks:listBlocks(root,kind)};
  }
  throw Error('Unknown material');
 }
@@ -84,32 +102,176 @@ async function pdfDeps(){
  })().catch(err=>{pdfResources=null;throw err;});
  return pdfResources;
 }
+/* Shared A4 editorial system for standalone PDFs and language-specific EPKs.
+ * All translated content stays in the source HTML/data. Unicode text remains
+ * selectable; only the photographs are raster images. */
 async function pdf(data){
  const {PDF,font}=await pdfDeps(),doc=new PDF({unit:'mm',format:'a4',compress:true});
- doc.addFileToVFS('NotoSans-Regular.ttf',font);doc.addFont('NotoSans-Regular.ttf','NotoSans','normal');doc.setFont('NotoSans');
- doc.setProperties({title:'Lena Maruchacz — '+data.title,author:'Lena Maruchacz'});
- const x=19,w=172,bottom=276;let y=19;
- function top(){
-  doc.setFontSize(9);doc.setTextColor(128,99,68);doc.text('LENA MARUCHACZ',x,y);y+=9;
+ doc.addFileToVFS('NotoSans-Regular.ttf',font);
+ doc.addFont('NotoSans-Regular.ttf','NotoSans','normal');
+ doc.setProperties({title:'Lena Maruchacz — '+data.title,author:'Lena Maruchacz',subject:data.title,creator:'lenamaruchacz.com'});
+ const W=210,H=297,x=19,w=W-2*x,bottom=276,top=29;
+ const C={ink:[23,22,20],gold:[128,99,68],line:[178,152,114],pale:[224,215,201],paper:[245,242,237],white:[255,255,255],champagne:[216,185,142]};
+ const styles={
+  title:{size:20,line:9,color:C.ink},section:{size:14,line:7,color:C.gold},
+  heading:{size:12,line:5.7,color:C.ink},kicker:{size:10,line:4.7,color:C.gold},
+  meta:{size:9.2,line:4.5,color:C.gold},body:{size:10.4,line:5.15,color:C.ink},
+  source:{size:8.7,line:4.3,color:C.gold},caption:{size:8.5,line:4.2,color:C.gold},
+  quote:{size:11.2,line:5.6,color:C.gold},note:{size:9.2,line:4.7,color:C.gold},
+  panelKicker:{size:9.5,line:4.7,color:C.champagne},panelTitle:{size:18,line:8,color:C.paper,font:'times',face:'italic'},
+  panelComposer:{size:10,line:5,color:C.champagne},panelBody:{size:10.2,line:5.15,color:C.paper}
+ };
+ let y=top;
+ function rule(a,b,yy,color=C.line,width=.25){
+  doc.setDrawColor(...color);doc.setLineWidth(width);doc.line(a,yy,b,yy);
  }
- function next(){doc.addPage();y=19;top();}
- function write(value,style='body',link=null){
-  if(!value){y+=3;return;}
-  const st={title:[20,9,0,[8,8,8]],section:[14,6.8,5,[128,99,68]],heading:[12,5.6,1,[8,8,8]],meta:[9,4.4,0,[128,99,68]],body:[10,5.1,0,[25,24,22]]}[style]||[10,5.1,0,[25,24,22]];
-  doc.setFontSize(st[0]);doc.setTextColor(...st[3]);
-  const lines=doc.splitTextToSize(value,w);
-  if(y+st[2]+st[1]*Math.min(lines.length,style==='section'?3:2)>bottom){next();doc.setFontSize(st[0]);doc.setTextColor(...st[3]);}
-  y+=st[2];
-  for(const line of lines){
-   if(y>bottom){next();doc.setFontSize(st[0]);doc.setTextColor(...st[3]);}
-   doc.text(line,x,y);if(link)doc.link(x,y-st[1]+1,Math.min(w,doc.getTextWidth(line)),st[1],{url:link});y+=st[1];
+ function use(st){
+  doc.setFont(st.font||'NotoSans',st.face||'normal');doc.setFontSize(st.size);doc.setTextColor(...st.color);
+ }
+ function prep(value,style='body',width=w,link=null){
+  const st=styles[style]||styles.body;
+  use(st);
+  const lines=doc.splitTextToSize(value,width);
+  return {st,lines,height:lines.length*st.line,link,width};
+ }
+ function header(first){
+  if(first){
+   doc.setFont('times','normal');doc.setFontSize(31);doc.setTextColor(...C.ink);
+   doc.text('Lena Maruchacz',x,27);
+   rule(x,x+w,33,C.line,.45);
+   y=39;
+   write(data.title,'title',{after:3});
+   if(data.note)write(data.note,'note',{after:5});
+  }else{
+   doc.setFont('times','normal');doc.setFontSize(15);doc.setTextColor(...C.ink);
+   doc.text('Lena Maruchacz',x,16);
+   use(styles.caption);doc.text(data.title,W-x,16,{align:'right'});
+   rule(x,x+w,21,C.line,.3);y=top;
   }
  }
- top();write(data.title,'title');
- doc.setDrawColor(178,152,114);doc.setLineWidth(.3);doc.line(x,y-2,x+w,y-2);y+=5;
- if(data.note){write(data.note,'meta');y+=4;}
- for(const b of data.blocks){write(b.text,b.style,b.link);if(b.links?.length>1)for(const a of b.links)write(a.label,'meta',a.url);}
- const pages=doc.getNumberOfPages();for(let n=1;n<=pages;n++){doc.setPage(n);doc.setFontSize(8);doc.setTextColor(128,99,68);doc.text(n+' / '+pages,191,286,{align:'right'});}
+ function next(){doc.addPage();header(false);}
+ function ensure(h){if(y+h>bottom&&y>top+.1)next();}
+ function paint(b,left=x,after=0,allowBreak=true){
+  for(const line of b.lines){
+   if(allowBreak&&y+b.st.line>bottom)next();
+   use(b.st);
+   const baseline=y+b.st.line*.79;
+   doc.text(line,left,baseline);
+   if(b.link)doc.link(left,y,Math.min(b.width,doc.getTextWidth(line)),b.st.line,{url:b.link});
+   y+=b.st.line;
+  }
+  y+=after;
+ }
+ function write(value,style='body',{left=x,width=w,after=0,link=null,keep=true}={}){
+  if(!value)return;
+  const b=prep(value,style,width,link);
+  if(keep)ensure(Math.min(b.height,b.st.line*2));
+  paint(b,left,after);
+ }
+ function blockPlans(b){
+  const list=[prep(b.text,b.pdfStyle||b.style,w,b.link)];
+  if(b.links?.length>1)for(const a of b.links)list.push(prep(a.label,'source',w,a.url));
+  return list;
+ }
+ function renderList(){
+  const groups=[];
+  for(const b of data.blocks){
+   if(b.style==='space'||!b.text)continue;
+   if(b.entry!==undefined&&groups.at(-1)?.entry===b.entry)groups.at(-1).blocks.push(b);
+   else groups.push({entry:b.entry,section:b.style==='section',blocks:[b]});
+  }
+  for(const g of groups)g.plans=g.blocks.flatMap(blockPlans);
+  const entryHeight=g=>g.plans.reduce((sum,b)=>sum+b.height+1,0)+3;
+  for(let i=0;i<groups.length;i++){
+   const g=groups[i],h=entryHeight(g);
+   if(g.section){
+    const following=groups[i+1];
+    ensure(h+5+(following?Math.min(entryHeight(following),bottom-top-h-5):0));
+    if(i>0&&y>top+.1)y+=3;
+    for(const b of g.plans)paint(b,x,1);
+    rule(x,x+w,y,C.line,.3);y+=4;
+    continue;
+   }
+   if(h<=bottom-top)ensure(h);
+   for(const b of g.plans)paint(b,x,1);
+   if(i+1<groups.length&&!groups[i+1].section&&y+3<=bottom){rule(x,x+w,y+.5,C.pale,.18);y+=3;}
+  }
+ }
+ async function picture(path){
+  if(!path)return null;
+  try{
+   const bytes=await jpegPhoto(path),info=doc.getImageProperties(bytes);
+   if(!(info.width>0&&info.height>0))throw Error('Invalid photograph size');
+   return {bytes,width:info.width,height:info.height};
+  }catch(err){console.warn('PDF photograph unavailable',path,err);return null;}
+ }
+ function fitImage(im,maxW,maxH){
+  const scale=Math.min(maxW/im.width,maxH/im.height);
+  return {width:im.width*scale,height:im.height*scale};
+ }
+ function image(im,left,yy,size){
+  doc.addImage(im.bytes,'JPEG',left,yy,size.width,size.height,undefined,'FAST');
+ }
+ function premiere(values){
+  const inner=9,pw=w-inner*2;
+  const plans=values.map((value,i)=>prep(value,['panelKicker','panelTitle','panelComposer','panelBody'][i],pw));
+  const boxH=inner*2+plans.reduce((sum,b)=>sum+b.height,0)+8;
+  if(boxH>bottom-top){
+   values.forEach((value,i)=>write(value,['kicker','section','meta','body'][i],{after:2}));return;
+  }
+  ensure(boxH+5);
+  doc.setFillColor(...C.ink);doc.rect(x,y,w,boxH,'F');
+  doc.setFillColor(...C.champagne);doc.rect(x,y,1,boxH,'F');
+  y+=inner;
+  plans.forEach((b,i)=>paint(b,x+inner,i===2?5:i<2?1.5:0,false));
+  y+=inner+5;
+ }
+ async function renderBio(){
+  const l=data.layout||{},items=data.blocks.filter(b=>b.text).map(b=>clean(b.text));
+  const [portrait,concert]=await Promise.all([picture(l.portrait),picture(l.concert)]);
+  let i=0;
+  if(portrait&&l.educationCount>0){
+   const ps=fitImage(portrait,52,68),startY=y;
+   image(portrait,W-x-ps.width,startY,ps);
+   const textWidth=w-ps.width-9;
+   for(;i<Math.min(l.educationCount,items.length);i++)write(items[i],'body',{width:textWidth,after:3});
+   y=Math.max(y,startY+ps.height)+4;
+  }
+  for(;i<items.length;i++){
+   const value=items[i];
+   if(l.premiere?.[0]&&value===l.premiere[0]&&items[i+1]===l.premiere[1]&&items[i+2]===l.premiere[2]&&items[i+3]){
+    premiere(items.slice(i,i+4));i+=3;continue;
+   }
+   if(value===l.personal){
+    const q=prep(value,'quote',w-14);
+    ensure(q.height+5);
+    doc.setDrawColor(...C.line);doc.setLineWidth(.65);doc.line(x+3,y,x+3,y+q.height);
+    paint(q,x+9,4);
+    if(concert){
+     const size=fitImage(concert,w,73),caption=l.caption?prep(l.caption,'caption',size.width):null;
+     ensure(size.height+(caption?caption.height+3:0)+5);
+     const left=x+(w-size.width)/2;
+     image(concert,left,y,size);y+=size.height+2;
+     if(caption)paint(caption,left,3);
+     y+=3;
+    }
+    continue;
+   }
+   write(value,'body',{after:3});
+  }
+  if((portrait||concert)&&l.email){
+   y+=3;write(languages[data.lang].credits+l.email+'.','caption',{after:0});
+  }
+ }
+ header(true);
+ if(data.kind==='bio')await renderBio();else renderList();
+ const pages=doc.getNumberOfPages();
+ for(let n=1;n<=pages;n++){
+  doc.setPage(n);rule(x,x+w,282,C.line,.25);
+  use(styles.caption);doc.text('lenamaruchacz.com',x,288);
+  doc.link(x,284,doc.getTextWidth('lenamaruchacz.com'),5,{url:'https://lenamaruchacz.com'});
+  doc.text(n+' / '+pages,W-x,288,{align:'right'});
+ }
  return new Uint8Array(doc.output('arraybuffer'));
 }
 const photoEntries=[['Lena-Maruchacz-01.jpg','assets/hero.jpg'],['Lena-Maruchacz-02.jpg','assets/concert.jpg']];
