@@ -35,7 +35,7 @@ main > section.about .section-title,main > section.biography .section-title {
  overflow-wrap:break-word;
 }
 .biography .biography-copy > p.biography-navigation-note {
- font-size:var(--detail-size); line-height:1.45; color:#655e55;
+ font-size:var(--detail-size); line-height:1.45; color:#655e55; text-align:right;
 }
 .biography .biography-copy .biography-education > span { display:block; }
 .biography .biography-copy .biography-education > span + span { margin-top:5px; }
