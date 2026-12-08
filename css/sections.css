@@ -29,7 +29,7 @@ main > section.about .section-title,main > section.biography .section-title {
  grid-column:1/-1; grid-row:2; min-width:0; align-self:start;
  display:grid; gap:1em; 
 }
-.biography .biography-copy > p:not(.biography-personal),.biography .biography-premiere > p {
+.biography .biography-copy > p:not(.biography-personal) {
  font-family:var(--ui); font-size:var(--body-size); line-height:1.55;
  font-weight:400; text-align:left; -webkit-hyphens:none; hyphens:none;
  overflow-wrap:break-word;
@@ -73,7 +73,7 @@ main > section.about .section-title,main > section.biography .section-title {
 /* World premiere — a dark concert-programme panel within the biography. */
 .biography .biography-premiere {
  display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(18px,3vw,26px);
- min-width:0; margin:0 0 .65em; padding:clamp(22px,4vw,36px) clamp(14px,4vw,38px);
+ min-width:0; margin:0 0 .65em; padding:clamp(22px,4vw,36px) clamp(18px,5vw,38px);
  background:var(--wine); color:var(--paper); --biography-link:var(--gold);
 }
 .biography .biography-premiere-heading {
@@ -92,9 +92,26 @@ main > section.about .section-title,main > section.biography .section-title {
 .biography .biography-premiere-heading .biography-ornament {
  width:clamp(94px,34%,150px); margin:10px auto 0; color:var(--gold);
 }
-.biography .biography-premiere a[href="#recording-lrKtxJTXiU8"] {
- text-decoration-color:currentColor;
+.biography .biography-premiere-content {
+ display:grid; min-width:0; gap:clamp(12px,2vw,18px);
 }
+.biography .biography-premiere-content > .biography-premiere-meta {
+ margin:0; text-align:center; color:var(--gold);
+ font:400 var(--meta-size)/1.5 var(--ui);
+}
+.biography .biography-premiere-content > .biography-premiere-text {
+ margin:0; text-align:left; font:400 calc(var(--body-size) * .89)/1.55 var(--ui);
+ overflow-wrap:break-word;
+}
+.biography .biography-premiere-content > .biography-premiere-action {
+ margin:0; padding-top:12px; border-top:1px solid var(--line-dark); text-align:center;
+}
+.biography .biography-premiere-action a {
+ display:inline-flex; align-items:center; justify-content:center; gap:8px;
+ padding-block:5px; font:500 calc(var(--body-size) * .89)/1.4 var(--ui); text-decoration:none;
+}
+.biography .biography-premiere-action a:is(:hover,:focus-visible) { text-decoration:underline; }
+.biography .biography-premiere-action svg { width:21px; height:21px; flex:none; }
 .biography .biography-related { display:grid; gap:10px; text-align:center; }
 .biography .biography-related p { font-size:15px; line-height:1.5; color:var(--gold-on-light); }
 .biography .biography-related a { display:inline-block; padding:5px 0; text-decoration:underline; text-decoration-color:var(--gold-on-light); }
@@ -299,7 +316,6 @@ main > section.downloads .section-title { margin-bottom:16px; }
   .biography .biography-copy > p:not(.biography-education):not(.biography-personal) { width:100%; max-width:82ch; margin-inline:auto; }
   .biography .biography-copy > .biography-personal { justify-self:end; }
   .biography .biography-concert { max-width:880px; justify-self:center; margin-block:8px; }
-  .biography .biography-premiere { grid-template-columns:minmax(0,1fr); }
   .biography .biography-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--editorial-gap); }
   /* Balanced newspaper columns preserve chronological reading order, with
      independent vertical spacing instead of shared grid row heights. */
