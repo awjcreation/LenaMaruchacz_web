@@ -33,52 +33,61 @@ html.site-video-open { overflow:hidden; }
 .site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) .site-video-bar { position:absolute; z-index:2; top:env(safe-area-inset-top,0px); right:env(safe-area-inset-right,0px); padding:0; }
 .site-video-dialog .site-video-shell:is(:fullscreen,:-webkit-full-screen) .site-video-full { background:rgba(0,0,0,.55); }
 
-/* One action pattern for downloads and the contact card. */
-.downloads .download-links {
- display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:auto;
- gap:0; width:100%; max-width:580px; margin:0 0 24px;
- border-top:1px solid var(--line-gold);
-}
-.downloads .download-links .utility-action,.contact .contact-save.utility-action { display:flex; align-items:center; justify-content:initial; gap:14px; min-height:64px; width:100%; max-width:580px; border-radius:0; border-image:none; color:inherit; text-decoration:none; text-align:left; font:400 var(--detail-size)/1.4 var(--ui); cursor:pointer; }
-.contact .contact-save.utility-action { padding:12px 14px; border:1px solid var(--section-accent); background:transparent; }
-.downloads .download-links .utility-action {
- height:100%; padding:11px 14px; border:0;
- border-bottom:1px solid var(--line-gold); background:var(--paper-alt); box-shadow:none;
-}
+/* Shared action typography and contact-card control. */
 .utility-action > svg,.utility-action .contact-card-icon { width:22px; height:22px; flex:none; color:var(--section-accent); }
 .utility-action .utility-copy { display:grid; flex:1; min-width:0; gap:3px; }
 .utility-action .utility-title { overflow-wrap:anywhere; font-weight:500; }
 .utility-action .utility-meta { font-size:var(--meta-size); color:var(--section-accent); }
-.downloads .download-links .utility-action:is(a,button):hover { background:color-mix(in srgb,var(--paper-alt) 87%,var(--section-accent)); }
+.contact .contact-save.utility-action {
+ display:flex; align-items:center; gap:14px; min-height:64px; width:100%;
+ padding:12px 14px; border:1px solid var(--section-accent); border-radius:0;
+ background:transparent; color:inherit; text-decoration:none; text-align:left;
+ font:400 var(--detail-size)/1.4 var(--ui); cursor:pointer;
+}
 .contact .contact-save.utility-action:hover { background:color-mix(in srgb,var(--section-accent) 9%,transparent); color:inherit; }
-.utility-action:disabled { opacity:.6; cursor:progress; }
 .utility-action:focus-visible,.editorial-film:focus-visible { outline:2px solid var(--section-accent); outline-offset:3px; }
 
-
-/* Grouped downloads: one item, independent format choices. */
-.downloads .download-links .download-group {
- display:grid; grid-template-columns:22px minmax(0,1fr); align-content:center;
- gap:8px 14px; cursor:default;
+/* Press materials — consistent editorial cards and compact format links. */
+.downloads .download-links {
+ display:grid; grid-template-columns:minmax(0,1fr);
+ gap:14px; width:100%; max-width:900px; margin:0 0 28px;
+}
+.downloads .download-group {
+ display:grid; grid-template-columns:24px minmax(0,1fr);
+ grid-template-rows:auto 1fr auto; align-items:start;
+ gap:0 12px; min-width:0; padding:clamp(14px,2vw,22px);
+ border-top:1px solid color-mix(in srgb,var(--line-gold) 55%,var(--paper-alt));
+ background:var(--paper-alt); color:var(--ink);
+}
+.download-group > svg { width:24px; height:24px; margin-top:1px; color:var(--gold-on-light); }
+.download-group > .utility-copy { gap:3px; }
+.download-group > .utility-copy > .utility-title {
+ font:400 var(--heading-entry)/1.16 var(--display);
+}
+.download-group > .utility-copy > .utility-meta {
+ font:400 var(--meta-size)/1.45 var(--ui); color:var(--gold-on-light);
 }
 .download-options {
- grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
- border-top:1px solid var(--line-gold);
+ grid-column:1 / -1; grid-row:3; display:flex; flex-wrap:wrap;
+ align-items:center; gap:6px 12px; margin-top:12px;
 }
 .download-options :is(a,button) {
- display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:44px;
- padding:5px 8px; border:0; background:transparent; color:inherit;
- font:inherit; text-align:left; text-decoration:none; cursor:pointer;
+ display:inline-flex; align-items:center; justify-content:flex-start;
+ gap:6px; min-width:0; max-width:100%; min-height:44px;
+ padding:5px 10px; border:1px solid color-mix(in srgb,var(--line-gold) 60%,var(--paper-alt));
+ border-radius:0; background:transparent; color:var(--ink);
+ font:500 var(--meta-size)/1.3 var(--ui); text-decoration:none; text-align:left;
+ cursor:pointer;
 }
-.download-options :is(a,button) + :is(a,button) { border-left:1px solid var(--line-gold); }
-.download-options :is(a,button):hover { background:color-mix(in srgb,var(--paper-alt) 87%,var(--section-accent)); }
-.download-options :is(a,button):focus-visible { outline:2px solid var(--section-accent); outline-offset:-2px; }
-.download-options :is(a,button):disabled { opacity:.6; cursor:progress; }
-.download-options :is(a,button) > svg { width:18px; height:18px; flex:none; color:var(--section-accent); }
-.download-options .utility-copy { flex:0 1 auto; gap:0; }
-
-@media (min-width:650px) {
- .downloads .download-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; max-width:900px; border-top:0; }
- .downloads .download-links .utility-action { max-width:none; }
+.download-options :is(a,button) > svg { width:15px; height:15px; flex:none; color:var(--gold-on-light); }
+.download-options .utility-copy { display:flex; align-items:baseline; flex-wrap:wrap; flex:0 1 auto; gap:2px 6px; }
+.download-options .utility-title { font-weight:600; }
+.download-options .utility-meta { font-size:inherit; font-weight:400; color:var(--gold-on-light); }
+.download-options :is(a,button):hover { background:var(--paper); border-color:var(--gold-on-light); }
+.download-options :is(a,button):focus-visible { outline:2px solid var(--gold-on-light); outline-offset:2px; }
+.download-options button:disabled { opacity:.6; cursor:progress; }
+@media (min-width:760px) {
+ .downloads .download-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px; }
 }
 
 /* Photo viewer — native modal, separate from the video dialog. */
