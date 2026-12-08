@@ -36,7 +36,7 @@ main > section.about .section-title,main > section.biography .section-title {
 }
 .biography .biography-copy .biography-education > span { display:block; }
 .biography .biography-copy .biography-education > span + span { margin-top:5px; }
-.biography .biography-copy a { color:var(--gold-on-light); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.18em; }
+.biography .biography-copy a { color:var(--biography-link,var(--gold-on-light)); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.18em; }
 .biography .biography-copy a:hover,.biography .biography-copy a:focus-visible { text-decoration-color:currentColor; }
 
 .biography .biography-copy .biography-personal {
@@ -70,19 +70,30 @@ main > section.about .section-title,main > section.biography .section-title {
 .biography .biography-ornament span {
  width:6px; height:6px; flex:none; background:currentColor; transform:rotate(45deg);
 }
-.biography .biography-premiere { display:grid; gap:1em; min-width:0; }
-.biography .biography-premiere-heading { display:grid; gap:5px; }
-.biography .biography-premiere-heading .biography-kicker {
- font-size:12px; font-weight:500; letter-spacing:.12em;
- text-transform:uppercase; color:var(--gold-on-light); line-height:1.45;
+/* World premiere — a dark concert-programme panel within the biography. */
+.biography .biography-premiere {
+ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(18px,3vw,26px);
+ min-width:0; margin:0 0 .65em; padding:clamp(22px,4vw,36px) clamp(14px,4vw,38px);
+ background:var(--wine); color:var(--paper); --biography-link:var(--gold);
+}
+.biography .biography-premiere-heading {
+ display:grid; gap:8px; text-align:center; min-width:0;
+}
+.biography .biography-premiere-heading .biography-kicker,
+.biography .biography-premiere-heading .biography-composer {
+ font:500 var(--meta-size)/1.45 var(--ui);
+ letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
+ overflow-wrap:anywhere;
 }
 .biography .biography-premiere-heading .biography-work-title {
- font-family:var(--display); font-size:clamp(26px,3.8vw,40px);
- font-weight:400; font-style:italic; line-height:1.2;
+ font:italic 400 clamp(30px,5vw,47px)/1.12 var(--display);
+ overflow-wrap:break-word;
 }
-.biography .biography-premiere-heading .biography-composer {
- font-size:13px; font-weight:500; letter-spacing:.1em;
- text-transform:uppercase; color:var(--gold-on-light); line-height:1.45;
+.biography .biography-premiere-heading .biography-ornament {
+ width:clamp(94px,34%,150px); margin:10px auto 0; color:var(--gold);
+}
+.biography .biography-premiere a[href="#recording-lrKtxJTXiU8"] {
+ text-decoration-color:currentColor;
 }
 .biography .biography-related { display:grid; gap:10px; text-align:center; }
 .biography .biography-related p { font-size:15px; line-height:1.5; color:var(--gold-on-light); }
